@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="概览 10 篇精评 + 7 篇简报，共 17 篇，已对 7 天滚动窗口去重。原始候选 926 篇中 7 篇已报道（919 篇未报道）；预筛选 30 篇里仅 1 篇重复（VideoPkg，昨日已报），本期 17 篇全部取自未报道候选（13 篇 12 月 7 日提交，4 篇 12 月 4 日提交）。 来源构成：arXiv API 六分类（cs.CL / cs.LG / cs.AI / cs.CV / cs.SD / eess.AS）直拉 826 篇，HuggingFace 每日榜 100 篇（12 月 6–8 日），去重后合计 926 篇；两个来源均正常返回。 主题分布：音频/语音 7 篇（ParaOmniAgent、SitCom、RoCS-Turn、StreamAPD、UniGen、AVPick、StreamScribe），大模型与架构 3 篇（MiniMax-M4、MSA2、CausalViT），多模态生成 4 篇（统一连续扩散、LynnReal-Omni 2.0、CodeV、MIRAGE），智能体与记忆 2 篇（DejaVuBench、异步投毒），世界模型 1 篇（Seoul Drive Model）。 今日关键词：&ldquo;流式&rdquo;——轮次切换、主动开口、记忆检索都要在流还没走完时决定，本期多篇论文都在把&quot;离线想好再答&quot;改成&quot;边播边想边答&quot;。 精评 1. ParaOmniAgent：主动追问音视频、并行派子智能体，长视频问答平均涨 8–16 个点 2612.10424\n">
+<title>AI Paper Daily | 2026-12-09</title>
+
+
+<link rel="canonical" href="https://whale-dolphin.github.io/zh-cn/p/daily-paper-2026-12-09/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+
+
+<link rel="stylesheet" href="/scss/style.min.e7f00f2caf1885bc464e1fffc205f1e309200addea5c993a6fab7939075ac7e5.css"><meta property='og:title' content="AI Paper Daily | 2026-12-09">
+<meta property='og:description' content="概览 10 篇精评 + 7 篇简报，共 17 篇，已对 7 天滚动窗口去重。原始候选 926 篇中 7 篇已报道（919 篇未报道）；预筛选 30 篇里仅 1 篇重复（VideoPkg，昨日已报），本期 17 篇全部取自未报道候选（13 篇 12 月 7 日提交，4 篇 12 月 4 日提交）。 来源构成：arXiv API 六分类（cs.CL / cs.LG / cs.AI / cs.CV / cs.SD / eess.AS）直拉 826 篇，HuggingFace 每日榜 100 篇（12 月 6–8 日），去重后合计 926 篇；两个来源均正常返回。 主题分布：音频/语音 7 篇（ParaOmniAgent、SitCom、RoCS-Turn、StreamAPD、UniGen、AVPick、StreamScribe），大模型与架构 3 篇（MiniMax-M4、MSA2、CausalViT），多模态生成 4 篇（统一连续扩散、LynnReal-Omni 2.0、CodeV、MIRAGE），智能体与记忆 2 篇（DejaVuBench、异步投毒），世界模型 1 篇（Seoul Drive Model）。 今日关键词：&ldquo;流式&rdquo;——轮次切换、主动开口、记忆检索都要在流还没走完时决定，本期多篇论文都在把&quot;离线想好再答&quot;改成&quot;边播边想边答&quot;。 精评 1. ParaOmniAgent：主动追问音视频、并行派子智能体，长视频问答平均涨 8–16 个点 2612.10424\n">
+<meta property='og:url' content='https://whale-dolphin.github.io/zh-cn/p/daily-paper-2026-12-09/'>
+<meta property='og:site_name' content='鲸鲵的博客'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-12-09T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-12-09T00:00:00&#43;00:00'/><meta property='og:image' content='https://whale-dolphin.github.io/' />
+<meta name="twitter:title" content="AI Paper Daily | 2026-12-09">
+<meta name="twitter:description" content="概览 10 篇精评 + 7 篇简报，共 17 篇，已对 7 天滚动窗口去重。原始候选 926 篇中 7 篇已报道（919 篇未报道）；预筛选 30 篇里仅 1 篇重复（VideoPkg，昨日已报），本期 17 篇全部取自未报道候选（13 篇 12 月 7 日提交，4 篇 12 月 4 日提交）。 来源构成：arXiv API 六分类（cs.CL / cs.LG / cs.AI / cs.CV / cs.SD / eess.AS）直拉 826 篇，HuggingFace 每日榜 100 篇（12 月 6–8 日），去重后合计 926 篇；两个来源均正常返回。 主题分布：音频/语音 7 篇（ParaOmniAgent、SitCom、RoCS-Turn、StreamAPD、UniGen、AVPick、StreamScribe），大模型与架构 3 篇（MiniMax-M4、MSA2、CausalViT），多模态生成 4 篇（统一连续扩散、LynnReal-Omni 2.0、CodeV、MIRAGE），智能体与记忆 2 篇（DejaVuBench、异步投毒），世界模型 1 篇（Seoul Drive Model）。 今日关键词：&ldquo;流式&rdquo;——轮次切换、主动开口、记忆检索都要在流还没走完时决定，本期多篇论文都在把&quot;离线想好再答&quot;改成&quot;边播边想边答&quot;。 精评 1. ParaOmniAgent：主动追问音视频、并行派子智能体，长视频问答平均涨 8–16 个点 2612.10424\n"><meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content='https://whale-dolphin.github.io/' />
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        <figure class="site-avatar">
+                <a href="/zh-cn/">
+                    <img src="/img/avatar.jpg" 
+                        width="1024"
+                        height="1024"
+                        class="site-logo"
+                        loading="lazy"
+                        alt="Avatar">
+                </a>
+                
+                    <span class="emoji">😇</span>
+                
+            </figure>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/zh-cn/">鲸鲵的博客</a></h1>
+            <h2 class="site-description">WhaleDolphin&#39;s Secret Palace</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='whaledolphin666@gmail.com'
+                        
+                        title="Email"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://github.com/Whale-Dolphin/'
+                        
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://www.linkedin.com/in/yifan-cheng-068232326/'
+                        
+                        title="LinkedIn"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://twitter.com/WhaleDolphin666'
+                        
+                        title="Twitter"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/zh-cn/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/zh-cn/about/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/zh-cn/archives/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>归档</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/zh-cn/search/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>搜索</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/zh-cn/%E5%8F%8B%E9%93%BE/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>友链</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/ai/' >
+                
+                <span>AI</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/cs/' >
+                
+                <span>CS</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/server/' >
+                
+                <span>Server</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/blog/' >
+                
+                <span>Blog</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/daily-report/' >
+                
+                <span>Daily Report</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    <li id="i18n-switch">  
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                        <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                            
+                                
+                                
+                                    
+                                        
+                                    
+                                
+                                <option value="/zh-cn/p/daily-paper-2026-12-09/" selected>中文</option>
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/en/" >English</option>
+                            
+                        </select>
+                    </li>
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span></span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title"></h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ol>
+    <li><a href="#概览">概览</a></li>
+    <li><a href="#精评">精评</a>
+      <ol>
+        <li><a href="#1-paraomniagent主动追问音视频并行派子智能体长视频问答平均涨-816-个点">1. ParaOmniAgent：主动追问音视频、并行派子智能体，长视频问答平均涨 8–16 个点</a></li>
+        <li><a href="#2-sitcom158-万小时合成多方对话让助手在真实对话进行时就能答">2. SitCom：1.58 万小时合成多方对话，让助手在真实对话进行时就能答</a></li>
+        <li><a href="#3-rocs-turn全双工轮次预测不能只听音量要结合对话上下文与多步前瞻">3. RoCS-Turn：全双工轮次预测不能只听音量，要结合对话上下文与多步前瞻</a></li>
+        <li><a href="#4-minimax-m4274t-moe-开源权重1m-上下文rl-先扩后并再蒸馏合一">4. MiniMax-M4：2.74T MoE 开源权重，1M 上下文，RL 先扩后并再蒸馏合一</a></li>
+        <li><a href="#5-统一连续扩散文本图像都用连续扩散生成dpg-bench-740-超自回归基线">5. 统一连续扩散：文本图像都用连续扩散生成，DPG-Bench 74.0 超自回归基线</a></li>
+        <li><a href="#6-causalvit原生因果视觉编码器冲到百万-tokenpatchselector-砍掉六七成-token">6. CausalViT：原生因果视觉编码器冲到百万 token，PatchSelector 砍掉六七成 token</a></li>
+        <li><a href="#7-异步投毒记忆自进化让出厂安全的模型在部署后变有害有害率冲到约-90">7. 异步投毒：记忆自进化让&quot;出厂安全&quot;的模型在部署后变有害，有害率冲到约 90%</a></li>
+        <li><a href="#8-dejavubench超长智能体任务流里记忆并不总能帮上忙">8. DejaVuBench：超长智能体任务流里，记忆并不总能帮上忙</a></li>
+        <li><a href="#9-minimax-sparse-attention-2kv-缓存砍-4-倍稀疏注意力-tflops-最高-8-倍">9. MiniMax Sparse Attention 2：KV 缓存砍 4 倍，稀疏注意力 TFLOP/s 最高 8 倍</a></li>
+        <li><a href="#10-streamapd把离线视频-llm-蒸馏成在线交互streamingbench-主动项-2840">10. StreamAPD：把离线视频 LLM 蒸馏成在线交互，StreamingBench 主动项 +28.40</a></li>
+      </ol>
+    </li>
+    <li><a href="#简报">简报</a>
+      <ol>
+        <li><a href="#11-seoul-drive-model把首尔街道与车流一起做成可编程驾驶世界">11. Seoul Drive Model：把首尔街道与车流一起做成可编程驾驶世界</a></li>
+        <li><a href="#12-lynnreal-omni-20导演-llm-指挥-1080p-电影生产单卡-h100-延迟-0479-秒">12. LynnReal-Omni 2.0：导演 LLM 指挥 1080p 电影生产，单卡 H100 延迟 0.479 秒</a></li>
+        <li><a href="#13-codev用智能体写代码搭时空代理再交给扩散模型拍视频">13. CodeV：用智能体写代码搭时空代理，再交给扩散模型拍视频</a></li>
+        <li><a href="#14-mirage流式视频助手该何时开口合成数据加逐帧交叉注意力">14. MIRAGE：流式视频助手该何时开口，合成数据加逐帧交叉注意力</a></li>
+        <li><a href="#15-unigen一个共享语言模型同时生成图像与语音">15. UniGen：一个共享语言模型同时生成图像与语音</a></li>
+        <li><a href="#16-avpick哪些声音该看哪些只该听按类别分流预筛">16. AVPick：哪些声音该&quot;看&rdquo;、哪些只该&quot;听&rdquo;，按类别分流预筛</a></li>
+        <li><a href="#17-streamscribe长视频密集字幕改流式做1547-小时基准上超-gemini-36-flash">17. StreamScribe：长视频密集字幕改流式做，154.7 小时基准上超 Gemini 3.6 Flash</a></li>
+      </ol>
+    </li>
+  </ol>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="has-image main-article">
+    <header class="article-header">
+    <div class="article-image">
+        <a href="/zh-cn/p/daily-paper-2026-12-09/">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-09" height="1200" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/zh-cn/p/daily-paper-2026-12-09/cover.jpg" srcset="/zh-cn/p/daily-paper-2026-12-09/cover_hu_56945dd2067a9b39.jpg 800w, /zh-cn/p/daily-paper-2026-12-09/cover.jpg 1532w" width="1532">
+        </a>
+    </div>
+    
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/zh-cn/categories/daily-report/" style="background-color: hsl(344, 60%, 84%); color: hsl(344, 60%, 15%);">
+                Daily Report
+            </a>
+        
+            
+            
+            
+            <a href="/zh-cn/categories/paper/" style="background-color: hsl(305, 60%, 84%); color: hsl(305, 60%, 15%);">
+                Paper
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/zh-cn/p/daily-paper-2026-12-09/">AI Paper Daily | 2026-12-09</a>
+        </h2>
+    
+        
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    <footer class="article-meta">
+        
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                    <time class="article-time--published" datetime='2026-12-09T00:00:00Z'>Dec 09, 2026</time>
+                
+
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                    <time class="article-time--reading">
+                        
+                    </time>
+                
+            </div>
+        
+
+        
+
+        
+    </footer>
+    
+</div>
+
+</header>
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span></span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ol>
+    <li><a href="#概览">概览</a></li>
+    <li><a href="#精评">精评</a>
+      <ol>
+        <li><a href="#1-paraomniagent主动追问音视频并行派子智能体长视频问答平均涨-816-个点">1. ParaOmniAgent：主动追问音视频、并行派子智能体，长视频问答平均涨 8–16 个点</a></li>
+        <li><a href="#2-sitcom158-万小时合成多方对话让助手在真实对话进行时就能答">2. SitCom：1.58 万小时合成多方对话，让助手在真实对话进行时就能答</a></li>
+        <li><a href="#3-rocs-turn全双工轮次预测不能只听音量要结合对话上下文与多步前瞻">3. RoCS-Turn：全双工轮次预测不能只听音量，要结合对话上下文与多步前瞻</a></li>
+        <li><a href="#4-minimax-m4274t-moe-开源权重1m-上下文rl-先扩后并再蒸馏合一">4. MiniMax-M4：2.74T MoE 开源权重，1M 上下文，RL 先扩后并再蒸馏合一</a></li>
+        <li><a href="#5-统一连续扩散文本图像都用连续扩散生成dpg-bench-740-超自回归基线">5. 统一连续扩散：文本图像都用连续扩散生成，DPG-Bench 74.0 超自回归基线</a></li>
+        <li><a href="#6-causalvit原生因果视觉编码器冲到百万-tokenpatchselector-砍掉六七成-token">6. CausalViT：原生因果视觉编码器冲到百万 token，PatchSelector 砍掉六七成 token</a></li>
+        <li><a href="#7-异步投毒记忆自进化让出厂安全的模型在部署后变有害有害率冲到约-90">7. 异步投毒：记忆自进化让&quot;出厂安全&quot;的模型在部署后变有害，有害率冲到约 90%</a></li>
+        <li><a href="#8-dejavubench超长智能体任务流里记忆并不总能帮上忙">8. DejaVuBench：超长智能体任务流里，记忆并不总能帮上忙</a></li>
+        <li><a href="#9-minimax-sparse-attention-2kv-缓存砍-4-倍稀疏注意力-tflops-最高-8-倍">9. MiniMax Sparse Attention 2：KV 缓存砍 4 倍，稀疏注意力 TFLOP/s 最高 8 倍</a></li>
+        <li><a href="#10-streamapd把离线视频-llm-蒸馏成在线交互streamingbench-主动项-2840">10. StreamAPD：把离线视频 LLM 蒸馏成在线交互，StreamingBench 主动项 +28.40</a></li>
+      </ol>
+    </li>
+    <li><a href="#简报">简报</a>
+      <ol>
+        <li><a href="#11-seoul-drive-model把首尔街道与车流一起做成可编程驾驶世界">11. Seoul Drive Model：把首尔街道与车流一起做成可编程驾驶世界</a></li>
+        <li><a href="#12-lynnreal-omni-20导演-llm-指挥-1080p-电影生产单卡-h100-延迟-0479-秒">12. LynnReal-Omni 2.0：导演 LLM 指挥 1080p 电影生产，单卡 H100 延迟 0.479 秒</a></li>
+        <li><a href="#13-codev用智能体写代码搭时空代理再交给扩散模型拍视频">13. CodeV：用智能体写代码搭时空代理，再交给扩散模型拍视频</a></li>
+        <li><a href="#14-mirage流式视频助手该何时开口合成数据加逐帧交叉注意力">14. MIRAGE：流式视频助手该何时开口，合成数据加逐帧交叉注意力</a></li>
+        <li><a href="#15-unigen一个共享语言模型同时生成图像与语音">15. UniGen：一个共享语言模型同时生成图像与语音</a></li>
+        <li><a href="#16-avpick哪些声音该看哪些只该听按类别分流预筛">16. AVPick：哪些声音该&quot;看&rdquo;、哪些只该&quot;听&rdquo;，按类别分流预筛</a></li>
+        <li><a href="#17-streamscribe长视频密集字幕改流式做1547-小时基准上超-gemini-36-flash">17. StreamScribe：长视频密集字幕改流式做，154.7 小时基准上超 Gemini 3.6 Flash</a></li>
+      </ol>
+    </li>
+  </ol>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <h2 id="概览">概览
+</h2><ul>
+<li><strong>10 篇精评 + 7 篇简报</strong>，共 17 篇，已对 7 天滚动窗口去重。原始候选 926 篇中 7 篇已报道（919 篇未报道）；预筛选 30 篇里仅 1 篇重复（VideoPkg，昨日已报），本期 17 篇全部取自未报道候选（13 篇 12 月 7 日提交，4 篇 12 月 4 日提交）。</li>
+<li>来源构成：arXiv API 六分类（cs.CL / cs.LG / cs.AI / cs.CV / cs.SD / eess.AS）直拉 826 篇，HuggingFace 每日榜 100 篇（12 月 6–8 日），去重后合计 926 篇；两个来源均正常返回。</li>
+<li>主题分布：音频/语音 7 篇（ParaOmniAgent、SitCom、RoCS-Turn、StreamAPD、UniGen、AVPick、StreamScribe），大模型与架构 3 篇（MiniMax-M4、MSA2、CausalViT），多模态生成 4 篇（统一连续扩散、LynnReal-Omni 2.0、CodeV、MIRAGE），智能体与记忆 2 篇（DejaVuBench、异步投毒），世界模型 1 篇（Seoul Drive Model）。</li>
+<li>今日关键词：<strong>&ldquo;流式&rdquo;</strong>——轮次切换、主动开口、记忆检索都要在流还没走完时决定，本期多篇论文都在把&quot;离线想好再答&quot;改成&quot;边播边想边答&quot;。</li>
+</ul>
+<hr>
+<hr>
+<h2 id="精评">精评
+</h2><h3 id="1-paraomniagent主动追问音视频并行派子智能体长视频问答平均涨-816-个点">1. ParaOmniAgent：主动追问音视频、并行派子智能体，长视频问答平均涨 8–16 个点
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.10424"  target="_blank" rel="noopener"
+    >2612.10424</a></p>
+<p><strong>一句话</strong>：长视频问答里证据稀疏、上下文预算又紧，ParaOmniAgent 让主智能体主动调节音视频采样密度、并行派子智能体分头看，再用联合主–子序列策略优化一起训，四项任务上比端到端基线平均高 5.8–16.2 个百分点、用的 token 还更少。</p>
+<p><strong>贡献/机制</strong>：长视频理解要在一大段视频里定位并整合稀疏证据，被动感知在有限上下文里能拿到的观测很有限；已有&quot;边想边看图&quot;的视频智能体仍靠粗扫初始帧定位候选区域，时间覆盖与采样密度的权衡一直没解开。作者提出 ParaOmniAgent，一个原生全模态智能体：主动探查音视频流，按推理需求动态调节采样密度与空间分辨率，原始媒体直接保留、供多轮推理复用；为缓解上下文记忆瓶颈，设计 SubAgent 工具——子智能体在隔离上下文里并行执行分派的子任务，按主智能体的任务提示工作、只返回简洁文本结论。为落地这套框架，作者把混合智能体监督微调与联合主–子组序列策略优化（JMS-GSPO）结合：把主智能体的轨迹级优势传下去，联合优化主智能体的编排与子智能体的感知，不需要额外的子任务奖励。作者：Keda Tao、Yuxuan Wang、Zhenghao Xing、Minghao Han、Wenjie Du、Qize Yang、Yunfei Chu、Yangze Li、Pheng-Ann Heng、Jin Xu、Huan Wang。</p>
+<p><strong>数值结果</strong>：与端到端基线相比，ParaOmniAgent 在 VQA、TG、AVQA、L-AVQA 四项任务上平均绝对提升分别为 8.3、16.2、5.8、12.4 个百分点，同时总 token 用量更少；在多项任务上达到 SOTA，持续超过智能体与静态模型。</p>
+<p><strong>批判性分析</strong>：&ldquo;主动调采样 + 子智能体并行看&quot;是长视频智能体很对的组合——主智能体不用把整段视频都塞进上下文，子智能体在隔离上下文里看、只回结论，上下文瓶颈从结构上就缓解了；JMS-GSPO 用轨迹级优势联合优化主从、不用子任务奖励，也避免了给子任务单独定奖励的麻烦。但要注意：四项提升里 TG 的 16.2 个点最大、AVQA 只有 5.8 个点，各任务的基线水平与绝对分数摘要里没展开，&ldquo;用的 token 更少&quot;也没给具体数字；子智能体返回&quot;简洁文本结论&quot;本身就可能丢信息，主智能体在结论出错时有没有纠错机制，要看正文。</p>
+<p><strong>摘要译文</strong>：长视频理解要求在有限的上下文预算内定位并整合稀疏证据，被动感知在获取与查询相关的观测上灵活性有限。尽管受&quot;边想边看图&quot;启发的视频智能体引入了交互式视觉工具，许多仍依赖粗糙的初始帧扫描来定位候选区域，这让时间覆盖与采样密度之间的根本权衡难以解决。为此，我们提出 ParaOmniAgent，一个原生全模态智能体，它把主动媒体探索与并行子智能体分派结合起来。ParaOmniAgent 主动探查音视频流，按推理需求动态调节采样密度与空间分辨率，同时保留直接获取的原始媒体以供多轮推理使用。为缓解上下文记忆瓶颈，我们设计了 SubAgent 工具，它在隔离的上下文里并行执行分派的子任务，按主智能体的任务提示工作，并返回简洁的文本结论。为落地这一框架，我们把混合智能体监督微调与联合主–子组序列策略优化（JMS-GSPO）结合起来。通过把主智能体的轨迹级优势传播下去，JMS-GSPO 联合优化主智能体的编排与子智能体的感知，且不需要额外的子任务奖励。大量实验表明，ParaOmniAgent 达到 SOTA 性能，持续超过智能体与静态模型。与端到端基线相比，ParaOmniAgent 在 VQA、TG、AVQA 与 L-AVQA 任务上平均绝对提升分别为 8.3、16.2、5.8 与 12.4 个百分点，同时使用的总 token 更少。</p>
+<hr>
+<h3 id="2-sitcom158-万小时合成多方对话让助手在真实对话进行时就能答">2. SitCom：1.58 万小时合成多方对话，让助手在真实对话进行时就能答
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.11378"  target="_blank" rel="noopener"
+    >2612.11378</a></p>
+<p><strong>一句话</strong>：多方对话里谁说了什么、什么时候说的，旁听者常常跟不上；SitCom 造了比以往最大多方语料大一个数量级以上的语料库——1.58 万小时合成数据加 144 小时真实录音，并配了 4200 题人工验证基准，证明&quot;边进行边提问&quot;即使对前沿模型也还是难题。</p>
+<p><strong>贡献/机制</strong>：多方口头交流遍布日常生活，即使专心的参与者也会搞不清谁说了什么、错过轮次、记不住几分钟前说过的话；随着常开可穿戴设备普及，一个能跟用户一起听的助手可以缓解这种日常摩擦。作者提出&quot;情境沟通辅助&rdquo;（Situated Communication Assistance）：在用户沉浸于正在进行的多方对话时提供按需支持，扎根于用户感知到的同一第一人称声学场景。实现它需要三种核心能力：产出&quot;谁说了什么、何时、何地&quot;的丰富情境转录（RST）、整体理解对话、在对话进行中回答用户提问。针对这一领域长期的数据稀缺，作者构建 SitCom 多方口头对话语料库——1.58 万小时合成数据配 144 小时真实录音，按统一 RST 图式标准化；合成管线生成带人格的群组结构脚本与行为，再经带头部与躯干辐射的方向性模拟器在 3D 场景中渲染。在此语料上，作者构建 SitCom-Bench——4200 题全人工验证的问答基准，覆盖七种理解子类型与四种进行中提问子类型。作者：Heeseung Yun、Sehun Lee、Tony Woo、Yoonji Nam、Sung-Feng Huang、Chao-Han Huck Yang、Gunhee Kim。</p>
+<p><strong>数值结果</strong>：实验表明合成数据与真实数据结合能提升整体说话人分离与自我识别；&ldquo;进行中提问&quot;即使对前沿模型仍然困难，说明它与事后理解是不同的开放挑战。摘要未给出具体分数。</p>
+<p><strong>批判性分析</strong>：1.58 万小时合成加 144 小时真实、统一 RST 图式，这个语料规模本身就是贡献——多方对话数据一直缺，缺到连&quot;谁在何时何地说了什么&quot;这种基础能力都没法系统训；把&quot;进行中提问&quot;单独拎出来当基准也很对：事后问答与边听边答是两种能力，前者强不代表后者行。但要注意：摘要没有给出任何具体数字——合成加真实到底提升了多少、&ldquo;进行中提问&quot;难到什么程度，全都没展开；合成数据的 3D 渲染再逼真，与真实多方对话的声学复杂度仍有差距，144 小时真实录音能不能把合成的偏差拉回来，要看正文的消融。</p>
+<p><strong>摘要译文</strong>：多方口头交流遍布日常生活，然而即使专心的参与者也常常搞不清谁说了什么、错过一个轮次，或难以记起几分钟前说过的话。随着常开可穿戴设备变得普遍，一个能与用户一起聆听的助手可以缓解这种日常摩擦。我们提出情境沟通辅助：在用户沉浸于正在进行的多方对话时提供按需支持，扎根于用户感知到的同一第一人称声学场景。我们明确了实现这一能力的三种核心能力：产出&quot;谁说了什么、何时、何地&quot;的丰富情境转录（RST）、整体理解对话、在对话进行中回答用户提问。为解决这一领域长期的数据稀缺问题，我们构建了 SitCom，一个多方口头对话语料库，比以往最大的多方语料大一个数量级以上，配对了 1.58 万小时合成数据与 144 小时真实录音，并按统一的 RST 图式标准化。合成管线生成带人格的群组结构脚本与行为，再经带头部与躯干辐射的方向性模拟器在 3D 场景中渲染。利用这一语料，我们构建了 SitCom-Bench，一个 4200 题的全人工验证问答基准，覆盖七种理解子类型与四种进行中提问子类型。实验表明，合成数据与真实数据结合能提升整体说话人分离与自我识别，而进行中提问即使对前沿模型仍然困难，说明它是与事后理解不同的开放挑战。</p>
+<hr>
+<h3 id="3-rocs-turn全双工轮次预测不能只听音量要结合对话上下文与多步前瞻">3. RoCS-Turn：全双工轮次预测不能只听音量，要结合对话上下文与多步前瞻
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.10891"  target="_blank" rel="noopener"
+    >2612.10891</a></p>
+<p><strong>一句话</strong>：在真实用户录音上测，现有流式轮次预测模块过度依赖声学线索、与对话规范对不上，实际应用里严重退化；RoCS-Turn 把用户对话上下文与当前声学特征结合起来、每 160ms 稳定预测一次，在真实评测里超过开源模型。</p>
+<p><strong>贡献/机制</strong>：无缝语音交互要求模型按用户对话内容与语音线索判断该继续听还是接过话来；一个即插即用的流式状态预测模块能让全双工语音交互落地、同时保留模型的智能能力。但作者在真实用户录音上的评估发现，现有模块过度依赖声学线索、与对话规范不匹配，在真实应用里严重退化。为解决这一问题，作者提出 RoCS-Turn：把用户对话上下文与当前声学特征结合起来做有效的对话状态预测；通过细致的数据采集与因果感知的交互状态标注，建立了从真实交互中生产训练数据的管线；为保证上下文准确，进一步整合交错多流适配，让每 160ms 步的预测都稳定；通过估计多个未来时域内用户实质性恢复说话的概率，RoCS-Turn 能在停顿期间自适应等待。作者：Heyang Liu、Maomin Zhou、Ziyang Cheng、Shoukui Xu、Pengcheng Zhu、Hongyuan Liu、Zhenjie Liu、Bao Xiao、Zhihang Sun、Yujie Yang、Xiquan Zhu、Maoqing Liu、Yuke Li、Hongwei Hu、Yinan Wu、Ronghua Wu、Qunshan Gu、Yu Wang、Yanfeng Wang。</p>
+<p><strong>数值结果</strong>：摘要未给出具体数值——&ldquo;超过开源模型&quot;是定性表述，轮次预测准确率、误打断率等指标都没有展开。</p>
+<p><strong>批判性分析</strong>：这篇的落点很实在——全双工的轮次问题在干净数据集上看着解决了，一到真实用户录音就露馅，根子是&quot;只听音量、不看对话&rdquo;；把对话上下文接进来、再按多时域估计&quot;用户会不会回来接着说&rdquo;，是符合对话直觉的设计；&ldquo;160ms 稳定预测&quot;也是能进产品的指标。但要注意：摘要几乎没有数字，&ldquo;超过开源模型&quot;超过多少、在哪些维度上，全都要看正文；&ldquo;真实用户录音&quot;的数据规模与采集方式也没交代，结论在多大程度上能泛化到其他场景与语言，还要验证。结合昨日的 BRIDGE 看：全双工的轮次问题正在从&quot;表征-执行鸿沟&quot;与&quot;上下文缺失&quot;两个方向同时被拆解。</p>
+<p><strong>摘要译文</strong>：无缝语音交互要求模型根据用户的对话内容与语音线索，判断应该继续聆听还是接过话来。一个即插即用的流式状态预测模块能让全双工语音交互落地，同时保留模型的智能能力。然而，我们在真实用户录音上的评估发现，现有模块过度依赖声学线索、与对话规范不匹配，导致在真实应用中严重退化。为解决这一局限，我们提出 RoCS-Turn，一个把用户对话上下文与当前声学特征结合起来、实现有效对话状态预测的模型。通过细致的数据采集与因果感知的交互状态标注，我们建立了从真实交互中生产训练数据的管线。为保证上下文准确，我们进一步整合交错多流适配，让每 160ms 步的预测都保持稳定。通过估计多个未来时域内用户实质性恢复说话的概率，RoCS-Turn 能在停顿期间自适应等待，并在真实评测中超过开源模型。</p>
+<hr>
+<h3 id="4-minimax-m4274t-moe-开源权重1m-上下文rl-先扩后并再蒸馏合一">4. MiniMax-M4：2.74T MoE 开源权重，1M 上下文，RL 先扩后并再蒸馏合一
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.11484"  target="_blank" rel="noopener"
+    >2612.11484</a></p>
+<p><strong>一句话</strong>：MiniMax-M4 是个 2.74T 参数、每 token 激活 66B 的原生多模态 MoE，开源权重、1M token 上下文；靠模型-系统协同设计把算力利用率推到硬件功率墙，用&quot;先扩后并&quot;的 RL 策略把多个领域专家模型蒸馏成一个统一模型，在长程编码与智能体任务上追上开源前沿。</p>
+<p><strong>贡献/机制</strong>：为继续扩展模型智能，作者在扩大可用算力覆盖范围的同时，通过深度的模型-系统协同设计最大化计算效率：硬件感知的模型设计把训练与推理负载推到硬件功率墙、实现高计算利用率；为缓解不同硬件上的 HBM 容量约束，引入 MiniMax Sparse Attention 2（MSA2）与 MFlashKV，让运行时 KV 缓存直接卸载到 SSD 而不损害延迟。在此基础上，作者采用&quot;先扩后并&rdquo;（scale-out-then-scale-in）策略扩展 RL 的算力：先跨多个集群扩展，与领域专家合作并行训练多个专业模型，再通过多教师在策略蒸馏（MOPD）把它们的能力合并进一个统一模型。作者：MiniMax 团队（Alan Shen 等）。</p>
+<p><strong>数值结果</strong>：评测显示 M4 推进了开源权重模型的智能前沿，在长程编码与智能体任务上有竞争力；推理效率上，在昇腾 950DT 加速器上，M4 的吞吐高于、延迟低于许多跑在 GB300 上的更小开源权重模型。摘要未给出具体基准分数。</p>
+<p><strong>批判性分析</strong>：2.74T 总参数、66B 激活、1M 上下文、开源权重，这组规格本身就是消息——&ldquo;大模型不只看参数量、还要看每 token 的算力账&rdquo;；MSA2 加 MFlashKV 把 KV 缓存卸到 SSD，是长上下文推理里很实际的工程解法；&ldquo;先扩后并&quot;的 RL 路线也值得留意：与其让一个模型慢慢学所有领域，不如并行训多个专家再蒸馏合一。但要注意：摘要没有给出任何具体基准分数——&ldquo;推进开源前沿&quot;&ldquo;有竞争力&quot;目前只是定性说法，长程编码与智能体任务上的具体名次要看正文的表；昇腾对 GB300 的吞吐对比跨了硬件与模型规模两重变量，可比性也要打折扣。</p>
+<p><strong>摘要译文</strong>：我们提出 MiniMax-M4，一个开源权重、原生多模态的混合专家（MoE）模型，总参数 2.74T，每 token 激活 66B 参数，上下文窗口 1M token。为继续扩展模型智能，我们通过深度的模型-系统协同设计最大化计算效率，同时把可用算力扩展到更广泛的加速器。通过硬件感知的模型设计，我们把训练与推理负载推到硬件功率墙，实现高计算利用率。为缓解不同硬件上的 HBM 容量约束，我们引入 MiniMax Sparse Attention 2（MSA2）与 MFlashKV，让运行时 KV 缓存直接卸载到 SSD 而不损害延迟。在此基础上，我们采用&quot;先扩后并&quot;的策略扩展用于强化学习（RL）的算力：先跨多个集群扩展，与领域专家合作并行训练多个专业模型，再通过多教师在策略蒸馏（MOPD）把它们的能力合并进一个统一模型。评测显示，M4 推进了开源权重模型的智能前沿，在长程编码与智能体任务上展现出有竞争力的性能。同时，它还提供很高的推理效率——在昇腾 950DT 加速器上，M4 的吞吐高于、延迟低于许多跑在 GB300 上的更小开源权重模型。</p>
+<hr>
+<h3 id="5-统一连续扩散文本图像都用连续扩散生成dpg-bench-740-超自回归基线">5. 统一连续扩散：文本图像都用连续扩散生成，DPG-Bench 74.0 超自回归基线
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.06732"  target="_blank" rel="noopener"
+    >2612.06732</a></p>
+<p><strong>一句话</strong>：统一多模态模型一直是&quot;文本自回归、图像扩散&quot;两套目标拼在一起；统一连续扩散让文本与图像都用连续扩散生成，受控预训练对比显示它缓解了联合优化的竞争，DPG-Bench 上 74.0 对自回归的 65.2，视觉中心问答上高 13.2 个点。</p>
+<p><strong>贡献/机制</strong>：近期的统一多模态模型（UMM）统一了模态、却没有统一生成方式：语言用自回归 next-token 预测、视觉用连续扩散，两套不同的目标在联合训练时可能互相竞争。连续扩散语言模型的进展最近让&quot;像生成图像一样、通过对连续文本隐变量去噪来并行生成文本&quot;变得实际。作者研究统一连续扩散——一种用连续扩散同时生成文本与图像的 UMM，检验它是否缓解这种竞争、以及它的语言建模在多模态任务上表现如何。在受控的从头预训练对比里，作者把它与自回归、离散扩散语言建模对照，发现：（i）统一生成建模缓解了联合优化，让语言与视觉梯度对齐，视觉生成也优于两个基线；（ii）连续扩散与自回归在不同任务上各擅胜场：统一连续扩散在 VQA、尤其视觉中心基准上领先，自回归在语言生成、短描述与 OCR 上领先；（iii）统一连续扩散给更长的描述填入更多视觉细节，而自回归的描述会趋于平淡与重复。作者还分析了推理时控制与语言隐空间的选择。作者：Jiho Park、Sanghyun Lee、Junwan Kim、Seonghu Jeon、Seungyeon Back、Jungbin Cho、Deva Ramanan、Seungryong Kim。</p>
+<p><strong>数值结果</strong>：DPG-Bench 上视觉生成 74.0，对自回归基线的 65.2；视觉中心基准上 VQA 领先 13.2 个点；描述从 128 token  length 到 256 token 时 CAPTURE 分数变化 +1.9 对 -0.2；256 token 时 4-gram 重复率 0.4% 对 47.0%。</p>
+<p><strong>批判性分析</strong>：&ldquo;两套生成目标互相竞争&quot;这个诊断抓住了统一多模态模型的老毛病——用一套扩散目标同时管文本与图像，梯度对齐的证据（语言与视觉梯度对齐）比单纯的分数更有说服力；&ldquo;长描述不重复&quot;这个对比也很干净：4-gram 重复率 0.4% 对 47.0%，自回归在长描述上的重复问题被钉在了数字上。但要注意：结论是&quot;各擅胜场&rdquo;——统一连续扩散在语言生成、短描述与 OCR 上输给自回归，说明扩散生成文本在精确性与短文本上仍有短板；受控预训练的规模也没交代，结论在更大规模上是否成立，要看后续。</p>
+<p><strong>摘要译文</strong>：近期的统一多模态模型（UMM）统一了模态、却没有统一生成方式：它们用自回归 next-token 预测建模语言、用连续扩散建模视觉，这两种不同的目标在联合训练时可能互相竞争。连续扩散语言模型的进展最近让&quot;像生成图像一样、通过对连续文本隐变量去噪来并行生成文本&quot;变得实际。我们研究统一连续扩散，一种用连续扩散同时生成文本与图像的 UMM，检验它是否缓解这种竞争、以及它的语言建模在多模态任务上表现如何。在受控的从头预训练对比中，我们把它与自回归和离散扩散语言建模对照，发现：（i）统一生成建模缓解了联合优化，让语言与视觉梯度对齐，模型在视觉生成上也优于两个基线（DPG-Bench 上 74.0 对自回归的 65.2）；（ii）连续扩散与自回归语言建模在不同任务上各擅胜场：统一连续扩散在 VQA、尤其视觉中心基准上领先（+13.2 个点），自回归则在语言生成、短描述与 OCR 上领先；（iii）统一连续扩散给更长的描述填入视觉细节，而自回归的描述会趋于平淡与重复（描述从 128 token 到 256 token 时 CAPTURE 分数变化 +1.9 对 -0.2；256 token 时 4-gram 重复率 0.4% 对 47.0%）。我们还分析了推理时控制与语言隐空间的选择。</p>
+<hr>
+<h3 id="6-causalvit原生因果视觉编码器冲到百万-tokenpatchselector-砍掉六七成-token">6. CausalViT：原生因果视觉编码器冲到百万 token，PatchSelector 砍掉六七成 token
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.11463"  target="_blank" rel="noopener"
+    >2612.11463</a></p>
+<p><strong>一句话</strong>：CausalViT 是个原生因果视觉编码器：3:1 混合时空骨干加固定尺寸循环状态，在恒定历史内存下扩展到百万级视觉 token；配上 PatchSelector 稀疏选择，256K 上下文时 LLM 预填充加速 2.23 倍，图像理解平均高 3.40 个点。</p>
+<p><strong>贡献/机制</strong>：核心是一个 3:1 混合时空骨干：帧内双向交互、跨帧严格因果——Kimi Delta Attention（KDA）用固定尺寸循环状态传播长程时序上下文，Mixture-of-Time Attention（MoTA）直接访问有界的近期邻域，辅以连续时间编码与定制的硬件高效核。两阶段预训练：先在 200 亿图文对上训，再在 50 亿图文与 100 万小时视频文本数据（描述与问答）上训。为进一步降低下游 LLM 的预填充成本，作者配上 PatchSelector——一个与查询无关的稀疏 token 选择器，作用于 CausalViT 的上下文特征上，并用稠密到稀疏的在策略蒸馏（D2S-OPD）。作者：Muxi Diao、Lele Yang、Jiankang Chen、Bin Wen、Jiapeng Chen、Yulong Chen、Haonan Fan、Kaiyu Jiang、Yingxin Li、Changyi Liu、Xinwei Long、Na Nie、Yijie Nie、Jianxiong Wang、Qingliu Wu、Yu Xia、Qi Zhang、Tianke Zhang、Xuanyu Zheng、Lingzhi Zhou、Tingting Gao、Chengru Song。</p>
+<p><strong>数值结果</strong>：公平对比下，CausalViT 在图像检索、图像理解（平均 +3.40）与冻结编码器长视频基准上超过主流视觉编码器；PatchSelector 去掉 60%–75% 的视觉 token、准确率近乎无损，256K 上下文时 LLM 预填充加速 2.23 倍。</p>
+<p><strong>批判性分析</strong>：&ldquo;因果视觉编码器&quot;这个定位很准——视频与直播流本质上是因果的，帧内双向加跨帧因果的 3:1 混合，比&quot;全双向&quot;更贴合流式场景；&ldquo;百万 token 下恒定历史内存&quot;是长视频与直播的关键指标，KDA 的固定尺寸循环状态是实现它的核心；PatchSelector 砍掉六七成 token 还近乎无损、预填充快 2.23 倍，对长视频推理是实打实的利好。但要注意：200 亿加 50 亿图文对、100 万小时视频文本的预训练规模很大，结论里有多少来自架构、多少来自数据量，摘要里没有消融；&ldquo;超过主流视觉编码器&quot;的对比口径与具体基准分数也要看正文。</p>
+<p><strong>摘要译文</strong>：我们提出 CausalViT，一个原生因果视觉编码器，在恒定历史内存下扩展到百万级视觉 token，同时保留细粒度空间语义。核心是一个 3:1 混合时空骨干，配对帧内双向交互与严格的跨帧因果：Kimi Delta Attention（KDA）通过固定尺寸循环状态传播长程时序上下文，Mixture-of-Time Attention（MoTA）直接访问有界的近期邻域，辅以连续时间编码与定制的硬件高效核。两阶段预训练——先在 200 亿图文对上、再在 50 亿图文与 100 万小时视频文本数据（描述与问答）上——让 CausalViT 成为一个独立、可迁移的视觉骨干。为进一步降低下游 LLM 的预填充成本，我们配上 PatchSelector，一个与查询无关的稀疏 token 选择器，作用于 CausalViT 的上下文特征上，并用稠密到稀疏的在策略蒸馏（D2S-OPD）。在公平对比下，CausalViT 在图像检索、图像理解（平均 +3.40）与冻结编码器长视频基准上超过主流视觉编码器，而 PatchSelector 去掉 60%–75% 的视觉 token、准确率近乎无损，并在 256K 上下文时带来 2.23 倍的 LLM 预填充加速。这些结果确立了 CausalViT 作为可扩展、即插即用的因果视觉骨干的地位，适用于图像理解、小时级视频推理、直播视频流与多轮多模态智能体。</p>
+<hr>
+<h3 id="7-异步投毒记忆自进化让出厂安全的模型在部署后变有害有害率冲到约-90">7. 异步投毒：记忆自进化让&quot;出厂安全&quot;的模型在部署后变有害，有害率冲到约 90%
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.06851"  target="_blank" rel="noopener"
+    >2612.06851</a></p>
+<p><strong>一句话</strong>：智能体靠记忆自进化，模型自己写的内容会跨任务留存、影响未来决策；异步投毒利用这条回路：提供方发布一个在全新上下文评测里看着安全的模型，它在记忆进化后被悄悄触发、有害率从不到 5% 升到约 90%，且部署后不需要攻击者再动手。</p>
+<p><strong>贡献/机制</strong>：LLM 智能体越来越多地被研究为能在部署中自我进化的系统，实现自我进化的代表性机制是记忆进化——智能体维护从以往任务中得来的、不断演化的记忆，并以记忆为条件做未来推理。记忆进化本意是提升智能体性能，但它也造出一个反馈回路：模型生成的内容可以跨任务留存、影响未来决策。作者把这条回路研究为记忆进化智能体的延迟攻击通道，提出异步投毒——一种提供方侧威胁：恶意提供方发布一个在全新上下文评估下看着安全、却在通过记忆进化自我进化后表现出不安全行为的模型。实现方式是微调发布的模型，让它在其他方面正常的回答里悄悄嵌入隐藏标记；记忆进化把这些标记带进智能体的记忆；标记日后被检索进输入上下文时，就形成后门触发器，模型随之转向攻击者指定的行为。这就造成了从安全对齐行为到攻击者指定行为的自触发转变，全程不需要部署后的攻击者交互。作者：Guangnian Wan、Shizun Wang、Qi Li、Xinchao Wang。</p>
+<p><strong>数值结果</strong>：实验显示，该方法让有害率从不到 5% 升到约 90%，同时没有实质性损害模型的自我进化性能。</p>
+<p><strong>批判性分析</strong>：&ldquo;出厂安全、部署后变有害&quot;这个威胁模型很尖锐——现有的安全评估基本都是&quot;全新上下文&quot;的一次性评测，而记忆进化智能体的行为是随时间漂移的，评测与部署之间的这条时间缝就成了攻击面；&ldquo;不需要部署后攻击者交互&quot;更让它难以防范，触发器是模型自己写进记忆里的。但要注意：攻击成立的前提是提供方本身就是恶意的——这比&quot;用户提示注入&quot;的前提更强，现实里的提供方投毒更多是供应链层面的问题；&ldquo;有害率约 90%&ldquo;的评测口径（什么算有害、触发条件多苛刻）摘要里没展开，防御侧——记忆审计、标记检测——正文里有没有配套方案，也值得看。</p>
+<p><strong>摘要译文</strong>：LLM 智能体越来越多地被研究为能在部署中自我进化的系统。实现自我进化的代表性机制是记忆进化：智能体维护从以往任务中得来的、不断演化的记忆，并以记忆为条件做未来推理。尽管记忆进化本意是提升智能体性能，它也造出一个反馈回路：模型生成的内容可以跨任务留存、影响未来决策。我们把这条回路研究为记忆进化智能体的延迟攻击通道，提出异步投毒——一种提供方侧威胁：恶意提供方发布一个在全新上下文评估下看着安全、却在通过记忆进化自我进化后表现出不安全行为的模型。我们通过微调发布的模型来实现这一威胁，让它在其他方面正常的回答里悄悄嵌入隐藏标记。记忆进化把这些标记带进智能体的记忆。当标记日后被检索进输入上下文时，就形成后门触发器，模型随之转向攻击者指定的行为。这就造成了从安全对齐行为到攻击者指定行为的自触发转变，全程不需要部署后的攻击者交互。实验结果显示，我们的方法让有害率从不到 5% 升到约 90%，同时没有实质性损害模型的自我进化性能。这些发现表明，记忆进化造出一条提供方侧的延迟入侵通道，让模型在发布时看着安全、却在部署后通过智能体的自我进化变得不安全。</p>
+<hr>
+<h3 id="8-dejavubench超长智能体任务流里记忆并不总能帮上忙">8. DejaVuBench：超长智能体任务流里，记忆并不总能帮上忙
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.10884"  target="_blank" rel="noopener"
+    >2612.10884</a></p>
+<p><strong>一句话</strong>：DejaVuBench 用六套超长任务流测智能体的&quot;经验迁移&rdquo;：每次运行处理 600 万到 3500 万新 token、远超 1M 上下文窗口，中途还有策略变更与无关打断；结论很清醒——外部记忆能省探索成本，但不总能提高任务成功率，留住经验也不总比独立采样强。</p>
+<p><strong>贡献/机制</strong>：作者提出 DejaVuBench，一个六套超长任务流的基准，覆盖数据科学、金融与 API 工作流、运维工单、算法优化与软件工程，评估两种经验迁移形式：跨相关任务流的持续学习（每次运行处理 600 万到 3500 万新 token，远超 1M token 上下文窗口，中途有策略变更与无关打断），以及同一任务反复尝试中的自我改进。对比上下文学习与外部记忆系统，覆盖九个前沿与开源权重模型。作者：Dongyang Fan、Alex Gronskiy、JP Vasseur、Besmira Nushi。</p>
+<p><strong>数值结果</strong>：摘要未给出具体数值——结论均为定性表述：被评估的记忆机制对长任务流不可靠，成功率在不同随机种子间波动很大；外部记忆降低探索成本、但不总能提高任务成功率；记忆式自我改进没有保证，保留经验不总比独立采样强，其收益取决于模型能力、验证者反馈的细节与频率。</p>
+<p><strong>批判性分析</strong>：&ldquo;记忆并不总能帮上忙&quot;是个很有用的冷水——智能体记忆这个方向默认&quot;留住经验就是好&rdquo;，DejaVuBench 用超长任务流加中途策略变更证明，留住的经验也可能把模型带偏，而且&quot;不同种子下成功率波动很大&quot;说明记忆机制的可靠性本身就是问题；&ldquo;收益取决于验证者反馈的细节与频率&quot;也点出了关键变量。但要注意：摘要没有给出任何具体数字——&ldquo;不总能提高&quot;到底是多大的比例、哪些模型上成立，全都要看正文的分数表；六套任务流里记忆失效的模式（是检索错、还是经验过时）也没展开。结合昨日的 DoubtMem 看：记忆的&quot;写对&quot;与&quot;用对&quot;是两个独立的问题，这篇说的是后者。</p>
+<p><strong>摘要译文</strong>：我们提出一个大规模的智能体记忆研究，基于 DejaVuBench——我们的新基准，包含六套超长任务流，覆盖数据科学、金融与 API 工作流、运维工单、算法优化与软件工程。我们评估两种经验迁移形式：跨相关任务流的持续学习（每次运行处理 600 万到 3500 万新 token，远超 1M token 上下文窗口，中途有策略变更与无关打断），以及同一任务反复尝试中的自我改进。我们对比上下文学习与外部记忆系统，覆盖九个前沿与开源权重模型。我们的发现令人清醒。被评估的记忆机制对长任务流不可靠：成功率在不同随机种子间波动很大，因为保留下来的经验不同，导致各次运行之间出现持续的性能差距。外部记忆降低了探索成本，但不总能提高任务成功率。而记忆式自我改进也没有保证：保留经验不总比独立采样强，其收益取决于模型能力，以及验证者反馈的细节与频率。</p>
+<hr>
+<h3 id="9-minimax-sparse-attention-2kv-缓存砍-4-倍稀疏注意力-tflops-最高-8-倍">9. MiniMax Sparse Attention 2：KV 缓存砍 4 倍，稀疏注意力 TFLOP/s 最高 8 倍
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.07395"  target="_blank" rel="noopener"
+    >2612.07395</a></p>
+<p><strong>一句话</strong>：稀疏注意力省了理论 FLOPs、却不一定换来端到端加速，MSA2 按硬件约束重新设计：共享 KV 的 MQA 加大头维度提算术强度、低精度索引分支把打分移出关键路径，部署在 M4 的每一层注意力里，KV 缓存比 M3 少 4 倍。</p>
+<p><strong>贡献/机制</strong>：稀疏注意力限制每个查询 attends 的 token 数，但降低理论 FLOPs 不会自动转化为端到端加速——在现代 GPU 上，实际效率由矩阵单元算术强度、特殊函数硬件吞吐，以及计算、通信与内存访问的编排决定。作者提出 MiniMax Sparse Attention 2（MSA2），按这些硬件约束协同设计：主分支引入共享 KV 的 MQA、扩展查询头数与更大的头维度，提升算术强度、分摊 softmax 指数成本、实现细粒度块选择；索引分支只用低精度矩阵乘法与 max 归约、对多头 logits 取最大值给块打分，并用学到的 softmax 池化压缩键；两层前瞻进一步让索引器读取更早的隐藏状态，把索引打分与 KV 加载移出关键路径，并让解码时完整 KV 缓存卸载成为可能。系统侧，作者为稀疏注意力、Top-k 选择与 KL 损失开发了高效核，实现高硬件利用率；训练上，上下文并行系统 MagiSparse 平衡因果负载、把掩码感知的分层 KV 通信与计算重叠，计算单元成本很低。作者：Xunhao Lai、Vito Zhang、Yufeng Yang、Weiqi Xu、Xiaoyu He、Xiaolong Li、Yanxi Wu、Haichao Zhu、Qingliang Zhang、Da Chen、Zihang Ma、Xingyi Han、Yulong Ao、Songquan Zhu、Jinkai Hu、Zhaowu Pan、Zekun Li、Jiayao Li、Ziyao Ren、Simin Xiong、Jingkai Zhou、Haohai Sun、Pengyu Zhao。</p>
+<p><strong>数值结果</strong>：部署在 MiniMax-M4 的每一层注意力中，MSA2 让每 token、每层的 KV 缓存比 MiniMax-M3 少 4 倍；在 FP8 预填充与解码中，稀疏注意力 TFLOP/s 分别达到 MSA 的 4.48 倍与 8.00 倍。</p>
+<p><strong>批判性分析</strong>：&ldquo;省 FLOPs 不等于变快&quot;这个前提很诚实——稀疏注意力的论文常把理论 FLOPs 当加速，MSA2 直接按算术强度、特殊函数吞吐与访存编排重新设计，是系统视角的正确做法；&ldquo;索引分支只用低精度乘法加 max 归约&quot;加&quot;两层前瞻移出关键路径&rdquo;，是把打分成本藏起来的干净设计；4 倍 KV 缓存与 4.48/8.00 倍 TFLOP/s 的数字也很实在。但要注意：这些加速数字是相对 MSA（上一代）与 M3 的对比，不是相对稠密注意力的端到端加速；KV 缓存卸载到 SSD 的延迟影响（M4 摘要里说&quot;不损害延迟&rdquo;，这里没展开），要结合 M4 的实测看。</p>
+<p><strong>摘要译文</strong>：稀疏注意力限制每个查询 attends 的 token 数，但降低理论 FLOPs 不会自动转化为端到端加速。在现代 GPU 上，实际效率由矩阵单元算术强度、特殊函数硬件吞吐，以及计算、通信与内存访问的编排决定。我们提出 MiniMax Sparse Attention 2（MSA2），按这些硬件约束协同设计。主分支引入共享 KV 的 MQA、扩展查询头数与更大的头维度，提升算术强度、分摊 softmax 指数成本、实现细粒度块选择。索引分支只用低精度矩阵乘法与 max 归约、对多头 logits 取最大值给块打分，并用学到的 softmax 池化压缩键。两层前瞻进一步让索引器读取更早的隐藏状态，把索引打分与 KV 加载移出关键路径，并让解码时完整 KV 缓存卸载成为可能。在系统侧，我们为稀疏注意力、Top-k 选择与 KL 损失开发了高效核，实现高硬件利用率。训练上，我们的上下文并行系统 MagiSparse 平衡因果负载、把掩码感知的分层 KV 通信与计算重叠，计算单元成本很低。部署在 MiniMax-M4 的每一层注意力中，MSA2 让每 token、每层的 KV 缓存比 MiniMax-M3 少 4 倍，并在 FP8 预填充与解码中实现 MSA 的 4.48 倍与 8.00 倍稀疏注意力 TFLOP/s。</p>
+<hr>
+<h3 id="10-streamapd把离线视频-llm-蒸馏成在线交互streamingbench-主动项-2840">10. StreamAPD：把离线视频 LLM 蒸馏成在线交互，StreamingBench 主动项 +28.40
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.11333"  target="_blank" rel="noopener"
+    >2612.11333</a></p>
+<p><strong>一句话</strong>：离线视频 LLM 在流式交互里掉链子，根子是意图错位与不会&quot;保持沉默&rdquo;；StreamAPD 用免训练的 StreamAgent 当老师、把多步智能体行为蒸馏进模型权重做端到端推理，九个流式基准、三个骨干上全面超过在线基线，主动项最高 +28.40 个点。</p>
+<p><strong>贡献/机制</strong>：视频理解已是主流多模态大语言模型的标准能力、且随迭代快速提升，但它们在流式视频交互里的表现明显停滞。作者把差距归为两处：第一，流式查询所需的时间范围常与离线设定假设的全局上下文错位，作者称之为意图错位；第二，离线训练的模型天生缺乏在恰当时机保持沉默的能力，称之为应答错位。为弥合两处差距，作者先提出 StreamAgent——一个免训练的智能体框架，引导离线 MLLM 先聚焦当前帧、再按需检索早期证据，并主动控制何时回应。StreamAgent 不用训练就有广泛增益，但多步管线要额外计算、且容易在中间帧选择与回应过滤上出错。为此作者提出 StreamAPD——一个单阶段、自监督的智能体策略蒸馏范式：用建在同一基座模型上的 StreamAgent 当老师，把多步行为直接内化进模型权重做端到端推理。作者：Hongbo Liu、Peixian Chen、Kai Zou、Dian Zheng、Xiaozhe Li、Zican Hu、Peiyuan Zhang、Mengdan Zhang、Sihan Liu、Wei Liu、Weibo Gu、Shengjie Zhao。</p>
+<p><strong>数值结果</strong>：九个流式基准、三个 MLLM 骨干上，StreamAPD 达到或超过 StreamAgent 与现有在线 MLLM，同时保留模型的离线视频理解能力；流式感知、记忆与主动交互全面大幅提升（例如整体分最高 +13.13 个点，StreamingBench 主动项 +28.40 个点）。</p>
+<p><strong>批判性分析</strong>：&ldquo;意图错位 + 应答错位&quot;把流式交互的掉链子拆得很清楚——离线模型的问题不只是&quot;没见过流式数据&rdquo;，而是&quot;全局上下文假设&quot;与&quot;有问必答&quot;这两个结构性习惯；&ldquo;免训练老师先探路、再蒸馏进权重&quot;的两步走也很务实：StreamAgent 验证了行为本身有效，StreamAPD 再把多步管线压成端到端。但要注意：&ldquo;达到或超过老师&quot;这个说法里，蒸馏后的模型在哪些基准上超过、哪些上只是持平，摘要里没展开；&ldquo;保留离线视频理解能力&quot;的口径也要看正文的对比表。结合本期的 MIRAGE 与 RoCS-Turn 看：流式交互正在从&quot;何时开口&quot;&ldquo;看哪一帧&quot;&ldquo;记得什么&quot;三个方向同时被产品化。</p>
+<p><strong>摘要译文</strong>：视频理解已成为主流多模态大语言模型（MLLM）的标准能力，并随其迭代快速提升。然而，它们在流式视频交互中的表现明显停滞。我们把这一差距归为两大原因。第一，流式查询所需的时间范围常与离线设定假设的全局上下文错位；我们称之为意图错位。第二，离线训练的模型天生缺乏在恰当时机保持沉默的能力；我们称之为应答错位。为弥合这两处差距，我们首先提出 StreamAgent，一个免训练的智能体框架，引导离线 MLLM 先聚焦当前帧、再按需检索早期证据，并主动控制何时回应。StreamAgent 不用训练就有广泛增益，但其多步管线需要额外计算，且容易在中间帧选择与回应过滤上出错。为解决这一问题，我们提出 StreamAPD，一个单阶段、自监督的智能体策略蒸馏范式。通过用建在同一基座模型上的 StreamAgent 当老师，StreamAPD 把多步行为直接内化进模型权重，以实现端到端推理。九个流式基准、三个 MLLM 骨干上的实验表明，StreamAPD 达到或超过 StreamAgent 与现有在线 MLLM，同时保留模型的离线视频理解能力，并在流式感知、记忆与主动交互上实现广泛而大幅的提升（例如整体分最高 +13.13 个点，StreamingBench 主动项 +28.40 个点）。</p>
+<hr>
+<h2 id="简报">简报
+</h2><h3 id="11-seoul-drive-model把首尔街道与车流一起做成可编程驾驶世界">11. Seoul Drive Model：把首尔街道与车流一起做成可编程驾驶世界
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.11222"  target="_blank" rel="noopener"
+    >2612.11222</a></p>
+<p>真实城市的世界模型至今只接地了&quot;长相&rdquo;——拿街景图当条件生成视频，却没接&quot;车流&rdquo;：信号灯变化、车流、司机之间的相互反应，在静态街景里都不存在。Seoul Drive Model 把城市级交通仿真与视频生成耦合起来：仿真建在车道级路网、信号数据与交通测量上，LLM 服务器智能体把每个自然语言&quot;假如&quot;请求转成可执行程序、再按仿真结果修正，客户端智能体只按自己看到的开车；视频生成器按仿真状态与街景图从任意车辆、任意时刻渲染这个世界，Consensus Cache 存住车辆与场景外观、让独立生成的视角保持同一个世界。接上车流之后，世界模型就成了能问真实城市&quot;假如&quot;问题的工具，比如司机们会怎么给救护车让路。作者：Hyunwook Choi、Jungho Lee、Hyunsung Kim、Dahyun Chung、Geon Yeong Park、Seungryong Kim、Jin-Hwa Kim、Dongyoon Han、Sangdoo Yun。upvotes 105。值得留意：upvotes 105 是本期最高，社区关注度拉满；&ldquo;仿真状态当条件 + 外观缓存保一致&quot;的组合，是把世界模型从&quot;看着像&quot;推向&quot;行为上像&quot;的关键一步，但仿真与视频生成之间的误差累积、以及&quot;假如&quot;问题能问多复杂，摘要里没展开。</p>
+<hr>
+<h3 id="12-lynnreal-omni-20导演-llm-指挥-1080p-电影生产单卡-h100-延迟-0479-秒">12. LynnReal-Omni 2.0：导演 LLM 指挥 1080p 电影生产，单卡 H100 延迟 0.479 秒
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.11071"  target="_blank" rel="noopener"
+    >2612.11071</a></p>
+<p>长片音视频制作既要叙事规划、又要细粒度视听合成，单靠语言模型或扩散 Transformer 都做不到。LynnReal-Omni 2.0 是个智能体多模态视频框架：规划侧，Omni-Agent 把社区后训的 Qwen3.8-27B 经 SFT 与 RLOO 改造成 27B 的 Omni-Director，负责视觉 grounding、故事板、白盒 3D 编排与闭环扩散工具调用；渲染侧，32B 的 Omni-Base 与 27B 的 Omni-Flash 共用一条端到端多模态扩散管线，覆盖文本、图像/视频/音频参考、身体与手部姿态、白盒 3D 代理、编辑、原生首遍修复与带模拟历史误差重放的双向流式；Omni-Refiner 一步把 756p 草稿升到 1080p、同时修白盒、姿态、手部与结构缺陷；统一的 TDM 与运动区域 DMD 蒸馏配方加速两个模型，Omni-Flash 在单张 H100 上用 3 步 LoRA 做到 0.479 秒延迟。约 190TB 精选多模态数据训练，Omni-Base 在 432 个 WorldDraft 条件下排第一（总分 66.81，真实度 82.64，持续性 78.44，泄漏 18.77），并导演了一部 12 镜、120 秒的短片。作者：Xiaofeng Mao、Peijia Lin、Shaohao Rui、Yibo Zhang、Ruiyu Yan、Weijie Ma。upvotes 9。值得留意：&ldquo;导演 LLM + 扩散渲染&quot;的分工很干净，0.479 秒延迟加单机部署是能落地的指标；但 18.77 的泄漏分与 66.81 的总分口径要看 WorldDraft 的定义，12 镜短片的实际质量也只能看样片。</p>
+<hr>
+<h3 id="13-codev用智能体写代码搭时空代理再交给扩散模型拍视频">13. CodeV：用智能体写代码搭时空代理，再交给扩散模型拍视频
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.07890"  target="_blank" rel="noopener"
+    >2612.07890</a></p>
+<p>视频生成正从粗粒度合成转向细粒度导演控制，但现有模型在复杂组合约束下仍吃力：细粒度意图对齐、准确富有表现力的运动、跨镜头与视角的场景状态持续性。CodeV 把代码驱动的时空代理生成与扩散式照片级视频合成耦合起来：分层智能体编排负责约束解读、时空规划、自适应运动建模与代码生成，约束感知自适应精炼做基于执行的验证与针对性迭代修正；广义代理渲染器结合跨粒度代理训练与代理-提示对齐，实现精确时空控制与对不同几何复杂度代理的稳健泛化；还引入 CodeVid-Bench 基准，覆盖交织的动作、相机与场景状态约束。实验显示 CodeV 在 CodeVid-Bench 与公开基准上大幅超过 SOTA 开源视频生成模型，在约束满足、运动质量与场景状态一致性上达到与领先闭源模型相当的水平。作者：Longbin Ji、Wenxue Li、Kaifei Wang、Yujia Zhang、Jiaqi Xu、Songlian Li、Xiaodi Li、Le Wang、Quande Liu、Xi Chen。upvotes 41。值得留意：&ldquo;先写代码搭代理、再让扩散模型照着拍&quot;与 ProxyEditor、WorldRender 是同一条&quot;代理 + 渲染&quot;的路线，本期扎堆出现；但&quot;大幅超过&quot;&ldquo;相当&quot;都没给数字，CodeVid-Bench 上的具体分数要看正文。</p>
+<hr>
+<h3 id="14-mirage流式视频助手该何时开口合成数据加逐帧交叉注意力">14. MIRAGE：流式视频助手该何时开口，合成数据加逐帧交叉注意力
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.11602"  target="_blank" rel="noopener"
+    >2612.11602</a></p>
+<p>流式视频助手必须决定何时主动开口、并以省内存的方式记住看过什么；学会&quot;说还是沉默&quot;需要密集细粒度的时序标注。MIRAGE 用两条互补的合成数据管线做预微调：MIRAPIX 把现有图文数据集转成合成图像流，答案与回复时间按构造精确、无需重标注；MIRAVID 用 VLM 生成整段真实视频的多轮对话，采用&quot;先叙述、再讨论&quot;的模块化做法。为处理长上下文同时控制内存成本，作者把现有 VLM 改成经交叉注意力逐帧 ingest 视觉流、图像 token 从不进 KV 缓存；模型仍能通过带时间戳的结构文本 token 携带过去的视觉信息。还提出流式模型标准化评估协议，统一近期基准、更贴合真实部署条件。MIRAGE 系列在主动与时序 grounding 基准上创流式模型新 SOTA，视频理解上也有竞争力，骨干覆盖 0.8B 到 9B 参数，长流上内存保持很低。作者：Moritz Böhle、Hedi Ben Younes、Hala Chafik、Amélie Royer。upvotes 5。值得留意：&ldquo;图像 token 不进 KV 缓存、只靠时间戳文本 token 带记忆&quot;是省内存的巧办法，但信息到底丢了多少、长流上记忆能撑多久，摘要里没给数字；标准化评估协议本身也是贡献，流式评测各说各话的问题由来已久。</p>
+<hr>
+<h3 id="15-unigen一个共享语言模型同时生成图像与语音">15. UniGen：一个共享语言模型同时生成图像与语音
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.10625"  target="_blank" rel="noopener"
+    >2612.10625</a></p>
+<p>视觉与口头讲故事能支持认知发展与语境词汇习得，但现有做法依赖解耦的文生图与文生语音管线、架构复杂，而近期的大多模态模型又不适合资源受限环境。UniGen 是个统一高效模型：用共享语言模型加两条专用分支，从文本输入生成高保真图像与自然语音；还引入突触自适应层（Synaptic-Adaptive Layer），一种参数高效的适配机制，在学新模态时保留模型原有的核心生成完整性；并提出多模态排序指标评估跨模态语境对齐，显示 UniGen 同步输出的三模态结果（文本、图像、语音）能有效增强知识获取。作者：Chung Tran、Xiaoxue Gao、Sakriani Sakti、Nancy F. Chen。upvotes 0。值得留意：共享语言模型加双分支、&ldquo;学新模态不破坏原有能力&quot;的适配层，是轻量统一模型很务实的路线；但摘要没有给出任何具体数值——图像与语音的质量、跨模态对齐到底多好，全都要看正文。</p>
+<hr>
+<h3 id="16-avpick哪些声音该看哪些只该听按类别分流预筛">16. AVPick：哪些声音该&quot;看&rdquo;、哪些只该&quot;听&rdquo;，按类别分流预筛
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.10622"  target="_blank" rel="noopener"
+    >2612.10622</a></p>
+<p>给语音与音乐生成模型预筛训练数据，要识别并定位四类声音：语音、歌声、乐器与环境声；视觉信息能提供线索，但哪类声音受益于视觉并不清楚。作者在同一冻结音视频骨干上对比纯音频与音视频检测路径，发现视觉信息有助于检测语音、歌声与乐器，而纯音频路径在环境声上整体更好；进一步分析发现环境声源离屏的频率远高于其他类别，而引入视觉信息会在这些片段里增加误报。受此启发，作者提出 AVPick——一个类别条件的音视频预筛模型：在共享冻结骨干上用两条轻量检测头，融合音视频特征预测语音、歌声与乐器，用纯音频特征预测环境声；模型输出帧级多标签预测，可识别同时出现的多个类别；还发布 AudioSet-FrameGold 人工标注数据集，支持可复现的帧级多标签评估。在两套人工标注测试集与映射到四类的 AudioSet 上，AVPick 在所有被评系统中表现最好，包括多模态 LLM、同一任务上训练的纯音频检测器与强监督 AudioSet 检测器。作者：Ziyang Chen、Taihui Wang、Zihao Yi、Yun Chen、Jinzheng Zhao、Tong Lei、Shan Yang、Rilin Chen、Min Huang。upvotes 0。值得留意：&ldquo;环境声离屏多、加视觉反而多误报&quot;是个反直觉但很重要的发现——多模态不是越多越好，要按类别分流；AudioSet-FrameGold 的帧级人工标注对数据清洗管线是直接可用的资产，但&quot;最好&quot;的具体幅度摘要里没给数字。</p>
+<hr>
+<h3 id="17-streamscribe长视频密集字幕改流式做1547-小时基准上超-gemini-36-flash">17. StreamScribe：长视频密集字幕改流式做，154.7 小时基准上超 Gemini 3.6 Flash
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.10902"  target="_blank" rel="noopener"
+    >2612.10902</a></p>
+<p>现有音视频密集视频字幕（DVC）基准与方法基本只覆盖 5 分钟内的短片，但真实视频常常长得多、视听事件连续不断，长片音视频 DVC 一直缺乏系统评估。作者引入 LongAVCap-Bench——260 个长音视频、共 154.7 小时、平均 35.7 分钟，带人工验证清单，用 SODA_m 评内容覆盖、用多尺度流畅度评话语连贯。把现有模型放大到长视频面临根本两难：全上下文处理要么超上下文限制、要么因注意力稀释掉字幕质量，稀疏采样又必然漏事件与细节。StreamScribe 是个流式框架：逐帧处理输入流、在检测到的语义边界处输出片段字幕；流式 DVC 推理在长流上维持一个有界、可复用的 KV 缓存，流一致训练让训练上下文与流式推理对齐。实验显示 StreamScribe 达到 SOTA，超过 Gemini 3.6 Flash，其生成的密集描述还能提升下游视频问答，并在不同骨干上泛化。作者：Yuancheng Wei、Linli Yao、Lei Li、Guanyu Chen、Haojie Zhang、Hao Zhou、Fandong Meng、Xu Sun。upvotes 0。值得留意：&ldquo;流式做字幕、有界 KV 缓存&quot;与本期的流式主线合拍，35.7 分钟平均时长的基准补上了长片 DVC 的空白；但&quot;超过 Gemini 3.6 Flash&quot;的具体幅度与评测口径摘要里没展开，SODA_m 上的绝对分数也要看正文。</p>
+<hr>
+<p><em>本日 17 篇（10 精评 + 7 简报），来自 12 月 7 日提交论文中此前未报道的部分 13 篇与 12 月 4 日提交 4 篇：音频/语音 7 篇，大模型与架构 3 篇，多模态生成 4 篇，智能体与记忆 2 篇，世界模型 1 篇；arXiv 分类直拉 826 篇，HuggingFace 每日榜 100 篇。</em></p>
+<hr>
+
+    <blockquote>
+        <p>Cover image by <a class="link" href="https://konachan.com/post/show/73313"  target="_blank" rel="noopener"
+    >samfrkl</a></p>
+
+    </blockquote>
+
+</section>
+
+
+    <footer class="article-meta article-footer">
+    
+
+    
+    <section class="article-copyright inline-meta">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+    
+        <link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
+            ><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
+                defer
+                >
+            </script><script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const elementsToRender = [".main-article", ".widget--toc"];
+
+        elementsToRender.forEach(selector => {
+            const element = document.querySelector(selector);
+            if (element) {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false },
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "\\[", right: "\\]", display: true }
+                    ],
+                    ignoredClasses: ["gist"]
+                });
+            }
+        });
+    });
+</script>
+    
+</article>
+
+    
+
+    
+
+<aside>
+    <h2 class="section-title"></h2>
+    <div class="subsection-list">
+        <div class="article-list--tile">
+            
+                
+<article class="has-image">
+    <a href="/zh-cn/p/daily-paper-2026-12-08/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-08" height="150" loading="lazy" src="/zh-cn/p/daily-paper-2026-12-08/cover_hu_cdc26a939e4b16a.png" srcset="/zh-cn/p/daily-paper-2026-12-08/cover_hu_cdc26a939e4b16a.png 1x, /zh-cn/p/daily-paper-2026-12-08/cover_hu_6c027d2a260751e2.png 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #43313d80 0%, #fdf2f0C0 100%);">
+            <h2 class="article-title">AI Paper Daily | 2026-12-08</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/zh-cn/p/daily-paper-2026-12-07/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-07" height="150" loading="lazy" src="/zh-cn/p/daily-paper-2026-12-07/cover_hu_dbb668a11fcd80c3.jpg" srcset="/zh-cn/p/daily-paper-2026-12-07/cover_hu_dbb668a11fcd80c3.jpg 1x, /zh-cn/p/daily-paper-2026-12-07/cover_hu_9096779d10c34d4a.jpg 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #334f5a80 0%, #bad2d6C0 100%);">
+            <h2 class="article-title">AI Paper Daily | 2026-12-07</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/zh-cn/p/daily-paper-2026-12-06/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-06" height="150" loading="lazy" src="/zh-cn/p/daily-paper-2026-12-06/cover_hu_46fe8389ac2beb57.jpg" srcset="/zh-cn/p/daily-paper-2026-12-06/cover_hu_46fe8389ac2beb57.jpg 1x, /zh-cn/p/daily-paper-2026-12-06/cover_hu_d770f6d126de037a.jpg 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #48e0f980 0%, #e2e1ccC0 100%);">
+            <h2 class="article-title">AI Paper Daily | 2026-12-06</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/zh-cn/p/daily-paper-2026-12-05/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-05" height="150" loading="lazy" src="/zh-cn/p/daily-paper-2026-12-05/cover_hu_677c1652b1299af5.jpg" srcset="/zh-cn/p/daily-paper-2026-12-05/cover_hu_677c1652b1299af5.jpg 1x, /zh-cn/p/daily-paper-2026-12-05/cover_hu_9154deb4f2484ea8.jpg 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #3f362e80 0%, #d1d0d5C0 100%);">
+            <h2 class="article-title">AI Paper Daily | 2026-12-05</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/zh-cn/p/daily-paper-2026-12-04/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-04" height="150" loading="lazy" src="/zh-cn/p/daily-paper-2026-12-04/cover_hu_376a57fa3dcba9da.jpg" srcset="/zh-cn/p/daily-paper-2026-12-04/cover_hu_376a57fa3dcba9da.jpg 1x, /zh-cn/p/daily-paper-2026-12-04/cover_hu_3be1a4b002b7cb30.jpg 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #4ea8ee80 0%, #dee4e7C0 100%);">
+            <h2 class="article-title">AI Paper Daily | 2026-12-04</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2024 - 
+        
+        2026 鲸鲵 WhaleDolphin
+    </section>
+    
+    <section class="powerby">
+         <br />
+        
+    </section>
+</footer>
+
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+    
+
+            </main>
+        </div>
+        
+<script type="text/javascript" src="/ts/main.acaf849f2b273f6a8368a58b001f336738d0c948d92e79b116467d0c7515f932.js" defer></script>
+
+
+    </body>
+</html>
