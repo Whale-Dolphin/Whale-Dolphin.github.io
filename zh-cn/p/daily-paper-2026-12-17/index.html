@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="概览 10 篇精评 + 6 篇简报，共 16 篇，已对 7 天滚动窗口去重（保留 2026-12-10 及以后报道记录）。原始候选 996 篇中 15 篇已报道、981 篇未报道；本期取自 12 月 15 日提交 12 篇、12 月 14 日提交 2 篇、12 月 13 日提交 1 篇与 12 月 12 日提交 1 篇。 来源构成：arXiv 六分类（cs.CL / cs.LG / cs.AI / cs.SD / eess.AS / cs.CV，限 12 月 13 日后提交、每类至多 300 篇；窗口内分别为 234 / 300 / 300 / 29 / 18 / 300 条，cs.LG、cs.AI、cs.CV 触及 300 上限）与 HuggingFace 每日榜（12 月 15 日 48 篇、12 月 16 日 38 篇）合并去重后 996 篇。arXiv 接口对 cs.SD 首轮返回 429，退避补抓后六分类均有返回。预筛选 30 篇中 3 篇已报道、27 篇未报道；预筛选未报道候选贡献 7 篇精评与 3 篇简报，另从原始候选补充 6 篇未报道论文（3 篇精评、3 篇简报）。 主题分布：音频/语音/音视频 12 篇（AV-DuplexBench、Bridge-Duplex、RealTimeTurn、Note to Self、语音缩放律、Irodori-TTS v5、4.6M 流式 TTS、TileStream、Pitch-RoPE、Cockatiel Singer、AASIST4、RH-H3 Infinite），长上下文/Agent 系统 4 篇（Delta-Softmax、Sage Evolve、CertMem、AS1Bench）。 今日关键词：&ldquo;全双工不只是会打断，还要知道何时不打断&rdquo;——AV-DuplexBench 把&quot;改变 vs 保持行为&quot;做成 2×2×2 评测格，Bridge-Duplex 与 RealTimeTurn 分别从语义流持久化和多人轮次动作选择两侧补齐；另一侧，纯语音缩放律给出冷水：不用文本监督，追平文本模型的语言能力要多几个数量级算力。 精评 1. AV-DuplexBench：全双工评测的 2×2×2 格——说话/沉默 × 音频/视觉 × 改变/保持 2612.11004\n">
+<title>AI Paper Daily | 2026-12-17</title>
+
+
+<link rel="canonical" href="https://whale-dolphin.github.io/zh-cn/p/daily-paper-2026-12-17/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+
+
+<link rel="stylesheet" href="/scss/style.min.e7f00f2caf1885bc464e1fffc205f1e309200addea5c993a6fab7939075ac7e5.css"><meta property='og:title' content="AI Paper Daily | 2026-12-17">
+<meta property='og:description' content="概览 10 篇精评 + 6 篇简报，共 16 篇，已对 7 天滚动窗口去重（保留 2026-12-10 及以后报道记录）。原始候选 996 篇中 15 篇已报道、981 篇未报道；本期取自 12 月 15 日提交 12 篇、12 月 14 日提交 2 篇、12 月 13 日提交 1 篇与 12 月 12 日提交 1 篇。 来源构成：arXiv 六分类（cs.CL / cs.LG / cs.AI / cs.SD / eess.AS / cs.CV，限 12 月 13 日后提交、每类至多 300 篇；窗口内分别为 234 / 300 / 300 / 29 / 18 / 300 条，cs.LG、cs.AI、cs.CV 触及 300 上限）与 HuggingFace 每日榜（12 月 15 日 48 篇、12 月 16 日 38 篇）合并去重后 996 篇。arXiv 接口对 cs.SD 首轮返回 429，退避补抓后六分类均有返回。预筛选 30 篇中 3 篇已报道、27 篇未报道；预筛选未报道候选贡献 7 篇精评与 3 篇简报，另从原始候选补充 6 篇未报道论文（3 篇精评、3 篇简报）。 主题分布：音频/语音/音视频 12 篇（AV-DuplexBench、Bridge-Duplex、RealTimeTurn、Note to Self、语音缩放律、Irodori-TTS v5、4.6M 流式 TTS、TileStream、Pitch-RoPE、Cockatiel Singer、AASIST4、RH-H3 Infinite），长上下文/Agent 系统 4 篇（Delta-Softmax、Sage Evolve、CertMem、AS1Bench）。 今日关键词：&ldquo;全双工不只是会打断，还要知道何时不打断&rdquo;——AV-DuplexBench 把&quot;改变 vs 保持行为&quot;做成 2×2×2 评测格，Bridge-Duplex 与 RealTimeTurn 分别从语义流持久化和多人轮次动作选择两侧补齐；另一侧，纯语音缩放律给出冷水：不用文本监督，追平文本模型的语言能力要多几个数量级算力。 精评 1. AV-DuplexBench：全双工评测的 2×2×2 格——说话/沉默 × 音频/视觉 × 改变/保持 2612.11004\n">
+<meta property='og:url' content='https://whale-dolphin.github.io/zh-cn/p/daily-paper-2026-12-17/'>
+<meta property='og:site_name' content='鲸鲵的博客'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-12-17T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-12-17T00:00:00&#43;00:00'/><meta property='og:image' content='https://whale-dolphin.github.io/' />
+<meta name="twitter:title" content="AI Paper Daily | 2026-12-17">
+<meta name="twitter:description" content="概览 10 篇精评 + 6 篇简报，共 16 篇，已对 7 天滚动窗口去重（保留 2026-12-10 及以后报道记录）。原始候选 996 篇中 15 篇已报道、981 篇未报道；本期取自 12 月 15 日提交 12 篇、12 月 14 日提交 2 篇、12 月 13 日提交 1 篇与 12 月 12 日提交 1 篇。 来源构成：arXiv 六分类（cs.CL / cs.LG / cs.AI / cs.SD / eess.AS / cs.CV，限 12 月 13 日后提交、每类至多 300 篇；窗口内分别为 234 / 300 / 300 / 29 / 18 / 300 条，cs.LG、cs.AI、cs.CV 触及 300 上限）与 HuggingFace 每日榜（12 月 15 日 48 篇、12 月 16 日 38 篇）合并去重后 996 篇。arXiv 接口对 cs.SD 首轮返回 429，退避补抓后六分类均有返回。预筛选 30 篇中 3 篇已报道、27 篇未报道；预筛选未报道候选贡献 7 篇精评与 3 篇简报，另从原始候选补充 6 篇未报道论文（3 篇精评、3 篇简报）。 主题分布：音频/语音/音视频 12 篇（AV-DuplexBench、Bridge-Duplex、RealTimeTurn、Note to Self、语音缩放律、Irodori-TTS v5、4.6M 流式 TTS、TileStream、Pitch-RoPE、Cockatiel Singer、AASIST4、RH-H3 Infinite），长上下文/Agent 系统 4 篇（Delta-Softmax、Sage Evolve、CertMem、AS1Bench）。 今日关键词：&ldquo;全双工不只是会打断，还要知道何时不打断&rdquo;——AV-DuplexBench 把&quot;改变 vs 保持行为&quot;做成 2×2×2 评测格，Bridge-Duplex 与 RealTimeTurn 分别从语义流持久化和多人轮次动作选择两侧补齐；另一侧，纯语音缩放律给出冷水：不用文本监督，追平文本模型的语言能力要多几个数量级算力。 精评 1. AV-DuplexBench：全双工评测的 2×2×2 格——说话/沉默 × 音频/视觉 × 改变/保持 2612.11004\n"><meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content='https://whale-dolphin.github.io/' />
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        <figure class="site-avatar">
+                <a href="/zh-cn/">
+                    <img src="/img/avatar.jpg" 
+                        width="1024"
+                        height="1024"
+                        class="site-logo"
+                        loading="lazy"
+                        alt="Avatar">
+                </a>
+                
+                    <span class="emoji">😇</span>
+                
+            </figure>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/zh-cn/">鲸鲵的博客</a></h1>
+            <h2 class="site-description">WhaleDolphin&#39;s Secret Palace</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='whaledolphin666@gmail.com'
+                        
+                        title="Email"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://github.com/Whale-Dolphin/'
+                        
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://www.linkedin.com/in/yifan-cheng-068232326/'
+                        
+                        title="LinkedIn"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://twitter.com/WhaleDolphin666'
+                        
+                        title="Twitter"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/zh-cn/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/zh-cn/about/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/zh-cn/archives/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>归档</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/zh-cn/search/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>搜索</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/zh-cn/%E5%8F%8B%E9%93%BE/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>友链</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/ai/' >
+                
+                <span>AI</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/cs/' >
+                
+                <span>CS</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/server/' >
+                
+                <span>Server</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/blog/' >
+                
+                <span>Blog</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/daily-report/' >
+                
+                <span>Daily Report</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    <li id="i18n-switch">  
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                        <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                            
+                                
+                                
+                                    
+                                        
+                                    
+                                
+                                <option value="/zh-cn/p/daily-paper-2026-12-17/" selected>中文</option>
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/en/" >English</option>
+                            
+                        </select>
+                    </li>
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span></span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title"></h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ol>
+    <li><a href="#概览">概览</a></li>
+    <li><a href="#精评">精评</a>
+      <ol>
+        <li><a href="#1-av-duplexbench全双工评测的-222-格说话沉默--音频视觉--改变保持">1. AV-DuplexBench：全双工评测的 2×2×2 格——说话/沉默 × 音频/视觉 × 改变/保持</a></li>
+        <li><a href="#2-bridge-duplex语义流别每轮重算桥接注意力让生成流随时读持久语义记忆">2. Bridge-Duplex：语义流别每轮重算，桥接注意力让生成流随时读持久语义记忆</a></li>
+        <li><a href="#3-realtimeturn多人轮次预测准不等于动作对评测口径一换排名就反转">3. RealTimeTurn：多人轮次预测准不等于动作对，评测口径一换排名就反转</a></li>
+        <li><a href="#4-note-to-selfasr-给自己记实体小抄按声音检索流式-wer-相对降-2729">4. Note to Self：ASR 给自己记实体小抄，按声音检索，流式 WER 相对降 27–29%</a></li>
+        <li><a href="#5-纯语音缩放律容量饥渴型增长追平文本语言能力要多几个数量级算力">5. 纯语音缩放律：容量饥渴型增长，追平文本语言能力要多几个数量级算力</a></li>
+        <li><a href="#6-irodori-tts-v5单模型包办克隆音色设计风格局部标签日语汉字读音-951">6. Irodori-TTS v5：单模型包办克隆/音色设计/风格/局部标签，日语汉字读音 95.1%</a></li>
+        <li><a href="#7-46m-参数八语言流式-tts单核-1669-倍实时首音-1380ms">7. 4.6M 参数八语言流式 TTS：单核 16–69 倍实时，首音 13–80ms</a></li>
+        <li><a href="#8-tilestream编解码码率决定图块粒度视觉-token-省-2535-倍还保全空间覆盖">8. TileStream：编解码码率决定图块粒度，视觉 token 省 2.5–3.5 倍还保全空间覆盖</a></li>
+        <li><a href="#9-delta-softmax-attention给全注意力装按-key-擦除262k-状态压-12-倍到-689mb">9. Delta-Softmax Attention：给全注意力装按 key 擦除，262K 状态压 12 倍到 689MB</a></li>
+        <li><a href="#10-sage-evolve评测与训练双环分离黑盒动态题库防刷榜35b-a3b-长上下文拉满">10. Sage Evolve：评测与训练双环分离，黑盒动态题库防刷榜，35B-A3B 长上下文拉满</a></li>
+      </ol>
+    </li>
+    <li><a href="#简报">简报</a>
+      <ol>
+        <li><a href="#11-pitch-rope给音高装-rope相对音高-363519和声-232535">11. Pitch-RoPE：给音高装 RoPE，相对音高 36.3%→51.9%、和声 23.2%→53.5%</a></li>
+        <li><a href="#12-cockatiel-singer25hz-混合音乐表示--注意力锚定后训练锚住上下文用法而非码本身">12. Cockatiel Singer：25Hz 混合音乐表示 + 注意力锚定后训练，锚住上下文用法而非码本身</a></li>
+        <li><a href="#13-aasist426000-小时-42-语料训深伪检测15-基准-pooled-eer-405为已发布最佳四分之一">13. AASIST4：26,000 小时 42 语料训深伪检测，15 基准 pooled EER 4.05%、为已发布最佳四分之一</a></li>
+        <li><a href="#14-rh-h3-infinite33b-音视频扩散在-8-张-5090-上跑满-11-实时600-秒无-nvlink">14. RH-H3 Infinite：33B 音视频扩散在 8 张 5090 上跑满 1:1 实时，600 秒无 NVLink</a></li>
+        <li><a href="#15-certmem记忆冲突别硬选赢家只答所有优选修复都成立的确定答案">15. CertMem：记忆冲突别硬选赢家，只答所有优选修复都成立的&quot;确定答案&rdquo;</a></li>
+        <li><a href="#16-as1benchagent-生命周期里的-system-one-小决策18-个决策模型准确率-443762">16. AS1Bench：agent 生命周期里的 System-One 小决策，18 个决策模型准确率 44.3–76.2%</a></li>
+      </ol>
+    </li>
+  </ol>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="has-image main-article">
+    <header class="article-header">
+    <div class="article-image">
+        <a href="/zh-cn/p/daily-paper-2026-12-17/">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-17" height="1200" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/zh-cn/p/daily-paper-2026-12-17/cover.png" srcset="/zh-cn/p/daily-paper-2026-12-17/cover_hu_ce4061bcd2c09a50.png 800w, /zh-cn/p/daily-paper-2026-12-17/cover.png 1500w" width="1500">
+        </a>
+    </div>
+    
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/zh-cn/categories/daily-report/" style="background-color: hsl(344, 60%, 84%); color: hsl(344, 60%, 15%);">
+                Daily Report
+            </a>
+        
+            
+            
+            
+            <a href="/zh-cn/categories/paper/" style="background-color: hsl(305, 60%, 84%); color: hsl(305, 60%, 15%);">
+                Paper
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/zh-cn/p/daily-paper-2026-12-17/">AI Paper Daily | 2026-12-17</a>
+        </h2>
+    
+        
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    <footer class="article-meta">
+        
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                    <time class="article-time--published" datetime='2026-12-17T00:00:00Z'>Dec 17, 2026</time>
+                
+
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                    <time class="article-time--reading">
+                        
+                    </time>
+                
+            </div>
+        
+
+        
+
+        
+    </footer>
+    
+</div>
+
+</header>
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span></span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ol>
+    <li><a href="#概览">概览</a></li>
+    <li><a href="#精评">精评</a>
+      <ol>
+        <li><a href="#1-av-duplexbench全双工评测的-222-格说话沉默--音频视觉--改变保持">1. AV-DuplexBench：全双工评测的 2×2×2 格——说话/沉默 × 音频/视觉 × 改变/保持</a></li>
+        <li><a href="#2-bridge-duplex语义流别每轮重算桥接注意力让生成流随时读持久语义记忆">2. Bridge-Duplex：语义流别每轮重算，桥接注意力让生成流随时读持久语义记忆</a></li>
+        <li><a href="#3-realtimeturn多人轮次预测准不等于动作对评测口径一换排名就反转">3. RealTimeTurn：多人轮次预测准不等于动作对，评测口径一换排名就反转</a></li>
+        <li><a href="#4-note-to-selfasr-给自己记实体小抄按声音检索流式-wer-相对降-2729">4. Note to Self：ASR 给自己记实体小抄，按声音检索，流式 WER 相对降 27–29%</a></li>
+        <li><a href="#5-纯语音缩放律容量饥渴型增长追平文本语言能力要多几个数量级算力">5. 纯语音缩放律：容量饥渴型增长，追平文本语言能力要多几个数量级算力</a></li>
+        <li><a href="#6-irodori-tts-v5单模型包办克隆音色设计风格局部标签日语汉字读音-951">6. Irodori-TTS v5：单模型包办克隆/音色设计/风格/局部标签，日语汉字读音 95.1%</a></li>
+        <li><a href="#7-46m-参数八语言流式-tts单核-1669-倍实时首音-1380ms">7. 4.6M 参数八语言流式 TTS：单核 16–69 倍实时，首音 13–80ms</a></li>
+        <li><a href="#8-tilestream编解码码率决定图块粒度视觉-token-省-2535-倍还保全空间覆盖">8. TileStream：编解码码率决定图块粒度，视觉 token 省 2.5–3.5 倍还保全空间覆盖</a></li>
+        <li><a href="#9-delta-softmax-attention给全注意力装按-key-擦除262k-状态压-12-倍到-689mb">9. Delta-Softmax Attention：给全注意力装按 key 擦除，262K 状态压 12 倍到 689MB</a></li>
+        <li><a href="#10-sage-evolve评测与训练双环分离黑盒动态题库防刷榜35b-a3b-长上下文拉满">10. Sage Evolve：评测与训练双环分离，黑盒动态题库防刷榜，35B-A3B 长上下文拉满</a></li>
+      </ol>
+    </li>
+    <li><a href="#简报">简报</a>
+      <ol>
+        <li><a href="#11-pitch-rope给音高装-rope相对音高-363519和声-232535">11. Pitch-RoPE：给音高装 RoPE，相对音高 36.3%→51.9%、和声 23.2%→53.5%</a></li>
+        <li><a href="#12-cockatiel-singer25hz-混合音乐表示--注意力锚定后训练锚住上下文用法而非码本身">12. Cockatiel Singer：25Hz 混合音乐表示 + 注意力锚定后训练，锚住上下文用法而非码本身</a></li>
+        <li><a href="#13-aasist426000-小时-42-语料训深伪检测15-基准-pooled-eer-405为已发布最佳四分之一">13. AASIST4：26,000 小时 42 语料训深伪检测，15 基准 pooled EER 4.05%、为已发布最佳四分之一</a></li>
+        <li><a href="#14-rh-h3-infinite33b-音视频扩散在-8-张-5090-上跑满-11-实时600-秒无-nvlink">14. RH-H3 Infinite：33B 音视频扩散在 8 张 5090 上跑满 1:1 实时，600 秒无 NVLink</a></li>
+        <li><a href="#15-certmem记忆冲突别硬选赢家只答所有优选修复都成立的确定答案">15. CertMem：记忆冲突别硬选赢家，只答所有优选修复都成立的&quot;确定答案&rdquo;</a></li>
+        <li><a href="#16-as1benchagent-生命周期里的-system-one-小决策18-个决策模型准确率-443762">16. AS1Bench：agent 生命周期里的 System-One 小决策，18 个决策模型准确率 44.3–76.2%</a></li>
+      </ol>
+    </li>
+  </ol>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <h2 id="概览">概览
+</h2><ul>
+<li><strong>10 篇精评 + 6 篇简报</strong>，共 16 篇，已对 7 天滚动窗口去重（保留 2026-12-10 及以后报道记录）。原始候选 996 篇中 15 篇已报道、981 篇未报道；本期取自 12 月 15 日提交 12 篇、12 月 14 日提交 2 篇、12 月 13 日提交 1 篇与 12 月 12 日提交 1 篇。</li>
+<li>来源构成：arXiv 六分类（cs.CL / cs.LG / cs.AI / cs.SD / eess.AS / cs.CV，限 12 月 13 日后提交、每类至多 300 篇；窗口内分别为 234 / 300 / 300 / 29 / 18 / 300 条，cs.LG、cs.AI、cs.CV 触及 300 上限）与 HuggingFace 每日榜（12 月 15 日 48 篇、12 月 16 日 38 篇）合并去重后 996 篇。arXiv 接口对 cs.SD 首轮返回 429，退避补抓后六分类均有返回。预筛选 30 篇中 3 篇已报道、27 篇未报道；预筛选未报道候选贡献 7 篇精评与 3 篇简报，另从原始候选补充 6 篇未报道论文（3 篇精评、3 篇简报）。</li>
+<li>主题分布：音频/语音/音视频 12 篇（AV-DuplexBench、Bridge-Duplex、RealTimeTurn、Note to Self、语音缩放律、Irodori-TTS v5、4.6M 流式 TTS、TileStream、Pitch-RoPE、Cockatiel Singer、AASIST4、RH-H3 Infinite），长上下文/Agent 系统 4 篇（Delta-Softmax、Sage Evolve、CertMem、AS1Bench）。</li>
+<li>今日关键词：<strong>&ldquo;全双工不只是会打断，还要知道何时不打断&rdquo;</strong>——AV-DuplexBench 把&quot;改变 vs 保持行为&quot;做成 2×2×2 评测格，Bridge-Duplex 与 RealTimeTurn 分别从语义流持久化和多人轮次动作选择两侧补齐；另一侧，纯语音缩放律给出冷水：不用文本监督，追平文本模型的语言能力要多几个数量级算力。</li>
+</ul>
+<hr>
+<h2 id="精评">精评
+</h2><h3 id="1-av-duplexbench全双工评测的-222-格说话沉默--音频视觉--改变保持">1. AV-DuplexBench：全双工评测的 2×2×2 格——说话/沉默 × 音频/视觉 × 改变/保持
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.11004"  target="_blank" rel="noopener"
+    >2612.11004</a></p>
+<p><strong>一句话</strong>：AV-DuplexBench 用助手状态、线索模态、预期行为三维正交分类组织 845 个音视频片段、九个交互任务，以调和平均聚合&quot;该变时变、该稳时稳&quot;，发现现有实时系统尤其在自己说话时接不住视觉流。</p>
+<p><strong>贡献/机制</strong>：真实人机交互本质上是音视频、全双工的：无论在说话还是沉默，助手都须持续整合进来的音频与视觉流，判断何时改变行为、何时保持。已有基准只捕捉部分交互动态，缺一个跨助手状态与线索模态、同时评行为改变与保持的统一评测。AV-DuplexBench 沿三维组织交互：助手状态（说话 vs 沉默）、线索模态（音频 vs 视觉）、预期行为（改变 vs 保持），构成 2×2×2 分类，八种组合实例化为 845 个精选音视频片段上的九个交互任务；每任务用专门指标评助手是否恰当地改变或保持行为，再以调和平均聚合配对的改变与保持表现成总交互分。作者：Yijing Chen、Shaojie Zhang、Kaipeng Huang、Wenhui Tan、Ruoceng Zhang、Xin Cheng、Kaisi Guan、Pei Fu、Jian Luan、Ruihua Song。upvotes 41。</p>
+<p><strong>数值结果</strong>：摘要未给具体系统分数，只报告定性结论：对现有实时音视频交互系统的全面评测显示显著性能差距——当前模型难以把交互决策锚定在连续视觉流上，尤其在自己说话时，且无法平衡及时改变行为与稳健保持行为。</p>
+<p><strong>批判性分析</strong>：这格划分抓住了全双工评测最常见的作弊面：只测&quot;被打断时停不停&quot;会奖励过度敏感，只测&quot;别乱停&quot;会奖励装聋，调和平均把两者绑在一起才堵得住单边刷分；&ldquo;说话时看视觉&quot;单独成格也很准——生成中的模型注意力与算力都被自己的输出占着，这正是昨日 ATD/全双工管线里最薄弱的一环。保留意见：摘要零分数，845 片段的来源、标注方式与九个任务各自样本量未说明，调和平均对单格崩坏的惩罚强度是否合理要看正文；精选片段与真实长时交互的分布差距、延迟是否计入指标同样未交代——全双工的&quot;及时&quot;如果不带时间戳，就是半个指标。</p>
+<p><strong>摘要译文</strong>：真实场景中的自然人机交互本质上是音视频且全双工的：无论说话还是沉默，助手都必须持续整合进来的音频与视觉流，以判断何时改变其行为、何时保持。然而已有基准只捕捉部分交互动态，缺乏跨助手状态与线索模态、对行为改变与保持两者的统一评测。为填补这一空白，我们推出 AV-DuplexBench，一个面向全双工音视频交互的统一基准。AV-DuplexBench 沿三个正交维度组织交互：助手状态（说话 vs 沉默）、线索模态（音频 vs 视觉）、预期行为（改变 vs 保持），构成 2×2×2 分类。这八种组合进一步实例化为 845 个精选音视频片段上的九个交互任务。跨这些任务，我们的基准采用任务专门指标评测助手是否恰当地改变或保持其行为，并以调和平均聚合配对的改变与保持表现，形成总交互分。对现有实时音视频交互系统的全面评测揭示显著性能差距：当前模型难以把交互决策锚定在连续视觉流上，尤其在它们说话时，且无法平衡及时的行为改变与稳健的行为保持。我们希望 AV-DuplexBench 促进更自然、更能干的全双工音视频交互助手的发展。</p>
+<hr>
+<h3 id="2-bridge-duplex语义流别每轮重算桥接注意力让生成流随时读持久语义记忆">2. Bridge-Duplex：语义流别每轮重算，桥接注意力让生成流随时读持久语义记忆
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.23558"  target="_blank" rel="noopener"
+    >2612.23558</a></p>
+<p><strong>一句话</strong>：Bridge-Duplex 是持久的语义-生成双流全双工语音对话框架，桥接注意力在共享因果时间线上把持久语义记忆暴露给持续生成，对话下一潜变量预测正则化语义状态演化。</p>
+<p><strong>贡献/机制</strong>：全双工语音到语音（S2S）对话要求对话级语义处理与连续逐帧生成在会话证据演化时保持协调。已有系统越来越多地把语义计算显式化，但语义状态应如何持久、如何告知持续生成、如何在对话全程更新，仍少有探索。Bridge-Duplex 用桥接注意力在共享因果时间线上连接两条流，把持久语义记忆暴露给持续生成；对话下一潜变量预测在训练时由当前用户-系统状态对与下一 token 证据预测每个后续语义状态，进一步正则化语义状态演化。选择性桥接注意力以选择性语义记忆访问保住稠密桥接注意力的多数多轮语义表现，同时提升推理效率。作者：Deok-Hyeon Cho、Hyung-Seok Oh、Jun-Hak Yun、Seung-Bin Kim、Max Morrison、Seong-Whan Lee。upvotes 0。音频样例见项目演示页。</p>
+<p><strong>数值结果</strong>：摘要未给具体指标数字，仅称 Bridge-Duplex 较底层全双工模型改善多轮对话质量与上下文一致性，选择性桥接注意力保住稠密版多数多轮语义表现且推理更高效。</p>
+<p><strong>批判性分析</strong>：问题提得对：全双工的语义状态不是每轮对话的临时变量，而是要跨打断、附和、沉默持续演化的状态机，&ldquo;持久 + 可被生成流随时读 + 演化被正则化&quot;三件事缺一不可——这与 Realtime1-Mini 把思考块显式化、ATD 把轮次拆成独立检测器是同一条&quot;状态显式化&quot;路线。下一潜变量预测本质是给语义流加自监督动力学约束，防它被生成流的帧级噪声拖着漂移。保留意见：摘要零数字，&ldquo;改善&quot;与&quot;保住多数&quot;都无从核验，精评是冲着框架给的；语义流的粒度（token？潜变量？多长时间尺度）、选择性访问的选择器如何训练、延迟账本均未在摘要展开；与&quot;单模型显式思考&quot;路线相比双流的同步开销要看正文。</p>
+<p><strong>摘要译文</strong>：全双工语音到语音（S2S）对话要求对话级语义处理与连续逐帧生成在会话证据演化时保持协调。已有系统越来越多地把语义计算显式化，但语义状态应如何持久、如何告知持续生成、以及如何在对话全程更新，仍少有探索。我们提出 Bridge-Duplex，一个面向全双工 S2S 对话的持久语义-生成双流框架。桥接注意力在共享因果时间线上连接两条流，把持久语义记忆暴露给持续生成。对话下一潜变量预测通过在训练时由当前用户-系统状态对与下一 token 证据预测每个后续语义状态，进一步正则化语义状态演化。Bridge-Duplex 较底层全双工模型改善多轮对话质量与上下文一致性。选择性桥接注意力通过选择性语义记忆访问保住稠密桥接注意力的多数多轮语义表现，同时提升推理效率。音频样例见 <a class="link" href="https://anonymous77077.github.io/Bridge-Duplex_Demo/"  target="_blank" rel="noopener"
+    >https://anonymous77077.github.io/Bridge-Duplex_Demo/</a></p>
+<hr>
+<h3 id="3-realtimeturn多人轮次预测准不等于动作对评测口径一换排名就反转">3. RealTimeTurn：多人轮次预测准不等于动作对，评测口径一换排名就反转
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.23750"  target="_blank" rel="noopener"
+    >2612.23750</a></p>
+<p><strong>一句话</strong>：RealTimeTurn 每 100ms 预测未来 2 秒各参与者语音活动，再由动作策略在 WAIT/BACKCHANNEL/SPEAK 间选择；其最有价值的发现是评测口径反转排名、人类感知与离线指标对不上。</p>
+<p><strong>贡献/机制</strong>：多人对话中，语音 agent 须根据音频上下文决定保持沉默、附和某位说话人还是接过话轮。先前研究主要聚焦双人对话的轮次预测，但准确的语音预报本身并不决定恰当的 agent 动作。RealTimeTurn 是可检视的实时因果多人话轮感知与动作选择系统：每 100ms，未来活动预测器估计各参与者未来 2 秒的语音活动，动作策略为沉默参与者选择 WAIT、BACKCHANNEL（BC）或 SPEAK。系统提供回放、实时麦克风与混合模式，暴露预测、不确定性、动作与延迟。作者：Rutherford A. Patamia、Tianyuan Liu、Ye Zhu、Akan Cosgun、Wei Luo、Ming Liu。upvotes 0。</p>
+<p><strong>数值结果</strong>：未来活动预测 AUPRC 在 AMI 英语上 0.823、AliMeeting 普通话上 0.855。44 场留出会议上，支持对齐策略（SA Policy）在合理性过滤评测下 macro-F1 胜过梯度提升策略（GB Policy）（0.369 vs 0.329；配对差 0.040，95% CI [0.018, 0.061]），插话与误启动分别减少 71% 与 76%；但旧的语料事件评测反转这一排名。120 个片段的盲法双语研究未发现感知恰当性的可靠总体差异（SA 减 GB：-0.29，95% CI [-0.80, 0.21]），作者因此保留 GB Policy 用于演示。</p>
+<p><strong>批判性分析</strong>：这篇的诚实度值得精评：它把&quot;预测准&quot;与&quot;动作对&quot;拆开，又当场演示离线指标、旧口径指标、人类感知三者互相打架，最后按人类研究保留离线分更低的策略——这正是轮次检测领域最缺的评测自省，与昨日 ATD 只报延迟不报质量恰成对照。macro-F1 只有 0.37 也说明多人话轮动作远未解决。保留意见：120 片段的人类研究功效不足以区分小差异，&ldquo;无可靠差异&quot;不等于等效；合理性过滤的定义决定 SA 的胜场，过滤规则本身是否偏向 SA 要看正文；AMI/AliMeeting 都是会议语料，迁移到日常多人闲聊与中英混说场景未验；100ms 节拍的端到端延迟数字摘要未给。</p>
+<p><strong>摘要译文</strong>：在多人对话中，语音 agent 必须根据音频上下文决定保持沉默、附和某位说话人还是接过话轮。先前研究主要聚焦双人对话中的轮次预测；然而准确的语音预报本身并不决定恰当的 agent 动作。我们推出 RealTimeTurn，一个可检视的实时系统，用于因果多人话轮感知与动作选择。每 100ms，未来活动预测器估计各参与者未来 2 秒的语音活动（AUPRC：AMI 英语 0.823、AliMeeting 普通话 0.855），动作策略为沉默参与者选择 WAIT、BACKCHANNEL（BC）或 SPEAK。44 场留出会议上，支持对齐策略（SA Policy）在合理性过滤评测下 macro-F1 胜过梯度提升策略（GB Policy）（0.369 vs 0.329；配对差 0.040，95% CI [0.018, 0.061]），插话与误启动分别减少 71% 与 76%。然而旧的语料事件评测反转这一排名。120 个片段的盲法双语研究未发现感知恰当性的可靠总体差异（SA 减 GB：-0.29，95% CI [-0.80, 0.21]），促使作者保留 GB Policy 用于演示。通过回放、实时麦克风与混合模式，RealTimeTurn 暴露预测、不确定性、动作与延迟，使预测准确率与动作质量之间的差距可检视。</p>
+<hr>
+<h3 id="4-note-to-selfasr-给自己记实体小抄按声音检索流式-wer-相对降-2729">4. Note to Self：ASR 给自己记实体小抄，按声音检索，流式 WER 相对降 27–29%
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.23471"  target="_blank" rel="noopener"
+    >2612.23471</a></p>
+<p><strong>一句话</strong>：HWM 把 ASR 自己假设出的实体以软 token 写进冻结语音 LLM 的共享文本-音频嵌入空间，解码时按投影音频检索注入，无需预知词表，Fisher 流式相对 WER 降 27.0–29.0%。</p>
+<p><strong>贡献/机制</strong>：人类听者会随通话展开适应对话的复现词汇，ASR 系统不会。会话 ASR 是开放世界的：有用实体事先未知，新实体在通话中途出现。已有文本偏置假定预先指定的词表或有界窗口内的可信历史，而把识别器自己的转写喂回去会传播错误、损害识别。作者提出开放词表假设写入记忆（HWM），一个位于冻结语音 LLM 识别器共享文本-音频嵌入空间中的锚定实体存储：HWM 把自己 ASR 假设中的实体写为软 token；轻量检索头以投影音频查询存储，注入匹配条目引导解码。无需预知词表或真值，同一机制服务批量与分块流式推理；检索按声音键控，记忆由此把冻结识别器适配到通话词汇，声学查询对口语变体有提示性的容忍。作者：Shanil Puri、Woojeong Jin、Yashish M. Siriwardena、Cindy Tseng、Jayadev Billa、Tanmay Laud、Mufan Sang、Shinji Watanabe、Subhabrata Mukherjee。upvotes 0。</p>
+<p><strong>数值结果</strong>：TRADE 上，HWM 在每个评测格子的 WER 点估计都低于无上下文下限（Fisher、AgentCalls 与 15 场未见 TEDLIUM 讲座上会话级或录音级配对 bootstrap p &lt; 0.001）：Fisher 批量相对 WER 降 13.1–14.6%、流式较流式下限降 27.0–29.0%（挽回相对离线下限分块惩罚的 76–84%），AgentCalls 降 4.3–6.0%，干净 TEDLIUM 批量 12.7%、流式 14.6%。公开冻结 Canary-Qwen-2.5B 上八个格子点估计全胜（六个显著），AgentCalls 上保留约一半朗读增益。已知对话一方（如语音 agent 的轮次）时，联合训练的文本适配器带来进一步增益。</p>
+<p><strong>批判性分析</strong>：机制设计很讲究：按声音而非拼写检索，绕开了&quot;转写错了就检索不到&quot;的自举陷阱；软 token 注入而非硬偏置，错误实体不至于绑架解码；冻结识别器意味着现成语音 LLM 都能套。流式增益大于批量也合理——分块推理丢的正是长程词汇上下文，记忆把这块补回来，挽回 76–84% 分块惩罚是硬数字。保留意见：实体写入的门控（什么值得记、记错了如何遗忘）决定长通话下记忆污染程度，摘要未展开；AgentCalls 增益明显小于 Fisher，合成/客服域的实体分布差异要警惕；记忆容量与检索延迟随通话时长增长的账未报；对中文同音字密集的场景，按声音检索的混淆风险需自验。</p>
+<p><strong>摘要译文</strong>：人类听者会随通话展开适应对话的复现词汇；ASR 系统不会。会话 ASR 是开放世界的：有用实体事先未知，新实体在通话中途出现。已有文本偏置假定预先指定的词表或有界窗口内的可信历史，而把识别器自己的转写喂回去会传播错误并损害识别。我们推出开放词表假设写入记忆（HWM），一个位于冻结语音 LLM 识别器共享文本-音频嵌入空间中的锚定实体存储。HWM 把自己 ASR 假设中的实体写为软 token；轻量检索头以投影音频查询存储并注入匹配条目引导解码。无需预知词表或真值，同一机制服务批量与分块流式推理。因为检索按声音键控，记忆把冻结识别器适配到通话词汇，声学查询对口语变体提供提示性的容忍。TRADE 上，HWM 在每个评测格子达到低于无上下文下限的 WER 点估计（Fisher、AgentCalls 与 15 场未见 TEDLIUM 讲座上会话级或录音级配对 bootstrap p &lt; 0.001），Fisher 批量相对 WER 降 13.1–14.6%、流式较流式下限降 27.0–29.0%（挽回相对离线下限分块惩罚的 76–84%），AgentCalls 降 4.3–6.0%，干净 TEDLIUM 批量 12.7% / 流式 14.6% 相对 WER 降。公开冻结 Canary-Qwen-2.5B 上，HWM 八个评测格子 WER 点估计全胜（六个显著），AgentCalls 上保留约一半朗读增益。当对话一方已知、如语音 agent 的轮次时，联合训练的文本适配器带来进一步增益。</p>
+<hr>
+<h3 id="5-纯语音缩放律容量饥渴型增长追平文本语言能力要多几个数量级算力">5. 纯语音缩放律：容量饥渴型增长，追平文本语言能力要多几个数量级算力
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.24604"  target="_blank" rel="noopener"
+    >2612.24604</a></p>
+<p><strong>一句话</strong>：50 余个配置、7M 小时语料的 IsoFLOP 研究给出纯语音 LM 缩放律：最优容量随算力以 C^0.70 增长、数据仅 C^0.34，7B 外推误差 0.25% 内，但语言能力追平同语料文本 LM 需多几个数量级算力。</p>
+<p><strong>贡献/机制</strong>：近期统一语音 tokenizer 旨在同时捕捉副语言与声学线索和语言内容，使纯语音语言模型（spoken LM）无需文本监督即可建模&quot;说了什么&quot;与&quot;怎么说的&rdquo;。但当单个下一 token 目标须联合建模从局部声学到全局语言结构的多尺度抽象时，spoken LM 如何随算力 C 缩放、与文本 LM 如何比较，仍不清楚。作者在 7M 小时语料抽取的语音上从零训练 50 余个模型配置做 IsoFLOP 分析：先证明验证损失是核心语言、嗓音与声学属性的可靠代理，再导出损失随容量 N 与数据 D 改善的神经缩放律。作者：Adel Moumen、Eeshan Gunesh Dhekane、Dan Busbridge、Tatiana Likhomanenko、Zakaria Aldeneh、Jie Chi、Maureen de Seyssel。upvotes 0。</p>
+<p><strong>数值结果</strong>：缩放呈容量饥渴型（N* ∝ C^0.70 vs D* ∝ C^0.34），使 spoken LM 随规模增长相对文本 LM 越来越数据高效。训练至 7B 参数的算力最优 spoken LM 验证外推，损失预测误差 0.25% 内，且匹敌或超过文本初始化的 spoken LM。与同语料转写训练的文本 LM 比较，spoken 与文本 LM 遵循不同缩放轨迹，spoken LM 达到可比语言准确率需多几个数量级算力。</p>
+<p><strong>批判性分析</strong>：这是给&quot;纯语音端到端&quot;路线算总账的论文，结论两面都重要：一面是 7B 纯语音能匹敌文本初始化，说明文本预训练不是必需品；另一面是语言能力的算力税高达几个数量级，统一 tokenizer 把声学细节与语言结构塞进同一目标的代价被量化了。N* 指数 0.70 意味着继续堆数据不如堆参数，对数据采集策略是直接指导。保留意见：结论强依赖所用统一 tokenizer 的帧率与码本设计，换 tokenizer 指数可能漂移；&ldquo;验证损失是可靠代理&quot;在副语言属性上成立到什么程度决定缩放律的外推边界；7M 小时语料的语言/域构成未在摘要说明，多语言与中文结论需谨慎；与&quot;文本初始化 + 语音中期训练&quot;的混合路线比总账时，文本预训练的摊销成本口径要看正文。</p>
+<p><strong>摘要译文</strong>：近期统一语音 tokenizer 旨在捕捉副语言与声学线索以及语言内容，使纯语音语言模型（spoken LM）无需文本监督即可建模不仅说了什么、还有怎么说的。然而当单个下一 token 目标必须联合建模从局部声学到全局语言结构的多尺度抽象时，spoken LM 如何随算力 C 缩放、或与文本 LM 如何比较，仍不清楚。遵循 IsoFLOP 方法，在 7M 小时语料抽取的语音上从零训练 50 余个模型配置，我们首先证明验证损失是核心语言、嗓音与声学属性的可靠代理。基于这一联系，我们导出描述损失如何随容量 N 与数据 D 改善的神经缩放律，揭示容量饥渴型区间（N* ∝ C^0.70 vs D* ∝ C^0.34），使 spoken LM 随规模增长相对文本 LM 越来越数据高效。我们通过训练至 7B 参数的算力最优 spoken LM 验证外推，损失预测误差在 0.25% 内，且匹敌或超过文本初始化的 spoken LM。最后，与同语料转写训练的文本 LM 比较，我们证明 spoken 与文本 LM 遵循不同的缩放轨迹，spoken LM 达到可比语言准确率需要多几个数量级算力。</p>
+<hr>
+<h3 id="6-irodori-tts-v5单模型包办克隆音色设计风格局部标签日语汉字读音-951">6. Irodori-TTS v5：单模型包办克隆/音色设计/风格/局部标签，日语汉字读音 95.1%
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.20156"  target="_blank" rel="noopener"
+    >2612.20156</a></p>
+<p><strong>一句话</strong>：Irodori-TTS v5 是开源日语 TTS，流匹配 DiT 生成音频 VAE 连续潜变量，单模型支持 120 秒参考零样本克隆、自由描述音色设计与风格控制、文本内标签局部控制，读音准确率 95.1% 为所比开源模型最高。</p>
+<p><strong>贡献/机制</strong>：Irodori-TTS v5 是扩散 Transformer，以流匹配训练，生成音频变分自编码器（VAE）的连续潜变量。单个模型支持：最长 120 秒参考音频的零样本音色克隆、自由形式说话人描述的音色设计、演绎描述的风格控制、写在文本内的标签做局部控制、以及续接已有录音。训练数据约 123,000 小时语音，其字幕与标签由微调过的音频语言模型撰写。另发布 MeanFlow 蒸馏模型，四步生成、无需无分类器引导，读音准确率与说话人相似度接近 40 步模型。作者：Chihiro Arata。upvotes 5。代码与权重已发布（GitHub Aratako/Irodori-TTS 与 Hugging Face Aratako/Irodori-TTS-v5-Small）。</p>
+<p><strong>数值结果</strong>：Joyo Kanji Yomi Benchmark: Parakeet Edition 上，无参考音频读音准确率 95.1%，为所比较开源模型中最高；MeanFlow 蒸馏版四步生成保持接近 40 步模型的读音准确率与说话人相似度。</p>
+<p><strong>批判性分析</strong>：单作者、12.3 万小时、一个模型把克隆/设计/风格/局部标签/续接全收进来，且标注管线用音频 LM 自产字幕与标签——这是&quot;数据标注自动化 + 控制接口统一&quot;的完整开源样本，对日语 TTS 生态的参考价值大于单项分数。汉字读音基准选得准：日语 TTS 的硬伤就是多音字读音，95.1% 是可核查的硬指标。保留意见：只报读音一个数字，自然度、相似度、风格遵循的定量评测摘要未给；&ldquo;所比较开源模型&quot;的名单与口径要看正文；123,000 小时数据的来源与授权、音频 LM 标注的错误率未说明；四步蒸馏版&quot;接近&quot;的具体差距未量化。</p>
+<p><strong>摘要译文</strong>：我们推出 Irodori-TTS v5，一个开源日语文本转语音模型。它是以流匹配训练的扩散 Transformer，生成音频变分自编码器（VAE）的连续潜变量。单个模型支持最长 120 秒参考音频的零样本音色克隆、自由形式说话人描述的音色设计、演绎描述的风格控制、写在文本内的标签做局部控制，以及续接已有录音。它在约 123,000 小时语音上训练，其字幕与标签由微调过的音频语言模型撰写。Joyo Kanji Yomi Benchmark: Parakeet Edition 上，Irodori-TTS v5 无参考音频达到 95.1% 读音准确率，为我们所比较开源模型中最高。我们还发布 MeanFlow 蒸馏模型，四步生成、无需无分类器引导，读音准确率与说话人相似度接近 40 步模型。代码与权重见 <a class="link" href="https://github.com/Aratako/Irodori-TTS"  target="_blank" rel="noopener"
+    >https://github.com/Aratako/Irodori-TTS</a> 与 <a class="link" href="https://huggingface.co/Aratako/Irodori-TTS-v5-Small"  target="_blank" rel="noopener"
+    >https://huggingface.co/Aratako/Irodori-TTS-v5-Small</a>。</p>
+<hr>
+<h3 id="7-46m-参数八语言流式-tts单核-1669-倍实时首音-1380ms">7. 4.6M 参数八语言流式 TTS：单核 16–69 倍实时，首音 13–80ms
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.24460"  target="_blank" rel="noopener"
+    >2612.24460</a></p>
+<p><strong>一句话</strong>：4.6M 参数模型在单 CPU 核上边收文本边说八种语言，音色与语言分离查表实现跨语言音色迁移，平均 WER 2.4%，比 Piper 低 0.9 点、比 MMS-TTS 低 6.7 点。</p>
+<p><strong>贡献/机制</strong>：覆盖多语言且能克隆音色的合成器有数亿参数、需要显卡；几百万参数的只能在处理器上跑且每种语言一个。本文构建 460 万参数的单模型，文本到达即说八种语言，跑在一个处理器核上。三点设计：其一，音色与语言以分离的查找表进入网络，使一种语言录制的音色能读其余七种语言，且没有说话人在两种语言中都被录过；其二，注意力与卷积只看词块与过去，流式与整句音频匹配到信号以下 59 dB，代价是预测自然度降 0.19、词错误率无损；其三，把音高与频谱包络的时间分布匹配到录音的损失，减少让低沉嗓音听起来机械、而词错误率测不出的过平滑。作者：Andrija Petrović、Boris Delibašić、Miloš Milićević、Vasilije Todorović。upvotes 0。代码与模型已发布。</p>
+<p><strong>数值结果</strong>：123 小时公开录音上平均词错误率 2.4%，比 Piper 低 0.9 点、比 MMS-TTS 低 6.7 点（不含阿拉伯语 4.4%），单核 16–69 倍实时，首音计算 13–80ms。5.0M 参数变体克隆未见音色的词错误率低于 XTTS-v2 与 OmniVoice，但说话人相似度较低；训练时以两个说话人网络作判别器，克隆音色在其他语言中与在英语中同样相似于原说话人。</p>
+<p><strong>批判性分析</strong>：这是反&quot;越大越好&quot;的扎实工程论文：分离查表解决跨语言音色、因果分块解决流式一致性、分布匹配损失解决过平滑，每招都对着一个可测的毛病，且把&quot;自然度降 0.19&quot;这种代价明码标价。单核实时倍数与首音延迟对端侧语音 agent 是直接可用的数字。保留意见：123 小时、八语言的每语言数据量与 WER 分项未在摘要给出，平均值可能掩盖弱语言；自然度只有预测指标、无人类听测；克隆相似度低于大模型是诚实交代，但低多少未量化；音色查表方案对未见说话人的泛化靠 5.0M 变体，两个模型的关系与切换成本要看正文。</p>
+<p><strong>摘要译文</strong>：覆盖许多语言且克隆音色的语音合成器有数亿参数、需要显卡；几百万参数的在处理器上运行，但每种语言各服务一个。我们构建一个 460 万参数的模型，在一个处理器核上文本到达即说八种语言。第一，音色与语言以分离的查找表进入网络，使一种语言录制的音色读其余七种语言，且没有说话人在两种语言中都被录过。第二，注意力与卷积只看词块与过去，使流式与整句音频匹配到信号以下 59 dB，代价是预测自然度 0.19、词错误无损。第三，把音高与频谱包络的时间分布匹配到录音的损失，减少让低沉嗓音听起来机械、而词错误率测不出的过平滑。123 小时公开录音上，该模型平均词错误率 2.4%，比 Piper 低 0.9 点、比 MMS-TTS 低 6.7 点（不含阿拉伯语 4.4%），单核 16–69 倍实时，首音计算 13–80ms。500 万参数变体克隆未见音色的词错误率低于 XTTS-v2 与 OmniVoice，但说话人相似度较低；训练时以两个说话人网络作判别器，克隆音色在其他语言中与在英语中同样相似于其说话人。代码与模型已发布。</p>
+<hr>
+<h3 id="8-tilestream编解码码率决定图块粒度视觉-token-省-2535-倍还保全空间覆盖">8. TileStream：编解码码率决定图块粒度，视觉 token 省 2.5–3.5 倍还保全空间覆盖
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.24502"  target="_blank" rel="noopener"
+    >2612.24502</a></p>
+<p><strong>一句话</strong>：TileStream 是编解码引导的 omni VLM，以码率定 RGB 观测粒度、因果一秒窗口交织图块/音频/文本，单阶段约 10.2B token 后训练适配 Qwen3.5-9B，StreamingBench 57.51。</p>
+<p><strong>贡献/机制</strong>：离线视频理解与流式交互都需要宽时间覆盖，但稠密帧 token 化使长视频处理昂贵。编解码方法利用视频可预测性减少 token，但图块选择会遗漏空间区域，运动/残差接口又引入专用编码器与对齐阶段。TileStream 是面向离线视频问答与流式音视频交互的编解码 omni VLM：它在因果一秒窗口中交织视觉图块、对齐音频与文本，一个模型处理离线问答与增量流式，其语言模型决定何时回应、以何种输出速率回应。分词器以编解码码率设定 RGB 观测的空间粒度：可预测的相邻区域合并为粗图块，编码代价更高的区域保留更细粒度；由此保留每个采样帧的完整空间覆盖并复用预训练 RGB 视觉编码器，单阶段约 10.2B token 后训练把 Qwen3.5-9B 适配到两种设置。作者：Kaichen Zhang、Wei Liu、Wei Huang、Peixian Chen、Weibo Gu、Xing Sun、Xiaojuan Qi。upvotes 10。</p>
+<p><strong>数值结果</strong>：六个基准上视觉 token 比稠密输入少 2.5–3.5 倍，256 帧前缀首 token 时间从 10.50 秒降到 3.51 秒。OVO-Bench 63.08、StreamingBench 57.51，胜编解码类模型 9 点以上，OVO-Bench 与其基座模型持平（+0.46），StreamingBench 提高 9.28 点、Video-MME-v2 准确率提高 4.28 点。</p>
+<p><strong>批判性分析</strong>：用编解码器已经算好的码率当&quot;哪里值得细看&quot;的免费显著性信号，比再训一个选择器聪明，且&quot;合并而非丢弃&quot;保住全空间覆盖，堵住了图块选择漏看小目标的洞；语言模型自己决定回应时机与速率，与全双工的&quot;何时说&quot;问题同构。保留意见：码率反映的是压缩难度而非语义重要性，静态但关键的文字/表情区域可能被粗合并；2.5–3.5 倍 token 节省的对照基线帧率与分辨率口径要看正文；流式评测的回应延迟与打断行为未报，StreamingBench 分数不等于交互体验；10.2B token 后训练的数据构成未在摘要说明。</p>
+<p><strong>摘要译文</strong>：离线视频理解与流式交互需要宽时间覆盖，但稠密帧 token 化使长视频处理昂贵。编解码方法利用视频可预测性减少 token，然而图块选择遗漏空间区域，运动/残差接口引入专用编码器与对齐阶段。我们推出 TileStream，一个面向离线视频问答与流式音视频交互的编解码 omni VLM。TileStream 在因果一秒窗口中交织视觉图块、对齐音频与文本，使一个模型处理离线问答与增量流式，其语言模型决定何时回应、以何种输出速率回应。为使视频输入高效，其分词器以编解码码率设定 RGB 观测的空间粒度：可预测的相邻区域合并为粗图块，编码代价更高的区域保留更细粒度。这保留每个采样帧的完整空间覆盖并复用预训练 RGB 视觉编码器，使单阶段约 10.2B token 后训练把 Qwen3.5-9B 适配到两种设置。六个基准上，TileStream 视觉 token 比稠密输入少 2.5–3.5 倍，256 帧前缀首 token 时间从 10.50 秒降到 3.51 秒。它在 OVO-Bench 达到 63.08、StreamingBench 57.51，胜编解码类模型 9 点以上，OVO-Bench 与其基座模型持平（+0.46），同时 StreamingBench 提高 9.28 点、Video-MME-v2 准确率提高 4.28 点。</p>
+<hr>
+<h3 id="9-delta-softmax-attention给全注意力装按-key-擦除262k-状态压-12-倍到-689mb">9. Delta-Softmax Attention：给全注意力装按 key 擦除，262K 状态压 12 倍到 689MB
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.20844"  target="_blank" rel="noopener"
+    >2612.20844</a></p>
+<p><strong>一句话</strong>：Delta-Softmax 以阈值余弦核给全注意力加按 key 选择性擦除，擦除容量随维度指数增长、同龄持久事实零衰减，冻结 Qwen3.5-9B 仅加 0.38% 参数即在 LongBench v2 胜全记忆。</p>
+<p><strong>贡献/机制</strong>：长上下文推理须让持久事实保持可及，同时丢弃被覆盖的状态与已关闭的草稿。然而只追加的注意力内存线性增长，固定大小递推撞上严格的秩上限，衰减注意力变体又削弱持久事实。Delta-Softmax Attention 以阈值余弦核给全注意力配备按 key 选择性擦除：其无干扰擦除容量随维度指数增长，同龄持久事实零衰减。页对齐核与 Survival-Time RoPE 把并行训练中的软衰减转化为推理时的物理页移除，解锁 0.0 B/tok 的 3:1 混合，并使测试时算力缩放的渐近对数斜率翻倍。对冻结模型，Zero-LoRA 自蒸馏与选择性擦除强化学习（RLSE）适配 Qwen3.5-9B。作者：Ping Guo、Tiantian Zhang、Rui Zhang、Xiaotian Song、Xi Lin、Mingxuan Yuan。upvotes 11。</p>
+<p><strong>数值结果</strong>：原生预训练中解决 8 倍超秩覆盖、以零困惑度差距移除过时页。冻结模型适配仅加 0.38% 参数，在 2048 MB 下 LongBench v2 胜全记忆（54.87% vs 53.28%），262K token 状态压缩 12.0 倍到 689 MB、0.0 B/tok。</p>
+<p><strong>批判性分析</strong>：问题框架对长音频/长对话同样成立：持久事实（用户偏好、已确认实体）与可丢弃状态（草稿、被纠正的说法）需要不同的遗忘曲线，统一衰减必然误伤前者；&ldquo;训练软衰减、推理物理删页&quot;的转换是把可微性与真实内存节省接起来的关键一招。保留意见：主张强度很高（指数容量、零差距、斜率翻倍），摘要层面的每个数字都需要正文的对照设置支撑，尤其 LongBench v2 只领先 1.59 点且在特定内存预算下；擦除的判定信号来自哪里、误删持久事实的代价如何度量未在摘要展开；3:1 混合与 0.0 B/tok 的口径（哪些层、什么精度）要核对；RLSE 的训练成本与稳定性未知。</p>
+<p><strong>摘要译文</strong>：长上下文推理必须让持久事实保持可及，同时丢弃被覆盖的状态与已关闭的草稿。然而只追加的注意力内存线性增长，固定大小递推撞上严格的秩上限，衰减注意力变体削弱持久事实。我们推出 Delta-Softmax Attention，以阈值余弦核给全注意力配备按 key 选择性擦除。其无干扰擦除容量随维度指数增长，同龄持久事实零衰减。页对齐核与 Survival-Time RoPE 把并行训练中的软衰减转化为推理时的物理页移除，解锁 0.0 B/tok 的 3:1 混合，并使测试时算力缩放的渐近对数斜率翻倍。Delta-Softmax 在原生预训练中解决 8 倍超秩覆盖并以零困惑度差距移除过时页。对冻结模型，Zero-LoRA 自蒸馏与选择性擦除强化学习（RLSE）以 0.38% 新增参数适配 Qwen3.5-9B，在 LongBench v2 胜全记忆（2048 MB 下 54.87% vs 53.28%），并把 262K token 状态压缩 12.0 倍到 689 MB、0.0 B/tok。</p>
+<hr>
+<h3 id="10-sage-evolve评测与训练双环分离黑盒动态题库防刷榜35b-a3b-长上下文拉满">10. Sage Evolve：评测与训练双环分离，黑盒动态题库防刷榜，35B-A3B 长上下文拉满
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.24800"  target="_blank" rel="noopener"
+    >2612.24800</a></p>
+<p><strong>一句话</strong>：Sage Evolve 是开源自进化后训练框架，观察环（Sage Atlas）独立于训练反馈演化、黑盒隔离防泄漏与刷分，35B-A3B 模型 RULER 128K 97.8、MRCR v2 256K 95.8、IFBench 84.2。</p>
+<p><strong>贡献/机制</strong>：维持自进化后训练的关键与其说是训练执行，不如说是评测能否持续暴露真实能力缺口——静态、暴露的基准很快饱和并招致过拟合或 rubric 刷分。Sage Evolve 是建在双环架构上的开源框架，把模型优化与动态能力观察配对：观察持续引导训练优先级，其评测组件 Sage Atlas 独立于训练反馈演化，以防泄漏与刷分。Sage Atlas 把评测从固定测试转向动态题库、从单基准转向能力矩阵、从白盒暴露转向黑盒隔离，并以因果一致性检查、固定锚点与版本化存档支撑。执行侧经实验树记忆、严格数据门与跨轮技能蒸馏把诊断转化为迭代更新。作者：Guangran Cheng、Youqing Fang、Xincong Hu、Lingkai Kong、Xintian Shen、Hanyu Sun、Yanan Sun、Yinhao Tang、Yue Wu、Yicheng Xu、Lin Yang、Zhuo Zhang、Qi Zhang。upvotes 35。</p>
+<p><strong>数值结果</strong>：应用于 35B 参数 MoE 模型（3B 激活），Sage-Evolve-35B-A3B 胜过多代基线，增益强力迁移到公开基准——RULER 128K 97.8、MRCR v2 256K 95.8、IFBench 84.2。</p>
+<p><strong>批判性分析</strong>：与昨日 ArtRL（改任务）、SENS（造题）连起来看，自进化三件套正在补齐：改任务、造题、以及这一篇的&quot;防评测被自己污染&rdquo;。评测环独立演化 + 黑盒隔离 + 固定锚点，是把&quot;训练集泄漏&quot;从道德问题变成架构问题的正确做法，长上下文两个近满分数字也说明这套环至少没把模型练偏。保留意见：摘要未给基线数字与轮次/算力账，&ldquo;胜过多代基线&quot;无从量化；动态题库的生成者是谁、题库质量如何审计，决定黑盒隔离是真隔离还是换个地方泄漏；RULER/MRCR 近饱和后区分度有限，增益是否来自针对性数据要看消融；框架开源的完整度（Atlas 题库是否随附）未在摘要说明。</p>
+<p><strong>摘要译文</strong>：维持自进化后训练的关键与其说是训练执行，不如说是评测能否持续暴露真实能力缺口，因为静态、暴露的基准很快饱和并招致过拟合或 rubric 刷分。我们推出一个开源框架，建在把模型优化与动态能力观察配对的双环架构上。观察持续引导训练优先级的同时，其评测组件 Sage Atlas 独立于训练反馈演化，以防泄漏与刷分。具体而言，Sage Atlas 把评测从固定测试转向动态题库、从单基准转向能力矩阵、从白盒暴露转向黑盒隔离，并以因果一致性检查、固定锚点与版本化存档支撑。执行侧经实验树记忆、严格数据门与跨轮技能蒸馏把诊断转化为迭代更新。应用于 35B 参数 MoE 模型（3B 激活），Sage-Evolve-35B-A3B 胜过多代基线，增益强力迁移到公开基准——RULER 128K 97.8、MRCR v2 256K 95.8、IFBench 84.2。</p>
+<hr>
+<h2 id="简报">简报
+</h2><h3 id="11-pitch-rope给音高装-rope相对音高-363519和声-232535">11. Pitch-RoPE：给音高装 RoPE，相对音高 36.3%→51.9%、和声 23.2%→53.5%
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.25128"  target="_blank" rel="noopener"
+    >2612.25128</a></p>
+<p>音频语言模型能命名单个音符、判断两音高低，但构成旋律与和声的相对音高（音程与和弦）远远落后；作者论证瓶颈是结构性的——音频 token 不暴露对数频率音高的平移对称性。Pitch-RoPE 是轻量侧流，把旋转位置嵌入（RoPE）带到音高：按对数频率旋转注意力，使音程对移调不变；三阶色度双谱分离共享相同成对音程的和弦（如大三与小三）；只读问题的门控自学判断问题需要相对音高、绝对音高还是都不需要，无路由标签、未见措辞亦可。约 49k 音高条目（四种合成波形）训练后，Qwen2.5-Omni-7B 官方 PitchBench 相对音高从同数据微调 36.3% 升到 51.9%、和声 23.2% 升到 53.5%，音程与和弦领先 GPT-6.3 Astra 47–79 点，MusicListenBench 真实吉他旋律与和弦 82.9% 与 83.1%，34 种训练未见真实乐器 86.0%，同时保留语音与通用音频；消融确认增益来自几何本身，配方原样迁移到 Audio Flamingo 3 与 Gemma 4。作者：Haochen Luo、Qi Liu。upvotes 0。值得留意：&ldquo;结构对称性缺失&quot;这类诊断比堆数据高明，且迁移性已验；但训练全是合成波形，真实音乐的泛化只靠两个基准背书，代码已发布可复现。</p>
+<hr>
+<h3 id="12-cockatiel-singer25hz-混合音乐表示--注意力锚定后训练锚住上下文用法而非码本身">12. Cockatiel Singer：25Hz 混合音乐表示 + 注意力锚定后训练，锚住上下文用法而非码本身
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.24481"  target="_blank" rel="noopener"
+    >2612.24481</a></p>
+<p>歌曲生成面临表示保真与自回归可靠性之隙：可比每 token 容量下，更高帧率保留更多时间与声学细节，却拉长误差累积的预测链；更低帧率易建模却限制保真，音乐中人声与伴奏数分钟共同演化使张力尤甚。Cockatiel Singer 保留 25Hz 混合音乐表示与单个预训练指令骨干，靠后训练处理长程生成：on-policy 自蒸馏提供稠密 token 级反馈，却在音乐实验中破坏正常续写，作者假设其迁移受限部分源于表示歧义——相似音乐内容可对应显著不同的 token 序列，扰动探针显示音频嵌入相似度高而码一致性低。由此提出注意力锚定策略优化（AAPO），结合解码歌曲奖励与上下文用法的注意力锚：锚允许码预测改变，同时调节模型如何取用歌词、指令与音乐历史。SongEval、SongBench 与 Audiobox 评测显示生成胜过监督训练；同奖励下锚进一步抬高三项分数，并比无锚优化保留更多文本对齐与所测模型行为。作者：Xiangyu Zhang、Xiaohuai Le、Lishi Zuo、Xiong Cai、Xinlei Niu、Daijiao Liu、Xianjun Xia、Chuanzeng Huang、Lina Yao。upvotes 0。值得留意：&ldquo;码歧义使 token 级蒸馏失效&quot;是对语音/音频 token 后训练的通用警告，锚定用法而非表面码的解法可迁移；但摘要无具体分数，增益幅度待正文。</p>
+<hr>
+<h3 id="13-aasist426000-小时-42-语料训深伪检测15-基准-pooled-eer-405为已发布最佳四分之一">13. AASIST4：26,000 小时 42 语料训深伪检测，15 基准 pooled EER 4.05%、为已发布最佳四分之一
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.23279"  target="_blank" rel="noopener"
+    >2612.23279</a></p>
+<p>语音深伪检测器在自家基准上看似解决，遇到新生成器、语言与信道的音频就崩——而那正是需要它们的地方。AASIST4 是 W2V-BERT 2.0 前端加放大加深的 AASIST 图后端，在 42 个语料、40 余种语言、26,000 小时上训练；15 个公开测试基准加五个新的阿拉伯语、俄语与构音障碍基准上评测，15 个上 pooled EER 4.05%，比在全部基准上计分的最佳已发布检测器（16.3%）低四倍，20 个测试集 16 个最佳，十个基准 EER 低于 1%，强噪声与时间拉伸下仍比任何已发布系统在干净音频上更准。80 余个训练模型的研究解释原因：前端最重要；训练数据而非架构造成与已发布系统的差距；增强必不可少（去掉 pooled EER 升 59%）；KAN 层在规模下无帮助。剩余难点在未见生成器家族、对抗过滤、单元选择与商用嗓音。作者同时推出 Speech Anti-Spoofing Arena（76 系统、34 数据集开放榜）与三个新基准，模型、代码、数据与 Arena 均发布。作者：Kirill Borodin、Maxim Maslov、Vasilii Kudryavtsev、German Berezin、Ksenia Lysikova、Nikita Vasiliev、Ivan Viakhirev、Grach Mkrtchian。upvotes 0。值得留意：与昨日 ReplayBench 的&quot;重放难查&quot;互补——合成检测靠数据规模可解，重放与未见生成器仍是缺口；&ldquo;数据而非架构&quot;与增强消融是可直接抄的结论。</p>
+<hr>
+<h3 id="14-rh-h3-infinite33b-音视频扩散在-8-张-5090-上跑满-11-实时600-秒无-nvlink">14. RH-H3 Infinite：33B 音视频扩散在 8 张 5090 上跑满 1:1 实时，600 秒无 NVLink
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.24571"  target="_blank" rel="noopener"
+    >2612.24571</a></p>
+<p>RH-H3 Infinite 以 33B MiniMax-H3 扩散 Transformer 在八张 RTX 5090、两条 PCIe 交换、无 NVLink 上维持端到端 1:1 音视频生成：两次运行各产出 600.167 秒立体声音频与 768×1,344、24 fps 视频，热身后首请求到本地发布 596.061 与 596.697 秒（实时因子 0.9932 与 0.9942）。固定窗口界定每步工作量却反复把模型暴露给自身预测；作者用四步自强制蒸馏（4-NFE），融合旋转与 NVFP4-RHT16 打包，单一稀疏掩码同时调度 PCIe 传输与 CUDA 核重填，压缩使每 GPU 对每稀疏层请求字节在语音段减少 66.81%，解码窗口平均间隔从 4.275 降到 4.216 秒、低于 4.25 秒播放预算。十分钟尺度上校正使新潜变量协方差距离减少 16.7%，但对携带前行的七个潜帧几乎无改变；位置匹配参考在四对短运行中都减少尾部距离。作者：Haonan Li、Linxin Guo、Hongyuan Liang、Haojie Ren、Yu Tang、Simeng Tao、Jian Wen、Hao Yang、Xiaoya Yang、Dehai Yu、Huajian Yu、Yihan Zhang、Zhu Zhang。upvotes 0。值得留意：这是系统工程报告而非模型论文，价值在&quot;消费级卡无 NVLink 也能 1:1&quot;的完整账本；但画质/音质随十分钟漂移的定量评测摘要只给了协方差距离，观感退化待样例验证。</p>
+<hr>
+<h3 id="15-certmem记忆冲突别硬选赢家只答所有优选修复都成立的确定答案">15. CertMem：记忆冲突别硬选赢家，只答所有优选修复都成立的&quot;确定答案&rdquo;
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.24625"  target="_blank" rel="noopener"
+    >2612.24625</a></p>
+<p>长期记忆是与用户及其他 agent 共事数周的 LLM agent 的关键组件，但已有 agent 记忆隐含假定记忆事实间的每次冲突都有单一赢家：让模型选一个版本、新条目覆盖旧条目、或读时把冲突消解成一个值。作者证明当证据只部分排序各版本（事实记录得晚、未经核实的报告、无日期陈述）或事实依赖于另一个已改变的事实时，该假定崩坏，记忆返回自信但无据的答案。CertMem 借不一致数据库理论的&quot;确定答案&rdquo;：把 LLM 从每场会话抽取的内容存为键约束、依赖规则与删除之下的版本，以来源与有效时间导出的部分优先级排序，仅当某值在记忆的每个优选修复中都成立时才返回，否则报告答案未定及原因。确定答案是可靠的、与事实写入顺序无关、根路径查询多项式时间可算。三个基准、两个 agent harness、三个 LLM 骨干上，CertMem 在依赖变化、删除与部分排序证据下大幅削减错误答案，标准冲突上匹敌最强基线，每题读取 token 比全上下文读少几倍。作者：Enhao Huang、Kaichun Hu、Yiming Li、Mengze Hong、Di Jiang、Wangze Ni、Zhan Qin、Kui Ren。upvotes 9。代码与数据已发布。值得留意：&ldquo;不知道就说不知道且说清为什么&quot;对个人 agent 记忆是正确默认，与 Note to Self 的实体记忆一写一读互补；抽取质量仍是上游瓶颈，确定性保证只覆盖抽取之后。</p>
+<hr>
+<h3 id="16-as1benchagent-生命周期里的-system-one-小决策18-个决策模型准确率-443762">16. AS1Bench：agent 生命周期里的 System-One 小决策，18 个决策模型准确率 44.3–76.2%
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.22634"  target="_blank" rel="noopener"
+    >2612.22634</a></p>
+<p>Agentic 系统在执行全程做大量局部决策，如技能选择、记忆相关性、rubric 评分、回复验证与安全检查。System-One 决策模型兴起为 agent 带来效率与效果新机会，但缺一个横跨整个生命周期的 agent 原生基准。AS1Bench 围绕 agent 生命周期组织、接口统一：15,696 个文本条目、8 域、80 任务，每条 typed 为分类选择、二值判断或序数评分；任务改编自已有基准、由程序规则生成、或抽取自 agent 轨迹与开放环境 rollout；质控用两个前沿语言模型一致同意验证条目，有参考标签处强制三方一致。18 个开放权重与专有决策模型聚合准确率 44.3%–76.2%，头寸充足；18 个中 17 个在 agent 原生条目上低于改编条目，差距集中于长轨迹完成验证，多步失败定位与执行反思触发仍是关键瓶颈。2B–27B 四个匹配参数规模上，最强专用决策模型胜对应直出 Qwen3.5 judge 6.0–8.3 个百分点。基准、预测与评分代码已发布。作者：Zifei Shan、Yao Zhou、Haolin Yan、Dahai Peng、Lifan Zhao、Jizhan Fang、Qian Chen。upvotes 0。值得留意：把&quot;小模型当 agent 的反射弧&quot;做成可测对象很及时，长轨迹完成验证最弱与 PreMortem 的 judge 结论互证；条目全是文本，语音 agent 的实时决策未覆盖。</p>
+<hr>
+<p><em>本日 16 篇（10 精评 + 6 简报），来自 12 月 15 日提交论文 12 篇、12 月 14 日 2 篇、12 月 13 日 1 篇、12 月 12 日 1 篇：音频/语音/音视频 12 篇，长上下文/Agent 系统 4 篇；arXiv 六分类与 HuggingFace 12 月 15、16 日榜合并候选 996 篇，去重后 981 篇未报道。</em></p>
+<hr>
+
+    <blockquote>
+        <p>Cover image by <a class="link" href="https://konachan.com/post/show/227176"  target="_blank" rel="noopener"
+    >reyaes</a></p>
+
+    </blockquote>
+
+</section>
+
+
+    <footer class="article-meta article-footer">
+    
+
+    
+    <section class="article-copyright inline-meta">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+    
+        <link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
+            ><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
+                defer
+                >
+            </script><script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const elementsToRender = [".main-article", ".widget--toc"];
+
+        elementsToRender.forEach(selector => {
+            const element = document.querySelector(selector);
+            if (element) {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false },
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "\\[", right: "\\]", display: true }
+                    ],
+                    ignoredClasses: ["gist"]
+                });
+            }
+        });
+    });
+</script>
+    
+</article>
+
+    
+
+    
+
+<aside>
+    <h2 class="section-title"></h2>
+    <div class="subsection-list">
+        <div class="article-list--tile">
+            
+                
+<article class="has-image">
+    <a href="/zh-cn/p/daily-paper-2026-12-16/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-16" height="150" loading="lazy" src="/zh-cn/p/daily-paper-2026-12-16/cover_hu_f3ad202034a9751e.jpg" srcset="/zh-cn/p/daily-paper-2026-12-16/cover_hu_f3ad202034a9751e.jpg 1x, /zh-cn/p/daily-paper-2026-12-16/cover_hu_cf8d5db3ac6da7b1.jpg 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #4264a580 0%, #c9d5e7C0 100%);">
+            <h2 class="article-title">AI Paper Daily | 2026-12-16</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/zh-cn/p/daily-paper-2026-12-15/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-15" height="150" loading="lazy" src="/zh-cn/p/daily-paper-2026-12-15/cover_hu_fd66dfc0bb0d0b95.jpg" srcset="/zh-cn/p/daily-paper-2026-12-15/cover_hu_fd66dfc0bb0d0b95.jpg 1x, /zh-cn/p/daily-paper-2026-12-15/cover_hu_57a54656aed0d687.jpg 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #49434880 0%, #eae5e1C0 100%);">
+            <h2 class="article-title">AI Paper Daily | 2026-12-15</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/zh-cn/p/daily-paper-2026-12-14/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-14" height="150" loading="lazy" src="/zh-cn/p/daily-paper-2026-12-14/cover_hu_ba324c0571514c06.jpg" srcset="/zh-cn/p/daily-paper-2026-12-14/cover_hu_ba324c0571514c06.jpg 1x, /zh-cn/p/daily-paper-2026-12-14/cover_hu_950f7d1771633159.jpg 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #c5453380 0%, #ead5b5C0 100%);">
+            <h2 class="article-title">AI Paper Daily | 2026-12-14</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/zh-cn/p/daily-paper-2026-12-13/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-13" height="150" loading="lazy" src="/zh-cn/p/daily-paper-2026-12-13/cover_hu_856610afa6419ca6.jpg" srcset="/zh-cn/p/daily-paper-2026-12-13/cover_hu_856610afa6419ca6.jpg 1x, /zh-cn/p/daily-paper-2026-12-13/cover_hu_9c64bf9775795302.jpg 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #49516580 0%, #d8dde6C0 100%);">
+            <h2 class="article-title">AI Paper Daily | 2026-12-13</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/zh-cn/p/daily-paper-2026-12-12/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-12" height="150" loading="lazy" src="/zh-cn/p/daily-paper-2026-12-12/cover_hu_bb5db4e6d88942cb.png" srcset="/zh-cn/p/daily-paper-2026-12-12/cover_hu_bb5db4e6d88942cb.png 1x, /zh-cn/p/daily-paper-2026-12-12/cover_hu_72c07f323239fc1.png 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #30343980 0%, #fcfbf9C0 100%);">
+            <h2 class="article-title">AI Paper Daily | 2026-12-12</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2024 - 
+        
+        2026 鲸鲵 WhaleDolphin
+    </section>
+    
+    <section class="powerby">
+         <br />
+        
+    </section>
+</footer>
+
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+    
+
+            </main>
+        </div>
+        
+<script type="text/javascript" src="/ts/main.acaf849f2b273f6a8368a58b001f336738d0c948d92e79b116467d0c7515f932.js" defer></script>
+
+
+    </body>
+</html>
