@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="概览 10 篇精评 + 6 篇简报，共 16 篇，已对 7 天滚动窗口去重（保留 2026-12-12 及以后报道记录）。原始候选 1023 篇中 24 篇已报道、999 篇未报道；本期 16 篇均为 12 月 17 日提交。 来源构成：arXiv 六分类（cs.CL / cs.LG / cs.AI / cs.SD / eess.AS / cs.CV，限 12 月 15 日及以后提交、每类至多 300 篇；窗口内分别为 300 / 300 / 300 / 41 / 16 / 300 条，cs.CL、cs.LG、cs.AI、cs.CV 触及 300 上限）与 HuggingFace 每日榜（12 月 17 日 46 篇、12 月 18 日 50 篇）合并去重后 1023 篇。预筛选 30 篇中 6 篇已报道、24 篇未报道；预筛选未报道候选贡献 4 篇精评与 3 篇简报，另从原始候选补充 9 篇未报道论文（6 篇精评、3 篇简报）。 主题分布：音频/语音/音视频 13 篇（DuplexKV、ALICE、Pine Voice、Duplex-Qwen3-4B、长音频裁判、音视频反事实、ASR 词表刷新、部分深伪解释审计、DECIDE、Omni-PsyBench、Audio-NSP、SelFoley、SubtleLens），Agent/Harness/本地推理 3 篇（ESPA、Recurva、harness 自诱发 livelock）。 今日关键词：&ldquo;全双工的账本开始逐项结清&rdquo;——DuplexKV 算 KV cache 随会话时长膨胀的账、ALICE 与 Pine Voice 给出可部署的模块化与交错推理形态、Duplex-Qwen3-4B 用 80ms 时钟把轮次行为本身变成可训练对象；与此同时长音频裁判与音视频反事实两篇在问同一件事：模型和裁判到底有没有在听。 精评 1. DuplexKV：全双工缓存随时间而非话量膨胀，逐 token 损失看不见&quot;接话但没内容&quot; 2612.29415\n">
+<title>AI Paper Daily | 2026-12-19</title>
+
+
+<link rel="canonical" href="https://whale-dolphin.github.io/zh-cn/p/daily-paper-2026-12-19/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+
+
+<link rel="stylesheet" href="/scss/style.min.e7f00f2caf1885bc464e1fffc205f1e309200addea5c993a6fab7939075ac7e5.css"><meta property='og:title' content="AI Paper Daily | 2026-12-19">
+<meta property='og:description' content="概览 10 篇精评 + 6 篇简报，共 16 篇，已对 7 天滚动窗口去重（保留 2026-12-12 及以后报道记录）。原始候选 1023 篇中 24 篇已报道、999 篇未报道；本期 16 篇均为 12 月 17 日提交。 来源构成：arXiv 六分类（cs.CL / cs.LG / cs.AI / cs.SD / eess.AS / cs.CV，限 12 月 15 日及以后提交、每类至多 300 篇；窗口内分别为 300 / 300 / 300 / 41 / 16 / 300 条，cs.CL、cs.LG、cs.AI、cs.CV 触及 300 上限）与 HuggingFace 每日榜（12 月 17 日 46 篇、12 月 18 日 50 篇）合并去重后 1023 篇。预筛选 30 篇中 6 篇已报道、24 篇未报道；预筛选未报道候选贡献 4 篇精评与 3 篇简报，另从原始候选补充 9 篇未报道论文（6 篇精评、3 篇简报）。 主题分布：音频/语音/音视频 13 篇（DuplexKV、ALICE、Pine Voice、Duplex-Qwen3-4B、长音频裁判、音视频反事实、ASR 词表刷新、部分深伪解释审计、DECIDE、Omni-PsyBench、Audio-NSP、SelFoley、SubtleLens），Agent/Harness/本地推理 3 篇（ESPA、Recurva、harness 自诱发 livelock）。 今日关键词：&ldquo;全双工的账本开始逐项结清&rdquo;——DuplexKV 算 KV cache 随会话时长膨胀的账、ALICE 与 Pine Voice 给出可部署的模块化与交错推理形态、Duplex-Qwen3-4B 用 80ms 时钟把轮次行为本身变成可训练对象；与此同时长音频裁判与音视频反事实两篇在问同一件事：模型和裁判到底有没有在听。 精评 1. DuplexKV：全双工缓存随时间而非话量膨胀，逐 token 损失看不见&quot;接话但没内容&quot; 2612.29415\n">
+<meta property='og:url' content='https://whale-dolphin.github.io/zh-cn/p/daily-paper-2026-12-19/'>
+<meta property='og:site_name' content='鲸鲵的博客'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-12-19T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-12-19T00:00:00&#43;00:00'/><meta property='og:image' content='https://whale-dolphin.github.io/' />
+<meta name="twitter:title" content="AI Paper Daily | 2026-12-19">
+<meta name="twitter:description" content="概览 10 篇精评 + 6 篇简报，共 16 篇，已对 7 天滚动窗口去重（保留 2026-12-12 及以后报道记录）。原始候选 1023 篇中 24 篇已报道、999 篇未报道；本期 16 篇均为 12 月 17 日提交。 来源构成：arXiv 六分类（cs.CL / cs.LG / cs.AI / cs.SD / eess.AS / cs.CV，限 12 月 15 日及以后提交、每类至多 300 篇；窗口内分别为 300 / 300 / 300 / 41 / 16 / 300 条，cs.CL、cs.LG、cs.AI、cs.CV 触及 300 上限）与 HuggingFace 每日榜（12 月 17 日 46 篇、12 月 18 日 50 篇）合并去重后 1023 篇。预筛选 30 篇中 6 篇已报道、24 篇未报道；预筛选未报道候选贡献 4 篇精评与 3 篇简报，另从原始候选补充 9 篇未报道论文（6 篇精评、3 篇简报）。 主题分布：音频/语音/音视频 13 篇（DuplexKV、ALICE、Pine Voice、Duplex-Qwen3-4B、长音频裁判、音视频反事实、ASR 词表刷新、部分深伪解释审计、DECIDE、Omni-PsyBench、Audio-NSP、SelFoley、SubtleLens），Agent/Harness/本地推理 3 篇（ESPA、Recurva、harness 自诱发 livelock）。 今日关键词：&ldquo;全双工的账本开始逐项结清&rdquo;——DuplexKV 算 KV cache 随会话时长膨胀的账、ALICE 与 Pine Voice 给出可部署的模块化与交错推理形态、Duplex-Qwen3-4B 用 80ms 时钟把轮次行为本身变成可训练对象；与此同时长音频裁判与音视频反事实两篇在问同一件事：模型和裁判到底有没有在听。 精评 1. DuplexKV：全双工缓存随时间而非话量膨胀，逐 token 损失看不见&quot;接话但没内容&quot; 2612.29415\n"><meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content='https://whale-dolphin.github.io/' />
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        <figure class="site-avatar">
+                <a href="/zh-cn/">
+                    <img src="/img/avatar.jpg" 
+                        width="1024"
+                        height="1024"
+                        class="site-logo"
+                        loading="lazy"
+                        alt="Avatar">
+                </a>
+                
+                    <span class="emoji">😇</span>
+                
+            </figure>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/zh-cn/">鲸鲵的博客</a></h1>
+            <h2 class="site-description">WhaleDolphin&#39;s Secret Palace</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='whaledolphin666@gmail.com'
+                        
+                        title="Email"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://github.com/Whale-Dolphin/'
+                        
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://www.linkedin.com/in/yifan-cheng-068232326/'
+                        
+                        title="LinkedIn"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://twitter.com/WhaleDolphin666'
+                        
+                        title="Twitter"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/zh-cn/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/zh-cn/about/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/zh-cn/archives/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>归档</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/zh-cn/search/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>搜索</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/zh-cn/%E5%8F%8B%E9%93%BE/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>友链</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/ai/' >
+                
+                <span>AI</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/cs/' >
+                
+                <span>CS</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/server/' >
+                
+                <span>Server</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/blog/' >
+                
+                <span>Blog</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/daily-report/' >
+                
+                <span>Daily Report</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    <li id="i18n-switch">  
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                        <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                            
+                                
+                                
+                                    
+                                        
+                                    
+                                
+                                <option value="/zh-cn/p/daily-paper-2026-12-19/" selected>中文</option>
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/en/" >English</option>
+                            
+                        </select>
+                    </li>
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span></span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title"></h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ol>
+    <li><a href="#概览">概览</a></li>
+    <li><a href="#精评">精评</a>
+      <ol>
+        <li><a href="#1-duplexkv全双工缓存随时间而非话量膨胀逐-token-损失看不见接话但没内容">1. DuplexKV：全双工缓存随时间而非话量膨胀，逐 token 损失看不见&quot;接话但没内容&quot;</a></li>
+        <li><a href="#2-alice投机起草语音外部写等用户让话轮长任务经-acp-交给编码-agent">2. ALICE：投机起草语音、外部写等用户让话轮，长任务经 ACP 交给编码 agent</a></li>
+        <li><a href="#3-pine-voice-10推理说话工具调用交错排程谈判基准-852首音频中位-075-秒">3. Pine Voice 1.0：推理、说话、工具调用交错排程，谈判基准 85.2%、首音频中位 0.75 秒</a></li>
+        <li><a href="#4-duplex-qwen3-4b80ms-时钟上每帧读一词写一词轮次行为从-397-类案例合成训练">4. Duplex-Qwen3-4B：80ms 时钟上每帧读一词写一词，轮次行为从 397 类案例合成训练</a></li>
+        <li><a href="#5-长音频裁判真的在听吗生成越长越靠语言先验cag-用声学扰动给裁判称重">5. 长音频裁判真的在听吗：生成越长越靠语言先验，CAG 用声学扰动给裁判称重</a></li>
+        <li><a href="#6-声音到底在不在拿掉一条音轨qwen3-omni-加上视频后-802-仍报听得见">6. 声音到底在不在：拿掉一条音轨，Qwen3-Omni 加上视频后 80.2% 仍报&quot;听得见&rdquo;</a></li>
+        <li><a href="#7-asr-词表多久刷新一次新兴人名无辅助召回天花板-4551拼音检索-45-个百分点">7. ASR 词表多久刷新一次：新兴人名无辅助召回天花板 45–51%，拼音检索 +45 个百分点</a></li>
+        <li><a href="#8-解释先行决定在后深伪定位报告-91-把编辑点报在开头grpo反事实两段对齐">8. 解释先行、决定在后：深伪定位报告 91% 把编辑点报在开头，GRPO+反事实两段对齐</a></li>
+        <li><a href="#9-espa16t-模型跑在-24gb-显卡笔记本上靠的是把权重摊满整个内存层级">9. ESPA：1.6T 模型跑在 24GB 显卡笔记本上，靠的是把权重摊满整个内存层级</a></li>
+        <li><a href="#10-recurva把递归自改进做成嵌套回路协议harness-改-harness-在-cybergym-285429">10. Recurva：把递归自改进做成嵌套回路协议，harness 改 harness 在 CyberGym 28.5%→42.9%</a></li>
+      </ol>
+    </li>
+    <li><a href="#简报">简报</a>
+      <ol>
+        <li><a href="#11-decide570-段真实通话录音出-4867-题专测音频决策模型而非转写后决策">11. DECIDE：570 段真实通话录音出 4,867 题，专测音频决策模型而非转写后决策</a></li>
+        <li><a href="#12-omni-psybench多会话-cbt-中文基准前沿模型共情高cbt-技能低原生语音落后级联">12. Omni-PsyBench：多会话 CBT 中文基准，前沿模型共情高、CBT 技能低，原生语音落后级联</a></li>
+        <li><a href="#13-audio-nsp只改数据不改架构半自回归并行生成给-lalm-最高-342-倍加速">13. Audio-NSP：只改数据不改架构，半自回归并行生成给 LALM 最高 3.42 倍加速</a></li>
+        <li><a href="#14-selfoley131m-适配器把视频配音模型变成文本选源器选源成功率-513788">14. SelFoley：1.31M 适配器把视频配音模型变成文本选源器，选源成功率 51.3%→78.8%</a></li>
+        <li><a href="#15-harness-自诱发-livelock压缩丢文件重读触发再压缩脚本都能被困死">15. Harness 自诱发 livelock：压缩丢文件、重读触发再压缩，脚本都能被困死</a></li>
+        <li><a href="#16-subtlelens无引导-agent-与同行一致远多于与人类一致harness-进化可跨模型族迁移">16. SubtleLens：无引导 agent 与同行一致远多于与人类一致，harness 进化可跨模型族迁移</a></li>
+      </ol>
+    </li>
+  </ol>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="has-image main-article">
+    <header class="article-header">
+    <div class="article-image">
+        <a href="/zh-cn/p/daily-paper-2026-12-19/">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-19" height="1200" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/zh-cn/p/daily-paper-2026-12-19/cover.png" srcset="/zh-cn/p/daily-paper-2026-12-19/cover_hu_96b247d972517328.png 800w, /zh-cn/p/daily-paper-2026-12-19/cover_hu_1156ae17b6eb194e.png 1600w, /zh-cn/p/daily-paper-2026-12-19/cover.png 1697w" width="1697">
+        </a>
+    </div>
+    
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/zh-cn/categories/daily-report/" style="background-color: hsl(344, 60%, 84%); color: hsl(344, 60%, 15%);">
+                Daily Report
+            </a>
+        
+            
+            
+            
+            <a href="/zh-cn/categories/paper/" style="background-color: hsl(305, 60%, 84%); color: hsl(305, 60%, 15%);">
+                Paper
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/zh-cn/p/daily-paper-2026-12-19/">AI Paper Daily | 2026-12-19</a>
+        </h2>
+    
+        
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    <footer class="article-meta">
+        
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                    <time class="article-time--published" datetime='2026-12-19T00:00:00Z'>Dec 19, 2026</time>
+                
+
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                    <time class="article-time--reading">
+                        
+                    </time>
+                
+            </div>
+        
+
+        
+
+        
+    </footer>
+    
+</div>
+
+</header>
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span></span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ol>
+    <li><a href="#概览">概览</a></li>
+    <li><a href="#精评">精评</a>
+      <ol>
+        <li><a href="#1-duplexkv全双工缓存随时间而非话量膨胀逐-token-损失看不见接话但没内容">1. DuplexKV：全双工缓存随时间而非话量膨胀，逐 token 损失看不见&quot;接话但没内容&quot;</a></li>
+        <li><a href="#2-alice投机起草语音外部写等用户让话轮长任务经-acp-交给编码-agent">2. ALICE：投机起草语音、外部写等用户让话轮，长任务经 ACP 交给编码 agent</a></li>
+        <li><a href="#3-pine-voice-10推理说话工具调用交错排程谈判基准-852首音频中位-075-秒">3. Pine Voice 1.0：推理、说话、工具调用交错排程，谈判基准 85.2%、首音频中位 0.75 秒</a></li>
+        <li><a href="#4-duplex-qwen3-4b80ms-时钟上每帧读一词写一词轮次行为从-397-类案例合成训练">4. Duplex-Qwen3-4B：80ms 时钟上每帧读一词写一词，轮次行为从 397 类案例合成训练</a></li>
+        <li><a href="#5-长音频裁判真的在听吗生成越长越靠语言先验cag-用声学扰动给裁判称重">5. 长音频裁判真的在听吗：生成越长越靠语言先验，CAG 用声学扰动给裁判称重</a></li>
+        <li><a href="#6-声音到底在不在拿掉一条音轨qwen3-omni-加上视频后-802-仍报听得见">6. 声音到底在不在：拿掉一条音轨，Qwen3-Omni 加上视频后 80.2% 仍报&quot;听得见&rdquo;</a></li>
+        <li><a href="#7-asr-词表多久刷新一次新兴人名无辅助召回天花板-4551拼音检索-45-个百分点">7. ASR 词表多久刷新一次：新兴人名无辅助召回天花板 45–51%，拼音检索 +45 个百分点</a></li>
+        <li><a href="#8-解释先行决定在后深伪定位报告-91-把编辑点报在开头grpo反事实两段对齐">8. 解释先行、决定在后：深伪定位报告 91% 把编辑点报在开头，GRPO+反事实两段对齐</a></li>
+        <li><a href="#9-espa16t-模型跑在-24gb-显卡笔记本上靠的是把权重摊满整个内存层级">9. ESPA：1.6T 模型跑在 24GB 显卡笔记本上，靠的是把权重摊满整个内存层级</a></li>
+        <li><a href="#10-recurva把递归自改进做成嵌套回路协议harness-改-harness-在-cybergym-285429">10. Recurva：把递归自改进做成嵌套回路协议，harness 改 harness 在 CyberGym 28.5%→42.9%</a></li>
+      </ol>
+    </li>
+    <li><a href="#简报">简报</a>
+      <ol>
+        <li><a href="#11-decide570-段真实通话录音出-4867-题专测音频决策模型而非转写后决策">11. DECIDE：570 段真实通话录音出 4,867 题，专测音频决策模型而非转写后决策</a></li>
+        <li><a href="#12-omni-psybench多会话-cbt-中文基准前沿模型共情高cbt-技能低原生语音落后级联">12. Omni-PsyBench：多会话 CBT 中文基准，前沿模型共情高、CBT 技能低，原生语音落后级联</a></li>
+        <li><a href="#13-audio-nsp只改数据不改架构半自回归并行生成给-lalm-最高-342-倍加速">13. Audio-NSP：只改数据不改架构，半自回归并行生成给 LALM 最高 3.42 倍加速</a></li>
+        <li><a href="#14-selfoley131m-适配器把视频配音模型变成文本选源器选源成功率-513788">14. SelFoley：1.31M 适配器把视频配音模型变成文本选源器，选源成功率 51.3%→78.8%</a></li>
+        <li><a href="#15-harness-自诱发-livelock压缩丢文件重读触发再压缩脚本都能被困死">15. Harness 自诱发 livelock：压缩丢文件、重读触发再压缩，脚本都能被困死</a></li>
+        <li><a href="#16-subtlelens无引导-agent-与同行一致远多于与人类一致harness-进化可跨模型族迁移">16. SubtleLens：无引导 agent 与同行一致远多于与人类一致，harness 进化可跨模型族迁移</a></li>
+      </ol>
+    </li>
+  </ol>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <h2 id="概览">概览
+</h2><ul>
+<li><strong>10 篇精评 + 6 篇简报</strong>，共 16 篇，已对 7 天滚动窗口去重（保留 2026-12-12 及以后报道记录）。原始候选 1023 篇中 24 篇已报道、999 篇未报道；本期 16 篇均为 12 月 17 日提交。</li>
+<li>来源构成：arXiv 六分类（cs.CL / cs.LG / cs.AI / cs.SD / eess.AS / cs.CV，限 12 月 15 日及以后提交、每类至多 300 篇；窗口内分别为 300 / 300 / 300 / 41 / 16 / 300 条，cs.CL、cs.LG、cs.AI、cs.CV 触及 300 上限）与 HuggingFace 每日榜（12 月 17 日 46 篇、12 月 18 日 50 篇）合并去重后 1023 篇。预筛选 30 篇中 6 篇已报道、24 篇未报道；预筛选未报道候选贡献 4 篇精评与 3 篇简报，另从原始候选补充 9 篇未报道论文（6 篇精评、3 篇简报）。</li>
+<li>主题分布：音频/语音/音视频 13 篇（DuplexKV、ALICE、Pine Voice、Duplex-Qwen3-4B、长音频裁判、音视频反事实、ASR 词表刷新、部分深伪解释审计、DECIDE、Omni-PsyBench、Audio-NSP、SelFoley、SubtleLens），Agent/Harness/本地推理 3 篇（ESPA、Recurva、harness 自诱发 livelock）。</li>
+<li>今日关键词：<strong>&ldquo;全双工的账本开始逐项结清&rdquo;</strong>——DuplexKV 算 KV cache 随会话时长膨胀的账、ALICE 与 Pine Voice 给出可部署的模块化与交错推理形态、Duplex-Qwen3-4B 用 80ms 时钟把轮次行为本身变成可训练对象；与此同时长音频裁判与音视频反事实两篇在问同一件事：模型和裁判到底有没有在听。</li>
+</ul>
+<hr>
+<h2 id="精评">精评
+</h2><h3 id="1-duplexkv全双工缓存随时间而非话量膨胀逐-token-损失看不见接话但没内容">1. DuplexKV：全双工缓存随时间而非话量膨胀，逐 token 损失看不见&quot;接话但没内容&quot;
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.29415"  target="_blank" rel="noopener"
+    >2612.29415</a></p>
+<p><strong>一句话</strong>：全双工模型双方每个音频帧都往 KV cache 里追加状态、静默也涨，DuplexKV 用与骨干联合训练的轻量 L0 门控加 LLM 裁判调优（JET）做预算内淘汰，在两个骨干的打断任务上小预算也拿到最高裁判分。</p>
+<p><strong>贡献/机制</strong>：全双工口语对话模型同时听与说，双方每个音频帧都向缓存追加键值状态，内存随会话时长增长、静默时也不停，而非只随交换的话量增长。作者先在 MiniCPM-o 4.5 与 Raon-SpeechChat 两个全双工模型上分析缓存里装了什么：丢一个 token 的代价不仅取决于新近程度与累积注意力，还取决于其内容、以及它属于用户还是 agent。预算内淘汰还可能让模型接过话轮却让回复失去内容，这一失效逐 token 损失跟踪得很差，因为损失逐 token 给定回复打分、而非给淘汰条件下模型实际生成的回复打分。由此提出 DuplexKV：一个在固定缓存预算下与骨干联合训练的轻量 L0 门控（L0 正则目标），推理时与注意力、新近程度结合；再加裁判淘汰调优（JET），用 LLM 裁判对模型实际生成回复的裁决来调门控。作者：Jungwon Choi、Saehoon Kim、Byungseok Roh、Juho Lee。upvotes 0。</p>
+<p><strong>数值结果</strong>：在 Full-Duplex-Bench 的用户打断任务上，DuplexKV+JET 在两个骨干上即使小预算也取得先前淘汰策略中最高的裁判分，几乎回应每一次打断，且优势随对话变长而扩大。摘要未给出具体分数、预算档位或对话时长。</p>
+<p><strong>批判性分析</strong>：这篇的价值在把&quot;长会话全双工&quot;从上下文长度问题重述为时间计费问题——静默也付费，意味着任何按 token 预算设计的淘汰（H2O、StreamingLLM 一类）在这里系统性失真，因为用户与 agent 的 token 价值不对称、且&quot;接话&quot;与&quot;有内容&quot;是两个可分离的失效。JET 用生成回复的裁判裁决而非 teacher-forcing 损失调门控，正是冲着这个分离去的，与昨日 SOFT&quot;状态住进快权重&quot;互补：一个管状态存哪，一个管状态扔哪。保留意见：摘要零数字，&ldquo;最高裁判分&quot;差多少、预算多小、对话多长都无法核验；裁判本身是否可靠（见本期精评 5，长音频裁判会脱离音频）直接决定 JET 学到的是内容还是裁判偏好；L0 门控与骨干联合训练意味着不能给已部署模型热插拔，迁移到第三个骨干要重训。</p>
+<p><strong>摘要译文</strong>：全双工口语对话模型同时听与说，双方的每个音频帧都向缓存追加键值状态，因此其内存随会话时长增长、静默时也不停，而非仅随交换的话量增长。我们先在 MiniCPM-o 4.5 与 Raon-SpeechChat 两个全双工模型上分析这一缓存装了什么。丢一个 token 的代价不仅取决于其新近程度与累积注意力，还取决于其内容、以及该 token 属于用户还是 agent。预算内淘汰还可能让模型接过话轮、却让回复失去内容，这一失效逐 token 损失跟踪得很差，因为损失逐 token 给一条给定回复打分，而非给淘汰条件下模型生成的回复打分。我们提出 DuplexKV，一个在固定缓存预算下以 L0 正则目标与骨干联合训练的轻量 L0 门控，推理时与注意力、新近程度结合；以及裁判淘汰调优（JET），用 LLM 裁判对模型所生成回复的裁决来调这一门控。在 Full-Duplex-Bench 的用户打断任务上，带 JET 的 DuplexKV 在两个骨干上即使小预算也取得先前淘汰策略中最高的裁判分，几乎回应每一次打断，且其优势随对话变长而扩大。</p>
+<hr>
+<h3 id="2-alice投机起草语音外部写等用户让话轮长任务经-acp-交给编码-agent">2. ALICE：投机起草语音、外部写等用户让话轮，长任务经 ACP 交给编码 agent
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.28911"  target="_blank" rel="noopener"
+    >2612.28911</a></p>
+<p><strong>一句话</strong>：Project Alicization 的 ALICE 是模块化全双工语音运行时——投机起草语音、外部写操作等用户让出话轮才落、长任务经 Agent Client Protocol 交给 Claude Code/Codex，FDB 打断响应 90.5%、首音频 p50 0.589 秒，运行时 Apache-2.0 开源。</p>
+<p><strong>贡献/机制</strong>：全双工语音 agent 需要亚秒级打断处理，同时又要多秒推理与工具使用。ALICE 以模块化语音运行时回应：投机起草语音；外部写操作扣住、等用户让出话轮才执行；较长任务经 Agent Client Protocol（ACP）委托给 Claude Code 或 Codex。离线分支 ALICE-Omni 加入 Qwen3-Omni-30B-A3B-Instruct；ALICE Memory Fast 在 CPU 上跑、零在线 LLM 调用；ALICE TTS 做三语情感表达。作者：Project Alicization Team、Xiangxiang Ji、Chang Zeng、Xuan Shi、Junqing Ma、Chuanbo Hua、Xuehao Yang、Jun Liu、Xiaolong Lin。upvotes 0。</p>
+<p><strong>数值结果</strong>：Full-Duplex-Bench（FDB v1-v3）上 ALICE-Live 打断响应 90.5%、不流利工具 pass@1 72.0%、实时对话 4.212/5（官方 Gemini-2.5-Flash 裁判），均为所报最高；已回答轮次首音频 p50 0.589 秒。开思考时 Big-Bench Audio 96.4%。换 DeepSeek API 的一次提交试验在全部 278 个 τ-Voice v1 任务上跨域平均 83.4%。ALICE-Omni 在 MMAU、MMAR、MMSU 上平均 74.3%，AudioMC 52.2%。Memory Fast 26.5ms p50，LoCoMo10 上配 GPT-4o-mini 77.08%、GPT-4.1-mini 81.23%。实时试验中主动案例 40 个全过，匹配消融为 45.0%。TTS 把三语 emotion2vec+ 准确率从 5.0–17.9% 抬到 68.1–82.1%，中英文 CV3-Eval Omni 情感准确率分别 +12.7 与 +8.7 个百分点，无标签克隆相似度与原版差在 0.005 内。</p>
+<p><strong>批判性分析</strong>：这是与 PaperWings 形态最接近的一篇语音系统报告：语音层只管话轮与投机起草，重活经 ACP 外包给现成编码 agent，外部写等让话轮——&ldquo;说可以投机、写必须等确认&quot;是对语音 agent 副作用的正确分级，比端到端模型硬扛工具调用务实。数字密度罕见地高且多为可核对的基准分。保留意见：几乎每个数字来自不同配置（Live、Omni、DeepSeek 换芯、两种记忆裁判），拼起来不是同一个系统的成绩单；&ldquo;所报最高&quot;依赖 FDB 榜单时点与裁判版本；τ-Voice 只跑了一次提交试验、无方差；主动案例 40 个是自建集；语音权重为非商用许可，运行时开源不等于系统可商用。Chang Zeng 与 Fish realtime1-mini 的 model card 对齐 PR 作者同名，是否同一人摘要未说明，不作推断。</p>
+<p><strong>摘要译文</strong>：全双工语音 agent 需要亚秒级打断处理，同时又要多秒推理与工具使用。Project Alicization 实现 ALICE，一个模块化语音运行时：投机起草语音，外部写操作扣住直至用户让出话轮，并经 Agent Client Protocol（ACP）把较长任务委托给 Claude Code 或 Codex。在 Full-Duplex-Bench（FDB v1-v3）上，ALICE-Live 取得所报最高的打断响应（90.5%）、不流利工具 pass@1（72.0%）与实时对话（4.212/5，官方 Gemini-2.5-Flash 裁判）分数，已回答轮次首音频 p50 为 0.589 秒。开思考时，它在 Big-Bench Audio 上得 96.4%。换入 DeepSeek API 的一次提交试验在全部 278 个 τ-Voice v1 任务上跨域平均 83.4%。离线地，加入 Qwen3-Omni-30B-A3B-Instruct 分支（ALICE-Omni）在 MMAU、MMAR 与 MMSU 上平均 74.3%，AudioMC 达 52.2%。ALICE Memory Fast 在 CPU 上运行、零在线 LLM 调用（26.5ms p50），LoCoMo10 上配 GPT-4o-mini 达 77.08%、配 GPT-4.1-mini 达 81.23%。实时试验中，ALICE 通过全部 40 个主动案例，匹配消融为 45.0%。ALICE TTS 把三语 emotion2vec+ 准确率从 5.0–17.9% 抬到 68.1–82.1%，中英文 CV3-Eval Omni 情感准确率分别提升 12.7 与 8.7 个百分点，无标签克隆相似度与原版差在 0.005 内。Apache-2.0 运行时在 GitHub（https://github.com/kkcc-1/Alicization），非商用语音权重在 Hugging Face（https://huggingface.co/kkcc-x/Alice-Live）。</p>
+<hr>
+<h3 id="3-pine-voice-10推理说话工具调用交错排程谈判基准-852首音频中位-075-秒">3. Pine Voice 1.0：推理、说话、工具调用交错排程，谈判基准 85.2%、首音频中位 0.75 秒
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.28768"  target="_blank" rel="noopener"
+    >2612.28768</a></p>
+<p><strong>一句话</strong>：已部署的 Pine Voice 由 Pine Live-R1 驱动，自适应交错推理、口头回复、工具调用与语音控制的顺序与长度，在真实谈判案例基准 pine-negotiate 上 85.2%（超最强基线 9.6 个百分点）、首音频中位延迟 0.75 秒，τ-voice 1.0 通过率 87.3%。</p>
+<p><strong>贡献/机制</strong>：复杂口语任务要求 agent 在保持对话推进的同时推理目标、约束与动作。Pine Live-R1 自适应交错推理、口头回复、工具调用与语音控制：通过选择这些块的顺序与长度，模型朝下一个对话决策推理，而不必等整个任务想完，由此平衡推理与响应性。作者另建 pine-negotiate——由真实谈判案例构造、以任务成功评测的基准。作者：Hao Fu、Rui Jin、Arvin Xu、Noah Shi、Vincent Sun、Stanley Wei。upvotes 0。</p>
+<p><strong>数值结果</strong>：pine-negotiate 准确率 85.2%，超最强所评基线 9.6 个百分点，首音频中位延迟 0.75 秒；τ-voice 1.0 通过率 87.3%。</p>
+<p><strong>批判性分析</strong>：与 ALICE 的模块化外包相对，Pine 的赌注是单模型内交错排程——推理块与说话块的顺序本身由模型决定，这与 Realtime1-Mini 的显式思考块、昨日 Skydive Duo 的冻结骨干构成三条路线对照：思考放权重里、放 harness 里、还是放冻结骨干外。谈判是选得很好的评测域：约束多、要边听边算、成功可判定。保留意见：pine-negotiate 是自建基准，案例来源、规模、基线身份摘要均未交代，85.2% 的可比性要看正文；&ldquo;已部署&quot;无流量与失败率数据；0.75 秒是中位数，尾延迟与打断处理未报；交错排程的训练方法（数据、RL 信号）摘要只字未提，复现无从谈起。</p>
+<p><strong>摘要译文</strong>：复杂口语任务要求 agent 在保持对话推进的同时，推理目标、约束与动作。我们介绍 Pine Voice 1.0，一个已部署的语音 agent，由 Pine Live-R1 驱动，该模型自适应交错推理、口头回复、工具调用与语音控制。通过选择这些块的顺序与长度，模型朝下一个对话决策推理，而不必等整个任务想完。这一设计使推理与响应性得以平衡。我们还引入 pine-negotiate，一个由真实谈判案例构造、以任务成功评测的基准。Pine Voice 取得 85.2% 准确率，超最强所评基线 9.6 个百分点，首音频中位延迟 0.75 秒。它在 τ-voice 1.0 上也有 87.3% 通过率。本报告介绍 Pine Live-R1 的技术细节，及其如何支撑生产就绪的实时语音 agent。</p>
+<hr>
+<h3 id="4-duplex-qwen3-4b80ms-时钟上每帧读一词写一词轮次行为从-397-类案例合成训练">4. Duplex-Qwen3-4B：80ms 时钟上每帧读一词写一词，轮次行为从 397 类案例合成训练
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.28729"  target="_blank" rel="noopener"
+    >2612.28729</a></p>
+<p><strong>一句话</strong>：单作者把 Qwen3-4B 改造成 80ms 时钟的全双工语言模型：每帧读对方一个 token、写自己一个（词片或静默），因子化输出头分离&quot;何时说&quot;与&quot;说什么&rdquo;，用 4,237 段合成对话训练，权重与两份数据全开源。</p>
+<p><strong>贡献/机制</strong>：口语对话不是一串轮次：人会在对方说完前开口、被打断时停下、说&quot;嗯哼&quot;而不抢话轮、句子未完时等过停顿。Duplex-Qwen3-4B 基于 Qwen3-4B-Instruct-2507，在 80ms 时钟上运行：每帧读对方一个 token（对方的话随听随到），写自己一个 token（词片或静默）；因子化输出头把何时说与说什么分离。训练数据为 4,237 段合成对话（65.8 小时），由 397 类轮次案例登记表写成、TTS 发声并强制对齐到每词有时间，另加 1,000 段合成碰撞；数据中没有任何动作依赖说话人尚不可能听到的词。每段对话从两侧都训练，一个检查点既可扮演助手也可扮演用户，两个副本可自对弈。作者：Aradhye Agarwal。upvotes 0。</p>
+<p><strong>数值结果</strong>：被要求先说时，模型在留出开场中 99–100% 于 1 秒内开口；被要求等待时从不开口。自对弈中它以口头退让解决同时开口，并遵循口头给定的时序规则。摘要未给内容质量、打断响应率等基准分。</p>
+<p><strong>批判性分析</strong>：设计干净得近乎教科书：因果性写进数据构造（不依赖未听到的词）、双侧训练换来免费自对弈、因子化头把时序决策从内容生成里拆出来——这正是全双工里最难学的那部分被单独拎出来监督。65.8 小时合成数据能训出时序行为，说明轮次能力的数据门槛比想象低。保留意见：输入输出都是文本 token 流，声学侧（韵律、情绪、真实打断的声学线索）完全不在模型内，&ldquo;全双工语音到语音骨干&quot;还差 ASR/TTS 两端与之对齐的时序误差；合成对话的时序分布由 397 类案例登记表决定，真实对话的长尾（笑声、犹豫、重叠修正）覆盖多少未知；99–100% 是留出合成开场，不是真实用户；单作者开源权重值得一试，但内容智能是否被时序训练侵蚀摘要未测。</p>
+<p><strong>摘要译文</strong>：口语对话不是一串轮次。人会在对方说完前开口，被打断时停下，说&quot;嗯哼&quot;而不抢话轮，句子未完时等过停顿。我们介绍 Duplex-Qwen3-4B，一个由 Qwen3-4B-Instruct-2507 构建、在 80ms 时钟上运行的全双工语言模型。每帧它读对方一个 token——对方的话随听随到——并写自己一个 token，或词片或静默。因子化输出头把何时说与说什么分离。模型在 4,237 段合成对话（65.8 小时）上训练，这些对话由 397 类轮次案例登记表写成、TTS 发声并强制对齐，使每词都有时间，另加 1,000 段合成碰撞；数据中没有任何动作依赖说话人尚不可能听到的词。每段对话从两侧都训练，因此一个检查点既可扮演助手也可扮演用户，两个副本可在自对弈中互相对话。被要求先说时，模型在留出开场中 99–100% 于 1 秒内开口；被要求等待时，它从不开口。自对弈中，它以口头退让解决同时开口，并遵循口头时序规则。因其输入输出都是语音速率时钟上的 token 流，它被设计为开源全双工语音到语音模型的骨干。我们发布权重与两份数据。</p>
+<hr>
+<h3 id="5-长音频裁判真的在听吗生成越长越靠语言先验cag-用声学扰动给裁判称重">5. 长音频裁判真的在听吗：生成越长越靠语言先验，CAG 用声学扰动给裁判称重
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.28509"  target="_blank" rel="noopener"
+    >2612.28509</a></p>
+<p><strong>一句话</strong>：长音频评测里生成与裁判两端都随文本变长而脱离音频、靠语言先验，CAG 闭环在生成侧双流抑制文本先验、在评测侧用语义扰动测裁判是否随音频变化并据此给排行榜降权。</p>
+<p><strong>贡献/机制</strong>：音频语言模型在长形式音频任务上表现强劲，LLM 裁判被广泛用于评测这类基准；但生成文本越长，生成与裁判模型都越依赖语言模型先验、逐渐脱离实际音频内容，评测结果由此不可信。作者提出因果声学锚定（CAG）闭环，在生成与评测两侧强制声学锚定：生成侧用双流抑制解码，当声学影响变弱时自适应衰减文本先验的主导；评测侧设计置信度量，通过检查裁判输出是否随音频信号的语义扰动相应变化来量化其可靠性，再把度量分数转成排行榜权重，给缺乏真实音频感知的裁判降权。作者：Zekai Sun、Huanjie Wang、Yuhua Wen、Keqi Chen、Huijun Lian、Yingming Gao、Ya Li。upvotes 0。</p>
+<p><strong>数值结果</strong>：摘要无具体数字；定性结论为 CAG 闭环有效缓解生成中的语言先验依赖、识别声学锚定不足的裁判模型、并在不可靠评测条件下改善排名稳定性。</p>
+<p><strong>批判性分析</strong>：问题提得对且对 Fish 直接相关：长音频理解的分数若由没在听的裁判打，优化方向就是把文本写得像对的——这与昨日 Audio-Compass&quot;无参考音频裁判&rdquo;、合成音操纵 CoT 放在一起，音频评测的可信度正在成为独立研究对象。用扰动响应测裁判是因果式的，比看裁判与人类的一致率更难刷。保留意见：摘要零数字，扰动如何构造（语义扰动不破坏自然度？）、降权公式、排名稳定性改善多少全缺；双流抑制解码需要访问生成模型内部，对闭源被评模型不适用；裁判降权可能把&quot;听得准但严厉&quot;的裁判误伤，置信度量与裁判质量的相关性要看正文。</p>
+<p><strong>摘要译文</strong>：近来音频语言模型在长形式音频任务上表现强劲，大语言模型（LLM）裁判被广泛用于评测这类基准。然而一个微妙却关键的缺陷破坏了这一评测管线的可靠性：生成文本越长，生成与裁判模型都越依赖语言模型先验、逐渐脱离实际音频内容，从而产生不可信的评测结果。为解决这一问题，我们提出因果声学锚定（CAG）闭环，一个在生成与评测两侧强制声学锚定的框架。生成侧，CAG 采用双流抑制解码策略，当声学影响变弱时自适应衰减文本先验的主导。评测侧，我们设计一个置信度量，通过检查裁判模型的输出是否随音频信号的语义扰动相应变化，来量化其可靠性。这些度量分数再被转成排行榜权重，给缺乏真实音频感知的裁判降权。实验表明，可靠的长音频评测要求生成与评测两侧都锚定在声学信号上。CAG 闭环有效缓解生成中的语言先验依赖，识别声学锚定不足的裁判模型，并在不可靠评测条件下改善排名稳定性。此外，它为构建反映真实音频能力的长形式音频基准提供了通用框架。</p>
+<hr>
+<h3 id="6-声音到底在不在拿掉一条音轨qwen3-omni-加上视频后-802-仍报听得见">6. 声音到底在不在：拿掉一条音轨，Qwen3-Omni 加上视频后 80.2% 仍报&quot;听得见&rdquo;
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.28599"  target="_blank" rel="noopener"
+    >2612.28599</a></p>
+<p><strong>一句话</strong>：源级反事实探针（300 视频、636 对）显示被移除的声音仍被报为可听的比例达 47.6–82.7%，Qwen3-Omni 纯音频 32.5%、加视频升到 80.2%，尽管成对比较它 93.4% 能选对含源版本——视频在替耳朵脑补。</p>
+<p><strong>贡献/机制</strong>：编辑视频音轨前，系统须知道哪些声音真在音频里、哪些只是画面暗示的。作者用源级反事实测试：从 300 个多源视频的人工审核源音轨出发，把音轨求和成完整音轨再逐一留一移除，视频与其余音轨不变，得到 636 对探针，跨五个模型接口测试。同一模式在更接近编辑的任务（标记每个候选声音可听或缺席）中复现；探索性对照把视频换成无关视频。作者：HaeJun Yoo、Myoung-Wan Koo、Du-Seong Chang。upvotes 0。</p>
+<p><strong>数值结果</strong>：被移除的源仍被报为可听的比例为 47.6–82.7%。原生音视频模型 Qwen3-Omni 纯音频时 32.5% 把被移除声音报为可听，同一音频加上视频后升到 80.2%，尽管成对比较中它 93.4% 选对含源版本。编辑式标记任务中，加视频使成功率在 50 个新视频上从 43% 降到 29%，在独立 100 视频复现上从 47.5% 降到 30.0%（成对差 -17.5 个百分点，95% 区间 [-26.0, -9.0]）。换无关视频的探索性对照使被移除目标的正确缺席判断从 57% 升到 83%，但模型对仍在场声音的识别随之减少。作者声明只测输入侧，未测对生成音频的影响。</p>
+<p><strong>批判性分析</strong>：这是本期方法学最扎实的一篇：反事实构造干净（只动一条音轨）、成对比较与绝对判断分离出&quot;能分辨但不肯说没有&rdquo;，93.4% 对 80.2% 的对照把失效定位在决策阈值与跨模态先验，而非感知本身。对 Omni 类模型的含义直接：音视频融合在&quot;声音是否存在&quot;这类存在性判断上是负资产，画面越合理、耳朵越被说服。与精评 5 的裁判脱离音频、昨日的合成音操纵 CoT 同属一条线——音频通路的证据权重被文本/视觉先验系统性压过。保留意见：只测存在性判断，未测生成侧（作者已声明）；300 视频的源音轨质量与类别分布决定外推；五个接口中闭源模型的版本与提示词敏感性要看正文；换无关视频的对照是探索性的。</p>
+<p><strong>摘要译文</strong>：在系统编辑视频音轨之前，它须知道哪些声音真在音频里、哪些只是画面暗示的。我们用源级反事实测试这一点。从 300 个多源视频的人工审核源音轨出发，我们把音轨求和成完整音轨，再逐一留一移除，视频与其余音轨保持不变，得到 636 对探针。跨五个模型接口，被移除的源仍被报为可听的比例为 47.6–82.7%。最清楚的例子是原生音视频模型 Qwen3-Omni：纯音频时它 32.5% 把被移除声音报为可听，同一音频加上视频后升到 80.2%，尽管成对比较中它 93.4% 选对含源版本。同一模式出现在更接近编辑的任务中，模型标记每个候选声音可听或缺席：加视频使成功率在 50 个新视频上从 43% 降到 29%，在独立 100 视频复现上从 47.5% 降到 30.0%（成对差 -17.5 个百分点，95% 区间 [-26.0, -9.0]）。在那 100 个视频的探索性对照中，换入无关视频使被移除目标的正确缺席判断从 57% 升到 83%，但模型随之识别出更少的仍在场声音。我们的结果关乎音频感知编辑的输入侧；我们没有测试其对生成音频的影响。</p>
+<hr>
+<h3 id="7-asr-词表多久刷新一次新兴人名无辅助召回天花板-4551拼音检索-45-个百分点">7. ASR 词表多久刷新一次：新兴人名无辅助召回天花板 45–51%，拼音检索 +45 个百分点
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.29323"  target="_blank" rel="noopener"
+    >2612.29323</a></p>
+<p><strong>一句话</strong>：八个冻结 ASR 对新兴人名的无辅助召回自回归模型收敛在 45–51%、纯新造词剥离后跌到 9.7–37.8%，每日目录刷新 +10.8 个百分点、拼音-Metaphone Top-3 检索 +45.3 个百分点且零误报，外部词表稳定胜过自预测历史与轻量参数更新。</p>
+<p><strong>贡献/机制</strong>：冻结语音识别器多久能复现一个新兴人名、外部词表更新何时有用？作者在 119 段带日期的评测片段（Horizon 49）、159 段广度集（Breadth 84，52 个家族）与 PureCoinage-24（24 个 2024 年末至 2026 年新造词与非序列产品复合词，41 正例、20 负例）上评测八个冻结 ASR，跨五种架构、四代（2023–2026）：Whisper-large-v3、SeACo-Paraformer、SenseVoiceSmall、Whisper-v3-turbo、GLM-ASR-Nano-2512、FireRedASR2-AED、Qwen3-ASR-0.6B/1.7B。干预手段包括每日目录刷新（三无标题提示槽）、拼音-Metaphone Top-3 检索、热词，以及自预测历史与轻量参数更新的对照（5,559 段有声书话语与留出 LoRA 运行）。作者：Guanzheng Wei、Ziyi Zhao。upvotes 0。</p>
+<p><strong>数值结果</strong>：无上下文普通话数字规范化后，六个自回归模型在 Public 57 上无辅助天花板收敛于 45–51%（OpenClaw 上 28–35%），非自回归模型 24–32%。PureCoinage-24 剥离序列版本、缩略词、同音词与独立成熟品牌后，八个模型无辅助召回跌到 9.7–37.8%（ITN 提升 0.0 个百分点）。三无标题提示槽下，每日目录刷新使 Qwen3-ASR-1.7B 在 Horizon 49 上 30 天周期召回从 79.2% 升到 90.0%（+10.8 个百分点），集中在发布窗口。无标题时拼音-Metaphone Top-3 检索把 Qwen3-ASR-1.7B 在 Breadth 84 上从 45.9% 抬到 85.9%（家族加权 +45.3 个百分点，0/28 误报），10,000 个干扰项时 71.6%（+32.9 个百分点，0/28 误报）；PureCoinage-24 上抬到 91.7%（+53.8 个百分点，区间 [35.1, 71.9]），0.6B 到 86.5%（+58.0 个百分点），均 0/20 误报（10,000 干扰项时 63.9%），胜 SeACo-Paraformer 热词（oracle 下也仅 17.0%）74 个百分点以上。</p>
+<p><strong>批判性分析</strong>：选题极其实际：新产品名、新人名是 ASR 在真实部署里最先露怯的地方，而&quot;词表刷新频率&quot;此前没有量化答案。45–51% 的跨架构收敛天花板说明瓶颈不在模型大小而在词表外先验；拼音检索零误报的 +45 个百分点把&quot;外部词表&quot;从工程 hack 抬成有数据支撑的默认配置，且与昨日 N-best 蒸馏、热词过滤（本期未选）同属 ASR 后处理层。保留意见：评测集规模小（49–159 段）、人名/新造词的选取决定天花板数值；中文拼音路径对英文新词的迁移未测；每日刷新的目录来源与维护成本未计入；0 误报在更大干扰集与真实流量下能否保持，10,000 干扰项时召回已明显回落。</p>
+<p><strong>摘要译文</strong>：冻结语音识别器多久能复现一个新兴人名，外部词表更新何时有用？我们在 119 段带日期的评测片段（Horizon 49）、159 段广度集（Breadth 84，52 个家族）与 PureCoinage-24（24 个 2024 年末至 2026 年新造词与非序列产品复合词，41 正例、20 负例）上，评测八个冻结 ASR 模型，跨五种架构、四代（2023–2026）——Whisper-large-v3、SeACo-Paraformer、SenseVoiceSmall、Whisper-v3-turbo、GLM-ASR-Nano-2512、FireRedASR2-AED 与 Qwen3-ASR-0.6B/1.7B。无上下文普通话数字规范化后，六个自回归模型在 Public 57 上收敛于 45–51% 的无辅助天花板（OpenClaw 上 28–35%），非自回归模型落后于 24–32%。在 PureCoinage-24 中剥离序列版本、缩略词、同音词与独立成熟品牌后，八个模型无辅助召回跌到 9.7–37.8%（ITN 提升 0.0 个百分点）。三无标题提示槽下，每日目录刷新使 Qwen3-ASR-1.7B 在 Horizon 49 上 30 天周期召回从 79.2% 升到 90.0%（+10.8 个百分点），集中在发布窗口。无标题时，拼音-Metaphone Top-3 检索把 Qwen3-ASR-1.7B 在 Breadth 84 上从 45.9% 抬到 85.9%（家族加权 +45.3 个百分点，0/28 误报），在 10,000 个干扰项时扩到 71.6%（+32.9 个百分点，0/28 误报）；在 PureCoinage-24 上把它抬到 91.7%（+53.8 个百分点 [35.1, 71.9]），0.6B 到 86.5%（+58.0 个百分点），0/20 误报（10,000 个干扰项时 63.9%），胜 SeACo-Paraformer 热词（oracle 下也仅 17.0%）74 个百分点以上。跨 5,559 段有声书话语与留出 LoRA 运行，可靠的外部词表始终胜过自预测历史与轻量参数更新。</p>
+<hr>
+<h3 id="8-解释先行决定在后深伪定位报告-91-把编辑点报在开头grpo反事实两段对齐">8. 解释先行、决定在后：深伪定位报告 91% 把编辑点报在开头，GRPO+反事实两段对齐
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.28147"  target="_blank" rel="noopener"
+    >2612.28147</a></p>
+<p><strong>一句话</strong>：两个 explain-then-decide 音频语言模型的定位报告与真实编辑位置脱钩（91% 以上把首个编辑点报在录音开头 50ms 内），GRPO 定位加反事实验证两段对齐后成对排序准确率从 12.5% 升到 98.0%，跨集 2–3% 升到 84.0%。</p>
+<p><strong>贡献/机制</strong>：部分语音深伪检测的标准指标不评估模型能否识别所报与实际编辑位置的不匹配。作者审计 VeriSpoof 与 ThinkOmni 两个解释先行、决定在后的音频语言模型：线性探针能用末层音频 token 表示区分编辑与未编辑区域，但报告的时间戳与真实位置脱钩；音频固定时，深伪分数远更取决于是否声称有编辑、而非声称在哪。为评估解释可靠性，作者把定位重叠与验证所声称区间结合：成对测试把深伪片段插入真实语音两个位置，要求匹配声称在两处都胜过错位声称。在白盒研究指导下，作者以冻结声学编码器训练低秩适配器：先 GRPO 做定位，再反事实监督做验证。作者：Yunlong Wang、Zengqiang Shang、Li Wang、Pengyuan Zhang。upvotes 0。</p>
+<p><strong>数值结果</strong>：PartialSpoof 上，即使首个至少 200ms 的编辑在 150ms 后才开始，91% 以上带时间戳报告仍把首个编辑起点放在录音开头 50ms 内。GRPO 改善两个模型的定位，VeriSpoof 平均交并比从 0.177 翻倍以上到 0.438；但两个模型仍接受全部 488 个错位声称。随后反事实训练把这一计数降到 60（VeriSpoof）与 190（ThinkOmni）。同一说话人隔离划分上，两段对齐相对单段基线改善定位、同时保持或降低话语级等错误率；成对排序准确率 VeriSpoof 从 12.5% 升到 98.0%、ThinkOmni 84.5%。ADD 2023 Track 2 子集上两者无进一步训练均达 84.0%，此前分别为 2.0% 与 3.0%。</p>
+<p><strong>批判性分析</strong>：又一篇&quot;解释是装饰&quot;的实证，且比以往更狠：探针证明信息在表示里，报告却系统性地报开头——失效在读出与对齐，不在感知，这与精评 6&quot;能分辨但不肯说没有&quot;同构。两段式（先定位、再验证声称）把解释拆成可分别监督的两个任务，488 个错位声称全接受到降至 60 的对照说明单段 GRPO 只教会了&quot;报得更准&rdquo;、没教会&quot;拒绝错位&quot;。对 TTS/语音 agent 的启示在评测侧：任何让模型先解释再判定的管线（包括音频裁判），解释与决定的耦合都要用反事实探针验，不能默认。保留意见：只审计两个模型、一个主数据集；ADD 子集 84.0% 的子集选取与规模未交代；反事实训练的合成错位分布与真实攻击错位是否同分布未知；话语级等错误率的具体数值摘要未给。</p>
+<p><strong>摘要译文</strong>：部分语音深伪检测的标准指标不评估模型能否识别所报与实际编辑位置之间的不匹配。我们审计了 VeriSpoof 与 ThinkOmni 两个解释先行、决定在后的音频语言模型。线性探针能用末层音频 token 表示区分编辑与未编辑区域。然而在 PartialSpoof 上，即使首个至少持续 200ms 的编辑在 150ms 后才开始，91% 以上带时间戳的报告仍把首个编辑起点放在录音开头 50ms 内。音频固定时，深伪分数远更取决于是否声称有编辑、而非声称在哪。为评估解释可靠性，我们把定位重叠与验证所声称区间结合。成对测试把深伪片段插入真实语音的两个位置，要求匹配声称在两处都胜过错位声称。在白盒研究指导下，我们以冻结声学编码器训练低秩适配器：先以组相对策略优化（GRPO）做定位，再以反事实监督做验证。在 PartialSpoof 上，GRPO 改善了两个模型的定位，VeriSpoof 的平均交并比从 0.177 翻倍以上到 0.438。然而两个模型仍接受全部 488 个错位声称。随后的反事实训练把这些计数降到 60（VeriSpoof）与 190（ThinkOmni）。与同一说话人隔离划分上的单段基线相比，两段对齐改善定位，同时保持或降低话语级等错误率。成对排序准确率 VeriSpoof 从 12.5% 升到 98.0%，ThinkOmni 达 84.5%。在 ADD 2023 Track 2 子集上，两者无进一步训练均达 84.0%，此前分别为 2.0% 与 3.0%。</p>
+<hr>
+<h3 id="9-espa16t-模型跑在-24gb-显卡笔记本上靠的是把权重摊满整个内存层级">9. ESPA：1.6T 模型跑在 24GB 显卡笔记本上，靠的是把权重摊满整个内存层级
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.29160"  target="_blank" rel="noopener"
+    >2612.29160</a></p>
+<p><strong>一句话</strong>：ESPA 以分块输入、权重分布到整个内存层级、数据移动与计算重叠加缓存复用预测，在 24GB GPU 笔记本上跑 1.6T 参数模型、12GB 内存手机上跑 748B，解码最高比 oMLX 快 15 倍、追问首 token 从 3 秒降到 0.1 秒以下。</p>
+<p><strong>贡献/机制</strong>：个人 AI 助手提升生产力，但云推理有隐私顾虑，消费级笔记本与手机本地跑前沿模型仍难。关键洞察是：把输入 token 分块、把模型权重分布到整个内存层级，而非只靠通常为大模型推理分配的内存资源，本地设备的有效推理容量可大幅提升；系统性协同优化计算与内存访问、让数据移动与计算重叠、主动预测缓存复用模式，可进一步提升吞吐。ESPA 由此最小化整个 agent 栈的冗余数据移动，并以沙箱执行强制用户授权的敏感个人数据访问。三项互补创新：LUMI 分层专家缓存引擎，使超出设备原生内存容量的模型可逐位精确推理；日志结构上下文，以增量缓存复用消除冗余上下文处理；FusedSearch，把多轮信息检索合并为一次有界操作，同时降低上下文开销与数据移动。作者：Zhixuan Liu、Ziyue Xu、Yixing Zhang、Zhuoyu Wu、Yufan Deng、Ruiyang Si、Kewei Zhang、Zhen Dong、Yuqi Su、Daquan Zhou。upvotes 61。</p>
+<p><strong>数值结果</strong>：24GB GPU 笔记本跑 1.6T 参数模型、12GB 内存手机跑 748B 参数模型，分别比先前本地系统支持大 2.1 倍与 16 倍的模型；解码最高比 oMLX 快 15 倍；追问首 token 时间从 3 秒降到 0.1 秒以下；返回模型的检索文本体积降低 6.3 倍。摘要未给绝对解码速度（token/秒）。</p>
+<p><strong>批判性分析</strong>：方向与 PaperWings 的本地优先一致，且&quot;agent 栈的数据移动&quot;这个 framing 比单纯的量化/卸载更完整：上下文复用与检索合并省的正是多轮 agent 场景里反复付的账，追问 TTFT 3 秒到 0.1 秒以下若属实是体验级差异。保留意见：没有绝对 token/秒，&ldquo;快 15 倍&quot;的基数可能极低——1.6T 模型在笔记本上哪怕 1 token/秒也&quot;能跑&quot;但不可用，摘要回避了这个最关键的数字；逐位精确与专家缓存的命中率、冷启动加载时间、功耗与发热均未报；手机 748B 的 16 倍对比对象是谁未说；沙箱授权模型只提概念。这篇的价值在系统设计清单，结论强度要等正文的绝对速度表。</p>
+<p><strong>摘要译文</strong>：个人 AI 助手提升生产力，但云推理引发隐私顾虑。在消费级笔记本与手机上本地运行前沿模型仍然困难。我们的关键洞察是：把输入 token 分块、把模型权重分布到整个内存层级，而非仅依赖通常为大模型推理分配的内存资源，本地设备的有效推理容量可大幅提升。以计算与内存访问的系统性协同优化，让数据移动与计算重叠、主动预测缓存复用模式，推理吞吐可进一步提升。基于这一洞察，我们引入 ESPA，一个高效且安全的端侧个人助手，最小化整个 agent 栈的冗余数据移动，并以沙箱执行强制用户授权的敏感个人数据访问。ESPA 集成三项互补创新：LUMI，一个分层专家缓存引擎，使超出设备原生内存容量的模型可逐位精确推理；日志结构上下文，以增量缓存复用消除冗余上下文处理；以及 FusedSearch，把多轮信息检索合并为一次有界操作，同时降低上下文开销与数据移动。值得注意的是，ESPA 在 24GB GPU 的笔记本上运行 1.6T 参数模型，在 12GB 内存的手机上运行 748B 参数模型，分别支持比先前本地系统大 2.1 倍与 16 倍的模型。它解码最高比 oMLX 快 15 倍，把追问首 token 时间从 3 秒降到 0.1 秒以下，并把返回模型的检索文本体积降低 6.3 倍。这些结果表明，大规模个人 AI 可以本地运行，同时用户保留对自己数据的控制。</p>
+<hr>
+<h3 id="10-recurva把递归自改进做成嵌套回路协议harness-改-harness-在-cybergym-285429">10. Recurva：把递归自改进做成嵌套回路协议，harness 改 harness 在 CyberGym 28.5%→42.9%
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.29132"  target="_blank" rel="noopener"
+    >2612.29132</a></p>
+<p><strong>一句话</strong>：Recurva 是设计、执行、调试与审计递归自改进（RSI）算法的基础设施，核心是算法无关的嵌套回路协议：外层优化内层改进机制、密封留出评测与方法可见反馈分离，案例 Harness^2 把 CyberGym 复现率从 28.47% 抬到 42.87%，但无客观在线反馈的 Harvey LAB 无显著增益。</p>
+<p><strong>贡献/机制</strong>：RSI 承诺 AI 系统不仅强化任务表现、还强化产生后续改进的机制；实践中这一递归效应很少显式：仅任务增益分不清是系统变好了还是改进器变好了，系统状态、任务与预算变化时增益难归因，优化中消费的反馈会掩盖差的泛化。Recurva 的核心是算法无关的嵌套回路协议：每层封装一个自包含的自改进回路，外层优化其下的改进机制，并通过执行该内层回路来评测每个候选。协议以模块化回路层实现，把方法可见反馈（X）与密封留出评测（Y）分离，配跨层嵌套策略、分层资源核算、不可变快照与持久事件日志。案例 Harness^2 是其上的两层 harness 改进算法。作者：Yilong Xu、Zilin Wang、Hangyu Ran、Shuangjie Fan、Zhuang Yu、Minrui Xu、Jiaqi Yuan、Haochen Tan、Zhong-Zhi Li、Chang Shu、Zihao Zhou、Xiao Liang、Shiyu Ni、Jingzhe Zhu、Shijie Zhang、Qingqing Sun、Yinhong Liu、Zhijiang Guo。upvotes 47。</p>
+<p><strong>数值结果</strong>：Harness^2 把 CyberGym 复现率从 28.47% 抬到 42.87%；Harvey LAB 上无显著增益，该处缺客观在线反馈且基线余量稀缺。留出保留规则的 A/B 测试显示过滤阈值落在测量噪声内，内层回路更新过拟合可见反馈、不能泛化到留出任务。Recurva 将开源。</p>
+<p><strong>批判性分析</strong>：这是本期对 harness 工程最有迁移价值的一篇：它把&quot;agent 改自己的 harness&quot;从玄学变成可审计实验——X/Y 分离、不可变快照、事件日志、资源核算，正是昨日 BOXBOX 式递归 harness 自改进缺的对照组纪律。负结果同样重要：没有客观在线反馈时嵌套回路不产生增益、阈值在噪声内，等于给&quot;自改进&quot;划了适用边界——反馈可验证性决定一切，与本期简报的 harness livelock 一正一反。保留意见：只有一个案例算法与两个基准，CyberGym 的增益有多少来自外层优化、多少来自更多算力，资源核算是否真对齐要看正文；42.87% 的方差与种子数未报；协议的开销（执行内层回路评测每个候选）决定它在真实预算下能嵌几层。</p>
+<p><strong>摘要译文</strong>：递归自改进（RSI）承诺 AI 系统不仅强化其任务表现，还强化产生后续改进的机制。实践中，这一递归效应很少显式：仅任务增益分不清是系统变好了还是改进器变好了；系统状态、任务与预算变化时，增益难以归因；优化中消费的反馈会掩盖差的泛化。我们引入 Recurva，一个用于设计、执行、调试与审计 RSI 算法的基础设施。其核心是算法无关的嵌套回路协议：每层封装一个自包含的自改进回路，外层优化其下的改进机制，并通过执行该内层回路评测每个候选。Recurva 以模块化回路层实现这一协议，把方法可见反馈（X）与密封留出评测（Y）分离，配跨层嵌套策略、分层资源核算、不可变快照与持久事件日志。作为案例，我们在 Recurva 上实例化 Harness^2，一个两层 harness 改进算法：它把 CyberGym 复现率从 28.47% 抬到 42.87%，却在 Harvey LAB 上无显著增益——那里缺客观在线反馈且基线余量稀缺。留出保留规则的 A/B 测试揭示，过滤阈值落在测量噪声内，内层回路更新过拟合可见反馈、不能泛化到留出任务，说明 Recurva 如何把 RSI 从隐含愿望变成显式、可诊断的实验。Recurva 将开源，以支持系统而透明的 RSI 研究。</p>
+<hr>
+<h2 id="简报">简报
+</h2><h3 id="11-decide570-段真实通话录音出-4867-题专测音频决策模型而非转写后决策">11. DECIDE：570 段真实通话录音出 4,867 题，专测音频决策模型而非转写后决策
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.28106"  target="_blank" rel="noopener"
+    >2612.28106</a></p>
+<p>语音 AI 通话系统正从脚本式交互语音应答变成能类人对话的系统，在银行、金融与医疗等面向客户场景快速普及。多数语音 AI 用级联架构：ASR 转写、决策基于转写文本，agent 从不直接用音频信号，韵律等声学线索由此丢失；现有 LALM 能处理这些信号，但成本与延迟都太高，而这两者在语音 AI 场景至关重要。音频决策模型以更高效、更便宜的方式把声学信号直接整合进语音 AI 系统。作者引入 DECIDE，一个在真实复杂度锚定任务上评测音频决策模型的基准：用 570 段生产环境 AI-人通话录音构造 4,867 个问题，覆盖业务意图、意图路由、工具选择、轮次与嗓音属性等任务，问题基于从录音切出的 3 到 25 秒片段。作者：Harsh Pare、Naman Jain、Jayakrishna Sahit Patnala、Sachin Kumar Singh、Siddharth Batra。upvotes 0。值得留意：&ldquo;音频决策模型&quot;这个中间层定位很对——通话场景多数决策不需要完整 LALM，需要的是带声学线索的便宜判断；但摘要无任何模型结果，基准区分度要等正文。</p>
+<hr>
+<h3 id="12-omni-psybench多会话-cbt-中文基准前沿模型共情高cbt-技能低原生语音落后级联">12. Omni-PsyBench：多会话 CBT 中文基准，前沿模型共情高、CBT 技能低，原生语音落后级联
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.28948"  target="_blank" rel="noopener"
+    >2612.28948</a></p>
+<p>LLM 越来越多部署于心理健康支持，但现有基准多聚焦单会话对话、静态重构或纯文本交互，评不了完整疗程的治疗连续性。作者引入 Omni-PsyBench，一个评测文本与语音语言模型在模拟多会话认知行为疗法（CBT）中表现的中文基准：模拟来访者基于多样画像，跨会话保持持久记忆与演化的情感、认知状态；多维评测框架整合临床量表与目标导向、来访者状态、安全度量，经专家校准并跨多个自动裁判检验。评测 22 个文本模型与 11 个语音系统：前沿模型共情评分高、CBT 技能相对低；原生交互式语音系统仍落后于级联文本转语音管线，端到端口语咨询改进空间大。评测代码已发布。作者：Shihao Xu、Mingcong Zuo、Xinying Zhang、Zhenlin Zhang、Jiani Cheng、Wenbo Wang、Weiling Chen、Yuqi Zhang、Yuting Yan、Jingwen Jin、Haiyang Geng、Dongjie Tao、Minghao Wang。upvotes 0。值得留意：&ldquo;原生语音落后级联&quot;在多会话状态跟踪任务上复现，与 ALICE/Pine 的系统路线对照看——状态连续性恰是端到端语音最薄弱处；模拟来访者的真实性决定结论外推。</p>
+<hr>
+<h3 id="13-audio-nsp只改数据不改架构半自回归并行生成给-lalm-最高-342-倍加速">13. Audio-NSP：只改数据不改架构，半自回归并行生成给 LALM 最高 3.42 倍加速
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.28142"  target="_blank" rel="noopener"
+    >2612.28142</a></p>
+<p>大音频语言模型（LALM）因长音频序列的自回归解码而延迟高。Audio-NSP（下一序列预测）仅通过数据中心的监督微调，在预训练 LALM 中激活半自回归并行生成：以块式注意力重构训练序列，无需架构修改即可同时多 token 预测。把这一方法用于音频会暴露解码困境——确定性文本与高度可变音频 token 之间的熵差。作者以模态感知动态截断解决：文本用严格阈值、音频用宽松阈值，防止退化为单步解码、同时保持保真。实验显示 Audio-NSP 最高 3.42 倍加速，且质量保持显著胜过多 token 预测基线。作者：Liang Cao、Xize Cheng、Dongjie Fu、Weihao Wu、Fuming You、Zhiyong Wu、Haifeng Hu。upvotes 0。值得留意：熵差论证是真问题——文本式并行解码直接搬到音频 token 会被高熵打崩，分模态阈值是便宜解法；但摘要无质量指标数值与基线细节，加速比的质量代价要看正文。</p>
+<hr>
+<h3 id="14-selfoley131m-适配器把视频配音模型变成文本选源器选源成功率-513788">14. SelFoley：1.31M 适配器把视频配音模型变成文本选源器，选源成功率 51.3%→78.8%
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.28992"  target="_blank" rel="noopener"
+    >2612.28992</a></p>
+<p>无声篮球比赛视频暗示多种声音，生成器如何只产哨声、不要人群与弹球声？作者发现 ControlFoley 在给定孤立音频参考时已经做了这一选择：独立交换内容与音色输入显示，内容输入控制哪个源占主导。作者训练 1.31M 参数适配器——干净源隔离算子（CSIO）——用 StemFoleyDB-3.3K 的人工审核音轨从字幕预测该输入，生成器保持冻结；推理时 SelFoley 只需无声视频与字幕，并在采样早期加强视觉引导以改善时序。50 个自然场景 113 个目标上，SelFoley 在 M2D-CLAP TargetSel 下 78.76% 选对所求源，官方 SelVA 为 51.33%。另 20 个场景中 18 名听者给 SelFoley 抑制其他声音更高分（3.30 对 1.98，满分 5），但同步与自然度更低。预测原生参考条件也能改善另外两个冻结生成器的选择，尽管额外隔离损失只在 ControlFoley 上有明确收益。作者：HaeJun Yoo、Danni Shen、Gwangwoong Park、Doeun Jeong、Insung Lee、Taeyoung Jeong、Myoung-Wan Koo、Du-Seong Chang。upvotes 0。值得留意：与精评 6 同组作者的另一面——那篇测模型分不清声音在不在，这篇给生成侧做选源控制；&ldquo;预测模型的原生条件输入&quot;比改模型本身便宜得多，是可迁移的适配器模式。</p>
+<hr>
+<h3 id="15-harness-自诱发-livelock压缩丢文件重读触发再压缩脚本都能被困死">15. Harness 自诱发 livelock：压缩丢文件、重读触发再压缩，脚本都能被困死
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.29384"  target="_blank" rel="noopener"
+    >2612.29384</a></p>
+<p>编码 agent 能读对文件却永远看不到它们凑在一起：harness 调用语言模型并运行其工具，为缩短对话把旧消息替换为摘要，压缩可能丢掉模型需要的文件，重读又触发另一次压缩、丢掉另一个文件。作者把模型替换为一读到缺失文件、文件齐了就行动的脚本，把困住连这脚本的循环称为自诱发 livelock。分析给出摘要的已完成步骤列表何时给下一步留太少空间；由 harness 代码与校准运行测得的请求大小预测哪些设置能让脚本完成，预测在测试新文件数或大小前登记，62 个结果对上 60 个。在六个已发布 harness 的选定设置上复现循环：四个一直循环到计时器到期（pi harness 中 180 秒），另两个在超大请求后撞上 agent 步数或重试上限；一次运行中 Hermes harness 发出 1.32 亿输入 token 而无结果。作者的监视器寻找来自未见工具调用的新文本、或工具与参数新组合的写操作：留出设置上停掉全部 48 个脚本循环、让全部 48 个对照运行完成，循环上转发的 token 比无防护运行少 86.8%–99.8%。另行改变 pi 压缩的尺寸阈值：以脚本最后一次读后 pi 的尺寸估计为参照，GPT-5-mini 在参照以下 40 次运行中 11 次循环到被停、参照以上 0 次。跨 20 个 harness，语言模型把 6,011 份 issue 报告中 2,452 份分类为循环相关，其占全部 issue 的份额从 2025 年一季度到 2026 年三季度翻倍以上；46 次循环上限变更（每次至少三周跟进）之后，用户都报告了目标循环类型。作者：Xin Xu、Yuxiang Liu、Yang Liu、Jiayu Lu。upvotes 0。值得留意：用脚本替换模型是漂亮的隔离实验——livelock 是 harness 的结构性质、不是模型笨；压缩阈值与工作集大小的关系可直接迁移到任何带 compaction 的 agent 运行时，包括 PaperWings 的会话管理。</p>
+<hr>
+<h3 id="16-subtlelens无引导-agent-与同行一致远多于与人类一致harness-进化可跨模型族迁移">16. SubtleLens：无引导 agent 与同行一致远多于与人类一致，harness 进化可跨模型族迁移
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.29005"  target="_blank" rel="noopener"
+    >2612.29005</a></p>
+<p>面对面对话中，未说出口的含义常通过转瞬即逝的非言语偏移浮现：双人语境中短暂的视觉或嗓音偏离个人基线。先前范式把行为当固定标签片段分类或通用视频问答，错过双人互动。作者引入 Agentic Behavioral Perception，把行为观察框定为在完整双人流上的主动、语境锚定调查；构建 DyadKit（双人视频多模态抽取与查询引擎）与 SubtleLens（harness 进化的受控试验台）。在留出对话上跨成本高效的前沿 LLM，研究揭示一致模式：无引导 agent 与同行的一致远多于与人类，错过大多数人类偏移；无引导暴露全部多模态信号不能把归因抬过纯视频，而仅运动线索仍保留多数视频时序召回。受控进化下，编辑器共同进化简洁指南与 Python 工具，同时抬升发现与归因；在单一基础模型上进化出的冻结 harness 可零样本跨留出模型族迁移，同时抬升第三人称偏移与隐藏的私人自报。进化出的工作流统一了检测器使用与视觉批处理，而广泛偏移发现与紧预算显著性排序仍是未解的开放挑战。作者：Junjie Chen、Yanbin Hao、Pengyu Liu、Meng Wang。upvotes 38。值得留意：&ldquo;agent 彼此一致、与人类不一致&quot;是多 agent 评测的警示信号——同源模型互评会系统性高估；harness 进化跨族迁移则与 Recurva 的结论互证：harness 是可迁移资产。摘要无具体分数。</p>
+<hr>
+<p><em>本日 16 篇（10 精评 + 6 简报），均为 12 月 17 日提交论文：音频/语音/音视频 13 篇，Agent/Harness/本地推理 3 篇；arXiv 六分类与 HuggingFace 12 月 17、18 日榜合并候选 1023 篇，去重后 999 篇未报道。</em></p>
+<hr>
+
+    <blockquote>
+        <p>Cover image by <a class="link" href="https://konachan.com/post/show/186022"  target="_blank" rel="noopener"
+    >FormX</a></p>
+
+    </blockquote>
+
+</section>
+
+
+    <footer class="article-meta article-footer">
+    
+
+    
+    <section class="article-copyright inline-meta">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+    
+        <link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
+            ><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
+                defer
+                >
+            </script><script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const elementsToRender = [".main-article", ".widget--toc"];
+
+        elementsToRender.forEach(selector => {
+            const element = document.querySelector(selector);
+            if (element) {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false },
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "\\[", right: "\\]", display: true }
+                    ],
+                    ignoredClasses: ["gist"]
+                });
+            }
+        });
+    });
+</script>
+    
+</article>
+
+    
+
+    
+
+<aside>
+    <h2 class="section-title"></h2>
+    <div class="subsection-list">
+        <div class="article-list--tile">
+            
+                
+<article class="has-image">
+    <a href="/zh-cn/p/daily-paper-2026-12-18/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-18" height="150" loading="lazy" src="/zh-cn/p/daily-paper-2026-12-18/cover_hu_16db30e9705aa139.jpg" srcset="/zh-cn/p/daily-paper-2026-12-18/cover_hu_16db30e9705aa139.jpg 1x, /zh-cn/p/daily-paper-2026-12-18/cover_hu_e0748d971278732d.jpg 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #6d717380 0%, #cdccc9C0 100%);">
+            <h2 class="article-title">AI Paper Daily | 2026-12-18</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/zh-cn/p/daily-paper-2026-12-17/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-17" height="150" loading="lazy" src="/zh-cn/p/daily-paper-2026-12-17/cover_hu_4f8a2dd4e96c333b.png" srcset="/zh-cn/p/daily-paper-2026-12-17/cover_hu_4f8a2dd4e96c333b.png 1x, /zh-cn/p/daily-paper-2026-12-17/cover_hu_eb8dec0c3494676b.png 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #50444f80 0%, #f2f0f4C0 100%);">
+            <h2 class="article-title">AI Paper Daily | 2026-12-17</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/zh-cn/p/daily-paper-2026-12-16/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-16" height="150" loading="lazy" src="/zh-cn/p/daily-paper-2026-12-16/cover_hu_f3ad202034a9751e.jpg" srcset="/zh-cn/p/daily-paper-2026-12-16/cover_hu_f3ad202034a9751e.jpg 1x, /zh-cn/p/daily-paper-2026-12-16/cover_hu_cf8d5db3ac6da7b1.jpg 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #4264a580 0%, #c9d5e7C0 100%);">
+            <h2 class="article-title">AI Paper Daily | 2026-12-16</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/zh-cn/p/daily-paper-2026-12-15/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-15" height="150" loading="lazy" src="/zh-cn/p/daily-paper-2026-12-15/cover_hu_fd66dfc0bb0d0b95.jpg" srcset="/zh-cn/p/daily-paper-2026-12-15/cover_hu_fd66dfc0bb0d0b95.jpg 1x, /zh-cn/p/daily-paper-2026-12-15/cover_hu_57a54656aed0d687.jpg 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #49434880 0%, #eae5e1C0 100%);">
+            <h2 class="article-title">AI Paper Daily | 2026-12-15</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/zh-cn/p/daily-paper-2026-12-14/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-14" height="150" loading="lazy" src="/zh-cn/p/daily-paper-2026-12-14/cover_hu_ba324c0571514c06.jpg" srcset="/zh-cn/p/daily-paper-2026-12-14/cover_hu_ba324c0571514c06.jpg 1x, /zh-cn/p/daily-paper-2026-12-14/cover_hu_950f7d1771633159.jpg 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #c5453380 0%, #ead5b5C0 100%);">
+            <h2 class="article-title">AI Paper Daily | 2026-12-14</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2024 - 
+        
+        2026 鲸鲵 WhaleDolphin
+    </section>
+    
+    <section class="powerby">
+         <br />
+        
+    </section>
+</footer>
+
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+    
+
+            </main>
+        </div>
+        
+<script type="text/javascript" src="/ts/main.acaf849f2b273f6a8368a58b001f336738d0c948d92e79b116467d0c7515f932.js" defer></script>
+
+
+    </body>
+</html>
