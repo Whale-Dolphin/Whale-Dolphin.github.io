@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="概览 10 篇精评 + 6 篇简报，共 16 篇，已对 7 天滚动窗口去重（保留 2026-12-23 及以后报道记录，1,141 篇候选中 14 篇为窗口内重复）。假期后 arXiv 集中公告恢复，本期论文为 12 月 25–28 日提交，其中 12 月 28 日提交 8 篇。 来源构成：arXiv 六分类（cs.CL / cs.LG / cs.AI / cs.SD / eess.AS / cs.CV，限 12 月 25 日及以后提交，cs.LG、cs.AI、cs.CV 分页补齐）与 HuggingFace 每日榜（12 月 28 日榜 21 篇、29 日榜 34 篇）去重后 1,141 篇，其中 arXiv 独有 1,086 篇、HuggingFace 独有 29 篇、两者共有 26 篇。预筛选未报道候选贡献 7 篇精评与 1 篇简报，另从原始候选补充 8 篇未报道论文（3 篇精评、5 篇简报）。 主题分布：语音与音频 8 篇（LLaDA3.0-Live、Chronicle、OmniRUA、SpeechScript、LongSpeak、OMNIVIA、语调瓶颈、韵律忠实性审计），agent 与记忆 3 篇（MemDist、KV 缓存干预、long-horizon 审计），训练与推理基础设施 4 篇（d3LLM-v2、Retrieval Layers、KPop、LEND），音乐 agent 1 篇（PMA）。 今日关键词：&ldquo;全双工开始分工&rdquo;——LLaDA3.0-Live 把听、说、委派排上同一条因果时间线，Chronicle 给双脑语音 agent 造了数据与评测闭环，OmniRUA 把全双工塞进机器人控制；另一边 MemDist 与 long-horizon 审计在问 agent 的经验和&quot;长&quot;到底怎么算。 精评 1. LLaDA3.0-Live：开源全双工语音模型，听、说、委派同一条因果时间线 2612.44721\n">
+<title>AI Paper Daily | 2026-12-30</title>
+
+
+<link rel="canonical" href="https://whale-dolphin.github.io/zh-cn/p/daily-paper-2026-12-30/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+
+
+<link rel="stylesheet" href="/scss/style.min.e7f00f2caf1885bc464e1fffc205f1e309200addea5c993a6fab7939075ac7e5.css"><meta property='og:title' content="AI Paper Daily | 2026-12-30">
+<meta property='og:description' content="概览 10 篇精评 + 6 篇简报，共 16 篇，已对 7 天滚动窗口去重（保留 2026-12-23 及以后报道记录，1,141 篇候选中 14 篇为窗口内重复）。假期后 arXiv 集中公告恢复，本期论文为 12 月 25–28 日提交，其中 12 月 28 日提交 8 篇。 来源构成：arXiv 六分类（cs.CL / cs.LG / cs.AI / cs.SD / eess.AS / cs.CV，限 12 月 25 日及以后提交，cs.LG、cs.AI、cs.CV 分页补齐）与 HuggingFace 每日榜（12 月 28 日榜 21 篇、29 日榜 34 篇）去重后 1,141 篇，其中 arXiv 独有 1,086 篇、HuggingFace 独有 29 篇、两者共有 26 篇。预筛选未报道候选贡献 7 篇精评与 1 篇简报，另从原始候选补充 8 篇未报道论文（3 篇精评、5 篇简报）。 主题分布：语音与音频 8 篇（LLaDA3.0-Live、Chronicle、OmniRUA、SpeechScript、LongSpeak、OMNIVIA、语调瓶颈、韵律忠实性审计），agent 与记忆 3 篇（MemDist、KV 缓存干预、long-horizon 审计），训练与推理基础设施 4 篇（d3LLM-v2、Retrieval Layers、KPop、LEND），音乐 agent 1 篇（PMA）。 今日关键词：&ldquo;全双工开始分工&rdquo;——LLaDA3.0-Live 把听、说、委派排上同一条因果时间线，Chronicle 给双脑语音 agent 造了数据与评测闭环，OmniRUA 把全双工塞进机器人控制；另一边 MemDist 与 long-horizon 审计在问 agent 的经验和&quot;长&quot;到底怎么算。 精评 1. LLaDA3.0-Live：开源全双工语音模型，听、说、委派同一条因果时间线 2612.44721\n">
+<meta property='og:url' content='https://whale-dolphin.github.io/zh-cn/p/daily-paper-2026-12-30/'>
+<meta property='og:site_name' content='鲸鲵的博客'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-12-30T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-12-30T00:00:00&#43;00:00'/><meta property='og:image' content='https://whale-dolphin.github.io/' />
+<meta name="twitter:title" content="AI Paper Daily | 2026-12-30">
+<meta name="twitter:description" content="概览 10 篇精评 + 6 篇简报，共 16 篇，已对 7 天滚动窗口去重（保留 2026-12-23 及以后报道记录，1,141 篇候选中 14 篇为窗口内重复）。假期后 arXiv 集中公告恢复，本期论文为 12 月 25–28 日提交，其中 12 月 28 日提交 8 篇。 来源构成：arXiv 六分类（cs.CL / cs.LG / cs.AI / cs.SD / eess.AS / cs.CV，限 12 月 25 日及以后提交，cs.LG、cs.AI、cs.CV 分页补齐）与 HuggingFace 每日榜（12 月 28 日榜 21 篇、29 日榜 34 篇）去重后 1,141 篇，其中 arXiv 独有 1,086 篇、HuggingFace 独有 29 篇、两者共有 26 篇。预筛选未报道候选贡献 7 篇精评与 1 篇简报，另从原始候选补充 8 篇未报道论文（3 篇精评、5 篇简报）。 主题分布：语音与音频 8 篇（LLaDA3.0-Live、Chronicle、OmniRUA、SpeechScript、LongSpeak、OMNIVIA、语调瓶颈、韵律忠实性审计），agent 与记忆 3 篇（MemDist、KV 缓存干预、long-horizon 审计），训练与推理基础设施 4 篇（d3LLM-v2、Retrieval Layers、KPop、LEND），音乐 agent 1 篇（PMA）。 今日关键词：&ldquo;全双工开始分工&rdquo;——LLaDA3.0-Live 把听、说、委派排上同一条因果时间线，Chronicle 给双脑语音 agent 造了数据与评测闭环，OmniRUA 把全双工塞进机器人控制；另一边 MemDist 与 long-horizon 审计在问 agent 的经验和&quot;长&quot;到底怎么算。 精评 1. LLaDA3.0-Live：开源全双工语音模型，听、说、委派同一条因果时间线 2612.44721\n"><meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content='https://whale-dolphin.github.io/' />
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        <figure class="site-avatar">
+                <a href="/zh-cn/">
+                    <img src="/img/avatar.jpg" 
+                        width="1024"
+                        height="1024"
+                        class="site-logo"
+                        loading="lazy"
+                        alt="Avatar">
+                </a>
+                
+                    <span class="emoji">😇</span>
+                
+            </figure>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/zh-cn/">鲸鲵的博客</a></h1>
+            <h2 class="site-description">WhaleDolphin&#39;s Secret Palace</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='whaledolphin666@gmail.com'
+                        
+                        title="Email"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://github.com/Whale-Dolphin/'
+                        
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://www.linkedin.com/in/yifan-cheng-068232326/'
+                        
+                        title="LinkedIn"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://twitter.com/WhaleDolphin666'
+                        
+                        title="Twitter"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/zh-cn/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/zh-cn/about/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/zh-cn/archives/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>归档</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/zh-cn/search/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>搜索</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/zh-cn/%E5%8F%8B%E9%93%BE/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>友链</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/ai/' >
+                
+                <span>AI</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/cs/' >
+                
+                <span>CS</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/server/' >
+                
+                <span>Server</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/blog/' >
+                
+                <span>Blog</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/daily-report/' >
+                
+                <span>Daily Report</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    <li id="i18n-switch">  
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                        <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                            
+                                
+                                
+                                    
+                                        
+                                    
+                                
+                                <option value="/zh-cn/p/daily-paper-2026-12-30/" selected>中文</option>
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/en/" >English</option>
+                            
+                        </select>
+                    </li>
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span></span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title"></h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ol>
+    <li><a href="#概览">概览</a></li>
+    <li><a href="#精评">精评</a>
+      <ol>
+        <li><a href="#1-llada30-live开源全双工语音模型听说委派同一条因果时间线">1. LLaDA3.0-Live：开源全双工语音模型，听、说、委派同一条因果时间线</a></li>
+        <li><a href="#2-chronicle双脑语音-agent-的数据后训练与评测统一框架全部开源">2. Chronicle：双脑语音 agent 的数据、后训练与评测统一框架，全部开源</a></li>
+        <li><a href="#3-omnirua全双工机器人-agent单卡-2735hz-监控5785ms-停臂">3. OmniRUA：全双工机器人 agent，单卡 27–35Hz 监控、57–85ms 停臂</a></li>
+        <li><a href="#4-memdist记忆引导自蒸馏agent-经验内化进权重比-grpo-省-5074-gpu-时">4. MemDist：记忆引导自蒸馏，agent 经验内化进权重，比 GRPO 省 50–74% GPU 时</a></li>
+        <li><a href="#5-speechscripttts-当程序生成08b-文本-lm-写可编辑声学程序">5. SpeechScript：TTS 当程序生成，0.8B 文本 LM 写可编辑声学程序</a></li>
+        <li><a href="#6-longspeak长文-tts-的误差累积长语音克隆基准上时长超限-1541">6. LongSpeak：长文 TTS 的误差累积，长语音克隆基准上时长超限 154→1</a></li>
+        <li><a href="#7-d3llm-v2扩散-lm-做长程-agent奖励门控--在线自蒸馏换-44-倍并行加速">7. d3LLM-v2：扩散 LM 做长程 agent，奖励门控 + 在线自蒸馏换 4.4 倍并行加速</a></li>
+        <li><a href="#8-retrieval-layers检索做进模型层里32m-token-大海捞针首-token-快-3-倍多">8. Retrieval Layers：检索做进模型层里，32M token 大海捞针、首 token 快 3 倍多</a></li>
+        <li><a href="#9-same-text-different-cache删掉工具响应-kv保留-agent-自身消息下一步动作几乎不变">9. Same Text, Different Cache：删掉工具响应 KV、保留 agent 自身消息，下一步动作几乎不变</a></li>
+        <li><a href="#10-long-horizon到底多长1295-篇论文审计标签只支持排序不支持量级">10. &ldquo;Long-horizon&quot;到底多长：1,295 篇论文审计，标签只支持排序不支持量级</a></li>
+      </ol>
+    </li>
+    <li><a href="#简报">简报</a>
+      <ol>
+        <li><a href="#1-omnivia俄语开源全双工系统3b-talker-在-rtx-3080-上实时跑">1. OMNIVIA：俄语开源全双工系统，3B Talker 在 RTX 3080 上实时跑</a></li>
+        <li><a href="#2-语义音频-token-的语调瓶颈小适配器把音调类准确率-3767">2. 语义音频 token 的语调瓶颈：小适配器把音调类准确率 37%→67%</a></li>
+        <li><a href="#3-audio-llm-的韵律解释不可信引用嗓音与真受韵律影响两头脱节">3. Audio-LLM 的韵律解释不可信：引用嗓音与真受韵律影响两头脱节</a></li>
+        <li><a href="#4-kpop用对称二元-kl-替代固定比值掩码保住稀有-token-的-rl-梯度">4. KPop：用对称二元 KL 替代固定比值掩码，保住稀有 token 的 RL 梯度</a></li>
+        <li><a href="#5-lend投机解码草稿器只借目标模型一组注意力头4k-训练处理-1m-上下文">5. LEND：投机解码草稿器只借目标模型一组注意力头，4K 训练处理 1M 上下文</a></li>
+        <li><a href="#6-pma通用-llm-agent-用-24-个-mcp-工具做完整音乐制作链">6. PMA：通用 LLM agent 用 24 个 MCP 工具做完整音乐制作链</a></li>
+      </ol>
+    </li>
+  </ol>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="has-image main-article">
+    <header class="article-header">
+    <div class="article-image">
+        <a href="/zh-cn/p/daily-paper-2026-12-30/">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-30" height="1600" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/zh-cn/p/daily-paper-2026-12-30/cover.jpg" srcset="/zh-cn/p/daily-paper-2026-12-30/cover_hu_49134a421afa34be.jpg 800w, /zh-cn/p/daily-paper-2026-12-30/cover_hu_6da2a5e47424c21f.jpg 1600w, /zh-cn/p/daily-paper-2026-12-30/cover_hu_f48131d1e62d0109.jpg 2400w, /zh-cn/p/daily-paper-2026-12-30/cover.jpg 2560w" width="2560">
+        </a>
+    </div>
+    
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/zh-cn/categories/daily-report/" style="background-color: hsl(344, 60%, 84%); color: hsl(344, 60%, 15%);">
+                Daily Report
+            </a>
+        
+            
+            
+            
+            <a href="/zh-cn/categories/paper/" style="background-color: hsl(305, 60%, 84%); color: hsl(305, 60%, 15%);">
+                Paper
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/zh-cn/p/daily-paper-2026-12-30/">AI Paper Daily | 2026-12-30</a>
+        </h2>
+    
+        
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    <footer class="article-meta">
+        
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                    <time class="article-time--published" datetime='2026-12-30T00:00:00Z'>Dec 30, 2026</time>
+                
+
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                    <time class="article-time--reading">
+                        
+                    </time>
+                
+            </div>
+        
+
+        
+
+        
+    </footer>
+    
+</div>
+
+</header>
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span></span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ol>
+    <li><a href="#概览">概览</a></li>
+    <li><a href="#精评">精评</a>
+      <ol>
+        <li><a href="#1-llada30-live开源全双工语音模型听说委派同一条因果时间线">1. LLaDA3.0-Live：开源全双工语音模型，听、说、委派同一条因果时间线</a></li>
+        <li><a href="#2-chronicle双脑语音-agent-的数据后训练与评测统一框架全部开源">2. Chronicle：双脑语音 agent 的数据、后训练与评测统一框架，全部开源</a></li>
+        <li><a href="#3-omnirua全双工机器人-agent单卡-2735hz-监控5785ms-停臂">3. OmniRUA：全双工机器人 agent，单卡 27–35Hz 监控、57–85ms 停臂</a></li>
+        <li><a href="#4-memdist记忆引导自蒸馏agent-经验内化进权重比-grpo-省-5074-gpu-时">4. MemDist：记忆引导自蒸馏，agent 经验内化进权重，比 GRPO 省 50–74% GPU 时</a></li>
+        <li><a href="#5-speechscripttts-当程序生成08b-文本-lm-写可编辑声学程序">5. SpeechScript：TTS 当程序生成，0.8B 文本 LM 写可编辑声学程序</a></li>
+        <li><a href="#6-longspeak长文-tts-的误差累积长语音克隆基准上时长超限-1541">6. LongSpeak：长文 TTS 的误差累积，长语音克隆基准上时长超限 154→1</a></li>
+        <li><a href="#7-d3llm-v2扩散-lm-做长程-agent奖励门控--在线自蒸馏换-44-倍并行加速">7. d3LLM-v2：扩散 LM 做长程 agent，奖励门控 + 在线自蒸馏换 4.4 倍并行加速</a></li>
+        <li><a href="#8-retrieval-layers检索做进模型层里32m-token-大海捞针首-token-快-3-倍多">8. Retrieval Layers：检索做进模型层里，32M token 大海捞针、首 token 快 3 倍多</a></li>
+        <li><a href="#9-same-text-different-cache删掉工具响应-kv保留-agent-自身消息下一步动作几乎不变">9. Same Text, Different Cache：删掉工具响应 KV、保留 agent 自身消息，下一步动作几乎不变</a></li>
+        <li><a href="#10-long-horizon到底多长1295-篇论文审计标签只支持排序不支持量级">10. &ldquo;Long-horizon&quot;到底多长：1,295 篇论文审计，标签只支持排序不支持量级</a></li>
+      </ol>
+    </li>
+    <li><a href="#简报">简报</a>
+      <ol>
+        <li><a href="#1-omnivia俄语开源全双工系统3b-talker-在-rtx-3080-上实时跑">1. OMNIVIA：俄语开源全双工系统，3B Talker 在 RTX 3080 上实时跑</a></li>
+        <li><a href="#2-语义音频-token-的语调瓶颈小适配器把音调类准确率-3767">2. 语义音频 token 的语调瓶颈：小适配器把音调类准确率 37%→67%</a></li>
+        <li><a href="#3-audio-llm-的韵律解释不可信引用嗓音与真受韵律影响两头脱节">3. Audio-LLM 的韵律解释不可信：引用嗓音与真受韵律影响两头脱节</a></li>
+        <li><a href="#4-kpop用对称二元-kl-替代固定比值掩码保住稀有-token-的-rl-梯度">4. KPop：用对称二元 KL 替代固定比值掩码，保住稀有 token 的 RL 梯度</a></li>
+        <li><a href="#5-lend投机解码草稿器只借目标模型一组注意力头4k-训练处理-1m-上下文">5. LEND：投机解码草稿器只借目标模型一组注意力头，4K 训练处理 1M 上下文</a></li>
+        <li><a href="#6-pma通用-llm-agent-用-24-个-mcp-工具做完整音乐制作链">6. PMA：通用 LLM agent 用 24 个 MCP 工具做完整音乐制作链</a></li>
+      </ol>
+    </li>
+  </ol>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <h2 id="概览">概览
+</h2><ul>
+<li><strong>10 篇精评 + 6 篇简报</strong>，共 16 篇，已对 7 天滚动窗口去重（保留 2026-12-23 及以后报道记录，1,141 篇候选中 14 篇为窗口内重复）。假期后 arXiv 集中公告恢复，本期论文为 12 月 25–28 日提交，其中 12 月 28 日提交 8 篇。</li>
+<li>来源构成：arXiv 六分类（cs.CL / cs.LG / cs.AI / cs.SD / eess.AS / cs.CV，限 12 月 25 日及以后提交，cs.LG、cs.AI、cs.CV 分页补齐）与 HuggingFace 每日榜（12 月 28 日榜 21 篇、29 日榜 34 篇）去重后 1,141 篇，其中 arXiv 独有 1,086 篇、HuggingFace 独有 29 篇、两者共有 26 篇。预筛选未报道候选贡献 7 篇精评与 1 篇简报，另从原始候选补充 8 篇未报道论文（3 篇精评、5 篇简报）。</li>
+<li>主题分布：语音与音频 8 篇（LLaDA3.0-Live、Chronicle、OmniRUA、SpeechScript、LongSpeak、OMNIVIA、语调瓶颈、韵律忠实性审计），agent 与记忆 3 篇（MemDist、KV 缓存干预、long-horizon 审计），训练与推理基础设施 4 篇（d3LLM-v2、Retrieval Layers、KPop、LEND），音乐 agent 1 篇（PMA）。</li>
+<li>今日关键词：<strong>&ldquo;全双工开始分工&rdquo;</strong>——LLaDA3.0-Live 把听、说、委派排上同一条因果时间线，Chronicle 给双脑语音 agent 造了数据与评测闭环，OmniRUA 把全双工塞进机器人控制；另一边 MemDist 与 long-horizon 审计在问 agent 的经验和&quot;长&quot;到底怎么算。</li>
+</ul>
+<hr>
+<h2 id="精评">精评
+</h2><h3 id="1-llada30-live开源全双工语音模型听说委派同一条因果时间线">1. LLaDA3.0-Live：开源全双工语音模型，听、说、委派同一条因果时间线
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.44721"  target="_blank" rel="noopener"
+    >2612.44721</a></p>
+<p><strong>一句话</strong>：流式音频编码器 + 7.9B MoE 语言骨干（激活 1.3B）+ 流式音频解码器的开源 speech-to-speech 模型，把感知、生成与后台委派对齐到统一因果时间线，处理停顿、附和与打断。</p>
+<p><strong>贡献/机制</strong>：Thinker 在共享骨干上联合优化自回归与块扩散目标，做自投机解码压延迟；Talker 首帧延迟约 10ms，可细粒度控制韵律、情绪、方言与副语言。搜索、computer-use 等高级委派与对话解耦，后台执行、信息再整合。作者：Haoxing Chen、Kun Chen、Xueyi Chen、Zhiyu Cui、Jinjie Gu、Zhangxuan Gu 等 38 人。upvotes 63。</p>
+<p><strong>数值结果</strong>：Artificial Analysis Intelligence Index 的 Conversational Dynamics 基准 94.3 分，打断延迟 600ms、恢复延迟 990ms；Full-Duplex-Bench v3 得 53 分；流式语音合成质量超过 GPT-Realtime-2（摘要未给具体指标）。</p>
+<p><strong>批判性分析</strong>：与 Fish 全双工路线直接同场，且开源——权重与代码若真放出，是可复现的对照系。块扩散做自投机是新意：扩散头在这里不是生成器而是草稿器。保留意见：94.3 与 53 两个分数的满分与对比名单摘要未交代；600ms 打断延迟不算低，与昨日 Skydive Duo 的 160ms 首响口径不同、不可直接比；&ldquo;超过 GPT-Realtime-2&quot;无指标无数值；训练数据规模与来源缺席。先看开源仓库与评测脚本再下判断。</p>
+<p><strong>摘要译文</strong>：我们推出 LLaDA3.0-Live，一个开源全双工语音到语音模型，集成流式音频编码器、7.9B 混合专家语言骨干 Thinker（激活 1.3B）与富有表现力的流式音频解码器 Talker。为实时交互设计，它把感知、生成与委派沿统一因果时间线对齐，以处理停顿、附和与打断。对于搜索与 computer-use agent 等高级委派，它把对话与后台执行、信息整合解耦。为降低延迟，Thinker 在共享骨干中联合优化自回归与块扩散目标以实现自投机解码，Talker 则以约 10ms 的首帧延迟实现对韵律、情绪、方言与副语言的细粒度控制。LLaDA3.0-Live 在 Artificial Analysis Intelligence Index 的 Conversational Dynamics 基准上得 94.3 分（打断延迟 600ms、恢复延迟 990ms），在 Full-Duplex-Bench v3 上得 53 分，同时在流式语音合成质量上超过 GPT-Realtime-2。</p>
+<hr>
+<h3 id="2-chronicle双脑语音-agent-的数据后训练与评测统一框架全部开源">2. Chronicle：双脑语音 agent 的数据、后训练与评测统一框架，全部开源
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.41890"  target="_blank" rel="noopener"
+    >2612.41890</a></p>
+<p><strong>一句话</strong>：实时全双工&quot;前脑&rdquo; + 异步通才&quot;后脑&quot;的语音 agent 长期缺数据与评测；Chronicle 把数据合成、后训练、评测做成一个框架并开源全部件。</p>
+<p><strong>贡献/机制</strong>：WavAgentBench 含 1,007 个 live 沙箱实例（749 单轮快照 + 258 端到端任务），harness 无关设计可分别评前脑单体、单 harness 跨模型泛化与完整系统（直接对话、本地工具、异步委派）。数据侧是 live 执行闭环采集：离线用户行为规格（任务约束、知识边界、依赖门控节点）与在线 agentic 用户模拟器解耦。后训练为混合 SFT + 在线 RL，用 Predicate Graph 过程奖励与 Sibling Branching 反事实回放处理稀疏终局信用分配。作者：Yangzhuo Li、Yifu Chen、Shengpeng Ji、Shangyue Jia、Hongchen Pan、Changhao Pan 等 15 人。upvotes 11。</p>
+<p><strong>数值结果</strong>：后训练模型大幅超过其基座，在 WavAgentBench 上与前沿闭源实时语音模型持平，同时保留基础口语与全双工能力（摘要未给具体分数）。框架、基准、数据与模型权重全部开源。</p>
+<p><strong>批判性分析</strong>：这篇的价值在基础设施而非某个模型分数：双脑架构（与 LLaDA3.0-Live 的委派解耦、昨日 Skydive Duo 的潜桥接是同一问题的三种切法）此前没有公开的 live 评测，1,007 个沙箱实例 + 过程奖励设计是可直接借用的。保留意见：&ldquo;与前沿闭源持平&quot;无分数、无名单；用户模拟器生成的数据分布与真实用户差距未知；Predicate Graph 的标注成本未报。开源后先看 WavAgentBench 的任务构成是否覆盖打断与委派失败模式。</p>
+<p><strong>摘要译文</strong>：我们推出 Chronicle 与 WavAgentBench，一个统一的数据合成、后训练与评测框架，面向协调实时全双工前脑与异步通才后脑的语音 agent。WavAgentBench 包含 1,007 个 live 沙箱实例（749 个单轮快照与 258 个端到端任务），覆盖代码与通才领域；通过 harness 无关设计，它支持对独立前脑、单 harness 跨模型泛化以及完整系统在直接对话、本地工具使用与异步委派下的解耦评测。数据构建上，我们搭建了 live 执行闭环采集管线，把编码任务约束、知识边界与依赖门控节点的离线用户行为规格，与配备只读环境感知、异步时机决策与第一人称评价的在线 agentic 用户模拟器解耦，在 live 沙箱中生成实时口头指令，并进一步探索无节点模拟后脑以支持低资源训练。我们还探索了跨混合 SFT 与在线 RL 的多阶段后训练管线，结合 Predicate Graph 过程奖励与 Sibling Branching 反事实回放，处理异构 harness 下的稀疏终局信用分配、节点关键性区分与致命委派错误归因。后训练模型大幅超过其基座模型，在 WavAgentBench 上与前沿闭源实时语音模型持平，同时保留基础口语与全双工能力。最后，我们对轨迹合成范式、角色池、SFT 数据构成、harness 协议与 RL 机制做了系统归因分析，并开源完整框架、基准、数据与模型权重。</p>
+<hr>
+<h3 id="3-omnirua全双工机器人-agent单卡-2735hz-监控5785ms-停臂">3. OmniRUA：全双工机器人 agent，单卡 27–35Hz 监控、57–85ms 停臂
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.45239"  target="_blank" rel="noopener"
+    >2612.45239</a></p>
+<p><strong>一句话</strong>：把持续监控、原生语音打断与有界记忆装进同一个视觉-语言模型做机器人控制，解决模态尺度不匹配、早退 KV 不完整、幻听三类失败。</p>
+<p><strong>贡献/机制</strong>：词表锚定语音桥 + token 门控适配器（保非音频输出不变）、中层早退 + 异步 KV 回填、O(1) 分层记忆 + 打断回滚。作者：Yixiang Zhu、Chenxi Xu、Jiangtao Xu、Yonghan Jiang、Ruilong Wu、Yusong Hu、Xinyu Chen。upvotes 0。</p>
+<p><strong>数值结果</strong>：12 个未见双语音频测试上，OmniRUA-27B 在 10dB 噪声英文指令上比外部 ASR 管线高 13.7–27.5 个百分点，象棋召回 100%、零误停。异步回填使 B200 上 8K token 前台 prefill 加速 3.8–5.8 倍；单卡 RTX 5090 上 9B 版以 27–35Hz 监控，57–85ms 发出停臂指令，六个实时桌面任务成功率 86.7%–100.0%（167/180 次试验）。</p>
+<p><strong>批判性分析</strong>：全双工的第三种落地形态：不是聊天而是安全关键的停臂回路，57–85ms 是硬指标而非体验指标，这让&quot;打断延迟&quot;有了可证伪的定义。早退 + 异步 KV 回填与昨日 Uspace 的流式几何同属&quot;主干自己长器官&rdquo;。保留意见：桌面任务的难度与基线名单未交代；27B 与 9B 两版的分工（哪个上真机）摘要含糊；&ldquo;零误停&quot;的试验次数未报；双语是哪两种语言未写。</p>
+<p><strong>摘要译文</strong>：多模态基础模型仍在停-等式的半双工循环中运行，在请求之间又盲又聋。串联独立的语音、视觉与规划模型会割裂共享上下文并复合转写噪声，而在每一帧上运行每一层又太慢且使 KV 缓存线性增长。在一个模型内统一持续监控、原生语音打断与有界记忆会引发三类失败：模态尺度不匹配导致的语音训练不稳定、早退跳过上层造成的不完整 KV 缓存、以及声称说过未说之词的幻听。我们推出 OmniRUA，一个统一的混合视觉-语言模型，结合词表锚定语音桥与保非音频输出的 token 门控适配器、中层早退与异步 KV 回填、以及带打断回滚的 O(1) 分层记忆。在 12 个未见双语音频测试上，OmniRUA-27B 在 10dB 噪声英文指令上比外部 ASR 管线高 13.7–27.5 个百分点，象棋召回 100%、零误停。异步回填使 B200 上 8K token 前台 prefill 加速 3.8–5.8 倍，单 GPU 的 OmniRUA-9B 在一张 RTX 5090 上以 27–35Hz 监控、57–85ms 发出停臂指令，并在六个 1.0 倍速实时桌面任务上达到 86.7%–100.0% 成功率（167/180 次试验）。</p>
+<hr>
+<h3 id="4-memdist记忆引导自蒸馏agent-经验内化进权重比-grpo-省-5074-gpu-时">4. MemDist：记忆引导自蒸馏，agent 经验内化进权重，比 GRPO 省 50–74% GPU 时
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.44208"  target="_blank" rel="noopener"
+    >2612.44208</a></p>
+<p><strong>一句话</strong>：递归自改进要么靠外部记忆（冻权重、上限低）要么靠在线 RL（贵且不稳）；MemDist 让带记忆的教师只在&quot;教师赢过父模型&quot;的任务上产轨迹，再蒸馏给无记忆学生。</p>
+<p><strong>贡献/机制</strong>：三步——Discovery：冻结父模型积累记忆库并作为带检索记忆的教师；Selection：只保留优势轨迹（教师在该任务上胜过父模型）；Distillation：从轨迹中移除检索记忆，离线 SFT 训练无记忆学生，验证通过才替换父模型。理论上说明选择步偏好高回报轨迹、以及无记忆学生何时能超过带记忆教师。作者：Shengtao Zhang、Jiaqian Wang、Ruiwen Zhou、Haokai Zhang、Zimeng Chen、Junwei Liao 等 14 人。upvotes 0。</p>
+<p><strong>数值结果</strong>：ALFWorld、WebShop、ScienceWorld、AutomationBench 四个基准、三个 Qwen3.5 模型（9B、27B、35B-A3B）上，平均测试成功率比最强基线高 7.9–9.9 个百分点；总 GPU 小时比 GRPO 少 50–74%、比 SEED 少 61–76%，27B 的总节省大于 9B。</p>
+<p><strong>批判性分析</strong>：与 Fish 的 agentic RL 直接相关：优势轨迹选择等于把 RL 的信用分配换成&quot;教师-父模型差分&quot;这个便宜信号，离线 SFT 避开在线 RL 的不稳定。省算力幅度随规模变大是个好信号。保留意见：四个基准都是文本环境，语音/多模态 agent 未测；记忆库的构建成本是否计入 GPU 小时未明说；递归多轮后是否饱和或退化，摘要只给了与基线的差；&ldquo;最强基线&quot;是谁未点名。</p>
+<p><strong>摘要译文</strong>：免训练的递归自改进方法复用外部记忆提升性能，但受限于冻结模型的能力。相反，agentic 后训练更新模型权重，通常通过拒绝采样微调或在线强化学习，然而其探索缺乏引导，在线更新昂贵且常不稳定。在两种范式的交汇处，递归 agentic 后训练结合经验引导的探索与迭代权重更新，但现有方法常依赖外部专家、不加区分地蒸馏轨迹、且训练成本高昂。为解决这些局限，我们提出 MemDist，一个记忆引导自蒸馏框架，自主、选择性且高效地把 agent 自身经验内化进权重。在 Discovery 阶段，冻结的父模型积累记忆库，随后作为带检索记忆的教师。在 Selection 阶段，我们只保留优势轨迹，即教师在胜过父模型的任务上的轨迹。在 Distillation 阶段，从这些轨迹中移除检索记忆，用离线监督微调训练无记忆学生，且仅当其通过验证时才替换父模型。理论上，我们证明选择步在有效教师轨迹中偏好更高回报，并阐明无记忆学生何时能在蒸馏步超过其带记忆教师。MemDist 在 ALFWorld、WebShop、ScienceWorld 与 AutomationBench 上、三个 Qwen3.5 模型（9B、27B 与 35B-A3B）上，平均测试成功率持续比最强基线高 7.9–9.9 个百分点。在四个基准上，它的总 GPU 小时比 GRPO 少 50–74%、比 SEED 少 61–76%，且 27B 的总节省大于 9B。</p>
+<hr>
+<h3 id="5-speechscripttts-当程序生成08b-文本-lm-写可编辑声学程序">5. SpeechScript：TTS 当程序生成，0.8B 文本 LM 写可编辑声学程序
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.42632"  target="_blank" rel="noopener"
+    >2612.42632</a></p>
+<p><strong>一句话</strong>：把 TTS 拆成&quot;LM 预测的声学属性&quot;与&quot;合成器可计算的属性&rdquo;：0.8B 纯文本 LM 用原词表写出人类可读的声学控制程序，约 1M 参数的可微源-滤波渲染器出波形。</p>
+<p><strong>贡献/机制</strong>：模型先规划整句的时序与音高，再逐音素指定声源电平与共振峰频率；渲染器从这些控制导出浊音谐波结构。用户可直接编辑任一控制（停顿时长到元音共振峰）并重渲染，无需重跑 LM。训练上通过渲染器反传把程序拟合到录音，再用转写-程序对微调 LM。作者：Zhisheng Zheng、Yi-Jen Shih、Puyuan Peng、Haohe Liu、Abdelrahman Mohamed、David Harwath。upvotes 0。</p>
+<p><strong>数值结果</strong>：LJSpeech 测试集 WER 1.34%，对比 FS-TTS 2.47%、VoiceCraft 5.22%；说话人相似度与预测自然度持平或超过两者。</p>
+<p><strong>批判性分析</strong>：这是对&quot;神经 codec token&quot;路线的正面挑战：中间表示是可读、可编辑、可微的物理参数而非黑盒 token，对 Fish-Speech 的可控性叙事有参考价值——编辑不重跑 LM 是产品级特性。保留意见：只在 LJSpeech 单说话人英文上验证，多说话人、跨语言、情感韵律的表达力未知；源-滤波模型的音质上限（气声、嘶哑等非谐波成分）摘要未讨论；WER 1.34% 的 ASR 评测器未点名。</p>
+<p><strong>摘要译文</strong>：我们提出 SpeechScript，把文本转语音合成表述为程序生成。我们的方法把语言模型必须预测的声学属性与合成器可以计算的属性分开。仅用其原有词表，一个 0.8B 参数的纯文本语言模型写出带可解释声学控制的人类可读程序。模型先规划整句的时序与音高，再为每个音素指定声源电平与共振峰频率。一个约 1M 学习参数的可微源-滤波渲染器从这些控制导出浊音的谐波结构并合成波形。用户可直接编辑任一控制，从停顿时长到元音共振峰，并重渲染语音而无需重跑语言模型。我们通过渲染器反向传播把程序拟合到录音，并用所得转写-程序对微调语言模型。在 LJSpeech 测试集上，SpeechScript 的词错误率为 1.34%，对比 FS-TTS 的 2.47% 与 VoiceCraft 的 5.22%。它在说话人相似度与预测自然度上也持平或超过两个基线。</p>
+<hr>
+<h3 id="6-longspeak长文-tts-的误差累积长语音克隆基准上时长超限-1541">6. LongSpeak：长文 TTS 的误差累积，长语音克隆基准上时长超限 154→1
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.42061"  target="_blank" rel="noopener"
+    >2612.42061</a></p>
+<p><strong>一句话</strong>：连续自回归 TTS 长生成时文本交付跑赢语音、声学偏差自我条件化累积；LongSpeak 用自适应交织与 on-policy 续写训练同时治两条。</p>
+<p><strong>贡献/机制</strong>：Adaptive Interleaving 让模型按自己的语速索取文本；On-Policy Continuation Training 把历史生成与续写监督解耦——模型生成变长声学历史，续写仍是同说话人的固定录音。分析表明在共享监督目标下，flow-matching 目标隐式惩罚不同生成历史间的预测不一致。自建 Long-VoiceClone-ZH：750 对中文文本-提示。作者：Yiqing Lu、Jiaxin Li、Chen Ye、Ziqi Liang、Tao Zhang、Jinyan Chen、Guanjun Jiang。upvotes 0。</p>
+<p><strong>数值结果</strong>：十个未见说话人的受控回放中，on-policy 训练使预测不一致降低 78.9%，且在生成历史离开解码器局部上下文后依然成立；750 对上达到每块时长上限的生成从 154 个降到 1 个。字符错误率与 VoxCPM2 相当（7.29% 对 7.57%），说话人嵌入相似度下降幅度小 79%。</p>
+<p><strong>批判性分析</strong>：长音频是 Fish 的主线之一，这篇把&quot;长生成漂移&quot;拆成文本节奏与声学自条件两个可测机制，且给出不一致度这个过程指标而非只看终局 CER。154→1 是很硬的数字。保留意见：CER 7.29% 本身不低，长文可懂度仍有距离；基准是自建中文 750 对，英文与跨语言未测；与 VoxCPM2 的对比条件（提示长度、文本长度分布）未交代；推理成本未报。</p>
+<p><strong>摘要译文</strong>：连续自回归模型在语音合成上表现强劲，但在长生成中保持朗读准确性与说话人一致性仍具挑战。我们研究两种误差累积机制。文本交付可逐渐跑赢语音，而声学偏差会因模型反复以自身语音为条件而传播。我们提出 LongSpeak，一个面向长文零样本 TTS 的连续自回归模型。Adaptive Interleaving 允许模型按自己的说话节奏索取文本。On-Policy Continuation Training 把历史生成与续写监督解耦，允许模型生成变长声学历史，同时保留同说话人的固定录音续写。我们的分析表明，在共享监督目标下，flow-matching 目标隐式惩罚跨生成历史的预测不一致。在十个未见说话人的受控回放中，on-policy 训练使这种不一致降低 78.9%，即便生成历史已离开解码器的局部上下文。我们引入 Long-VoiceClone-ZH，一个含 750 对中文文本-提示的基准。在这些配对上，on-policy 训练把达到每块时长上限的生成数从 154 降到 1。LongSpeak 与 VoxCPM2 的字符错误率相当（7.29% 与 7.57%），而 LongSpeak 的说话人嵌入相似度下降幅度小 79%。</p>
+<hr>
+<h3 id="7-d3llm-v2扩散-lm-做长程-agent奖励门控--在线自蒸馏换-44-倍并行加速">7. d3LLM-v2：扩散 LM 做长程 agent，奖励门控 + 在线自蒸馏换 4.4 倍并行加速
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.44293"  target="_blank" rel="noopener"
+    >2612.44293</a></p>
+<p><strong>一句话</strong>：扩散 LM 并行解码在多轮 agent 任务里更容易产出无效动作，且 ELBO 的 KL 正则在多轮下不可靠；d3LLM-v2 用有效性奖励门控与轨迹级在线自蒸馏平衡精度与并行度。</p>
+<p><strong>贡献/机制</strong>：奖励门控 agentic RL：惩罚无效动作与失败工具调用，配隐式策略正则替代粗糙的 ELBO-KL。在线自蒸馏：模型当自己的教师，沿自身轨迹学用更少扩散步复现解码输出，带由易到难课程。作者：Yu-Yang Qian、Yan-Yu Long、Lanxiang Hu、Shen Nie、Chongxuan Li、Peng Zhao、Hao Zhang。upvotes 0。</p>
+<p><strong>数值结果</strong>：并行度加速最高 4.4 倍，同时保持任务精度（摘要未给具体基准分数）。</p>
+<p><strong>批判性分析</strong>：昨日 Basil 1B 证明扩散 LM 能推理，这篇补上 agent 场景的训练法——无效动作惩罚本质上是给并行解码的&quot;同时提交耦合 token&quot;问题上保险，与简报里 KPop 的 token 级门控同构。保留意见：摘要没有任何基准名与分数，4.4 倍的精度代价无法核；模型规模未报；与自回归基线的同算力对比缺席。方向值得跟，量级等正文。</p>
+<p><strong>摘要译文</strong>：扩散大语言模型（dLLM）已成为自回归（AR）LLM 的有前景替代，提供并行解码与全局上下文建模等潜在优势。尽管许多工作致力于改进 dLLM 并增强其推理能力，把 dLLM 扩展到涉及多轮交互的 agentic 场景、并处理这类长程 agentic 任务固有的精度-并行度权衡，仍探索不足。本工作研究 agentic dLLM 的 on-policy 训练，提出 d3LLM-v2（Adaptive-Distilled Diffusion Large Language Model）框架，在长程 agentic 任务中平衡精度与并行度。（i）我们引入奖励门控 agentic RL：由于双向注意力与并行解码，dLLM 更容易生成无效动作或失败的工具调用；此外，基于 ELBO 的 KL 正则只提供粗糙近似，在多轮交互中变得不可靠。为此我们提出基于有效性的奖励门控惩罚无效动作，配 agentic dLLM 的隐式策略正则。（ii）我们进一步引入轨迹级在线自蒸馏，以在线方式提升 dLLM 效率：模型充当自己的教师，沿自身轨迹、在由易到难课程机制引导下，学用更少扩散步复现其解码输出。实验表明 d3LLM-v2 在保持任务精度的同时实现最高 4.4 倍的并行度加速。</p>
+<hr>
+<h3 id="8-retrieval-layers检索做进模型层里32m-token-大海捞针首-token-快-3-倍多">8. Retrieval Layers：检索做进模型层里，32M token 大海捞针、首 token 快 3 倍多
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.44477"  target="_blank" rel="noopener"
+    >2612.44477</a></p>
+<p><strong>一句话</strong>：RAG 是模型外的脆弱脚手架且要把检索文本 prefill 进上下文；Retrieval Layers 是可端到端训练的稀疏交叉注意力层，在潜空间查外部文本。</p>
+<p><strong>贡献/机制</strong>：把一层 Retrieval Layer 插入现成 Qwen3-4B，用定制 SFT 与 RL 数据微调成 ReLay-LM，改造成本低。作者：Rohun Agrawal、Hongfei Zhang、Venkata Anoop Suhas Kumar Morisetty、Kuan Heng Lin、Mihir Agarwal、Aleksander Holynski 等 10 人。upvotes 0。</p>
+<p><strong>数值结果</strong>：多跳 QA 基准上精度高于普通与后训练 RAG，每查询首 token 时间降低 3 倍以上；长对话召回强；大海捞针检索扩展到 32M token。</p>
+<p><strong>批判性分析</strong>：与昨日 Obs2Act、今日 MemDist 同属&quot;记忆放哪&quot;的问题：这里答案是放进一层可微检索，长音频/长上下文场景下 32M token 的捞针若属实很有想象力。保留意见：32M 是合成捞针还是真实语料未明说；多跳 QA 的具体分数与 RAG 基线配置缺席；外部文本如何编码、索引更新成本、隐私边界未讨论；只验证 4B 一个规模。</p>
+<p><strong>摘要译文</strong>：语言模型应用常需处理海量外部信息，如查询内部文档、在代码库上推理、或基于过往用户交互历史个性化回复。检索增强生成（RAG）是把模型锚定到这类外部信息的主导机制。然而标准 RAG 框架是模型外的事后脚手架，使用无法端到端训练的脆弱查找。此外，RAG 因 prefill 大量文本而产生显著计算开销，并通过拉长上下文拖慢后续生成。为解决这些局限，我们引入 Retrieval Layers，可端到端学习的稀疏交叉注意力层，在潜空间而非把检索文本 prefill 进模型上下文来快速查找外部文本。Retrieval Layers 可以较低的后训练成本集成进现有语言模型。我们把一层 Retrieval Layer 插入现成的 Qwen3-4B 模型，用定制 SFT 与 RL 数据集微调，得到 ReLay-LM。在有挑战性的多跳 QA 基准上，ReLay-LM 的精度高于普通与后训练 RAG，同时把每查询首 token 时间降低 3 倍以上。我们还展示了强劲的长对话召回，并表明 Retrieval Layers 可把大海捞针检索扩展到 32M token。</p>
+<hr>
+<h3 id="9-same-text-different-cache删掉工具响应-kv保留-agent-自身消息下一步动作几乎不变">9. Same Text, Different Cache：删掉工具响应 KV、保留 agent 自身消息，下一步动作几乎不变
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.44916"  target="_blank" rel="noopener"
+    >2612.44916</a></p>
+<p><strong>一句话</strong>：agent 上下文随工具响应膨胀；这篇实测从 KV 缓存中删掉已处理完的工具响应（保留 agent 自身消息）对下一步动作的影响，并给出可复用的测量协议。</p>
+<p><strong>贡献/机制</strong>：单次 LLM 调用重放法：在不同缓存内容下重放同一次调用，测 agent 下一步动作变化；三个开源权重 LLM、一个编码与一个搜索基准。作者：Arya Raeesi、Isak Olav Sjøberg、Einar Nævdal。upvotes 0。</p>
+<p><strong>数值结果</strong>：从缓存移除最高 81.4% 的上下文，对下一步动作的改变比&quot;移除全部早期消息与响应&quot;至少少 83.7%。缓存被逐出后，只从剩余上下文重算使首 token 比全量重算快最高 12.7 倍，且动作改变比全量重算对照至少少 84.9%。</p>
+<p><strong>批判性分析</strong>：这是 serving 层可直接落地的结论：工具响应是上下文里最占地方又最可丢的部分，且丢弃的安全性被量化成&quot;动作改变率&quot;而非困惑度。对长程 agent 与长音频流的 KV 管理都有参考。保留意见：只有两个基准、三个模型，动作改变的定义（精确匹配还是语义等价）摘要未写；删响应后 agent 需要回查细节时的失败模式未测；81.4% 是上限而非典型值。</p>
+<p><strong>摘要译文</strong>：大语言模型 agent 的上下文随每次工具响应增长。服务系统可通过从 KV 缓存中移除 agent 已处理完的响应来释放内存。agent 自身消息的缓存条目保留，且它们仍依赖被移除的内容。我们引入一种方法：以不同缓存内容重放单次 LLM 调用，测量 agent 下一步动作如何变化，并把它应用于三个开源权重 LLM、一个编码与一个搜索基准。从缓存移除最高 81.4% 的上下文，对 agent 下一步动作的改变比移除全部早期消息与响应至少少 83.7%。当缓存后来被逐出时，只从剩余上下文重算使首 token 比从完整上下文重算快最高 12.7 倍。与全量重算相比，更便宜的重算对 agent 下一步动作的改变比移除全部早期消息与响应至少少 84.9%。这些结果表明，服务系统可以从缓存移除这些工具响应、保留 agent 的消息，并从剩余上下文重算被逐出的缓存。我们把该方法提议为未来 agent 缓存管理工作可用来安全释放 GPU 内存的协议。</p>
+<hr>
+<h3 id="10-long-horizon到底多长1295-篇论文审计标签只支持排序不支持量级">10. &ldquo;Long-horizon&quot;到底多长：1,295 篇论文审计，标签只支持排序不支持量级
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.43913"  target="_blank" rel="noopener"
+    >2612.43913</a></p>
+<p><strong>一句话</strong>：agent 论文里&quot;long-horizon&quot;没有共识定义；这篇全文编码 1,295 篇论文，结论是该标签能排序、不能定量。</p>
+<p><strong>贡献/机制</strong>：编码 2025–2026 年标题含该标签的全部 915 篇筛选后 CS 论文及三个对照组；每个记录长度都锚定到程序可核的原文段落；任务所需步数与系统实际步数分开计。作者：Zihan Chen、Di Mu。upvotes 0。</p>
+<p><strong>数值结果</strong>：标题论文中 660 篇评测多步任务执行，369 篇可给出典型步数，中位数 30，中间 90% 为 4.5 到 701。带标签论文步数大于不带标签的配对占 76%（同设置同半年内 81%）；83% 带标签论文达到十步（不带标签 39%），但只有 21% 与 11% 达到百步。仅 6% 论文给出数值门槛，步数门槛从 6 到 1,000 不等。同一基准在一篇里是长程任务、在另一篇里是短对照。按任务长度报告整任务成功率的论文中，29/32 篇里最强基线在最长任务上更差。</p>
+<p><strong>批判性分析</strong>：这是给整个 agent 领域量体温的元研究，方法（原文锚定、所需步与实际步分离）比结论更值得借：以后看任何&quot;long-horizon&quot;宣称先问步数分布。对 Fish 的 agentic RL 评测同样适用——报告 horizon statement 应成为惯例。保留意见：步数跨设置不可比（一步的粒度差异巨大），作者也承认标准是本地的；编码的自动化核验能查引文存在、查不了语义误读率。</p>
+<p><strong>摘要译文</strong>：&ldquo;Long-horizon&quot;是 LLM agent 研究中的常见标签。2026 年下半年，标题含&quot;agent&quot;的此类系统 arXiv 论文中 10.3% 在标题或摘要中使用它。长程 agent 论文对其含义并无共识。作为效度问题，该标签支持哪些关于任务长度的推断？这项 agent 评测审计编码了 1,295 篇论文全文：2025 与 2026 年标题含该标签的全部 915 篇筛选后计算机科学论文，以及三个对照组，其中包括标题或摘要不含该标签的 AI agent 论文。每个记录长度都锚定到程序可核的原文段落。任务所需步数与系统实际步数分开计数。标题论文中，660 篇评测多步任务执行，369 篇允许典型步数计数，中位数 30，中间 90% 为 4.5 到 701。该标签支持排序。在有计数的 agent 论文中，标题带标签的论文步数大于不带标签的占 76% 配对，同设置同半年内占 81%。在尺度低端以上，它不支持量级。83% 带标签论文达到十步，不带标签的为 39%；只有 21% 与 11% 达到百步。&ldquo;长&quot;的标准是本地的。6% 论文给出数值门槛；以步计从 6 到 1,000 不等，遵循各论文自身任务。有些 agent 基准在一篇论文里含长程任务、在另一篇里是短对照。在按任务长度报告整任务成功率的论文中，32 篇里 29 篇的最强基线在最长任务上比最短任务更差。带标签的标题为一篇论文的任务排序；它不测量它们。我们提议一种 horizon statement，说明什么被称为长、相对于什么，并分别报告所需长度、观察到的努力与上限。</p>
+<hr>
+<h2 id="简报">简报
+</h2><h3 id="1-omnivia俄语开源全双工系统3b-talker-在-rtx-3080-上实时跑">1. OMNIVIA：俄语开源全双工系统，3B Talker 在 RTX 3080 上实时跑
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.45296"  target="_blank" rel="noopener"
+    >2612.45296</a></p>
+<p>串联架构：外部 Thinker 准备回复、看视频、调工具时，3B 全双工 Talker 继续与用户互动，80ms 控制步响应打断，支持声音克隆。GRPO 帧级奖励分配提升主动聆听精度并缩短打断反应；INT8 量化后单张 RTX 3080（10GB 显存）实时运行。俄语版 Full-Duplex-Bench-v2 平均每轮 4.48/5。作者：Maxim Smolyakov、Maxim Metalnikov、Artemiy Tarazanov 等 20 人。upvotes 5。与 LLaDA3.0-Live 同日对照：一个端到端 MoE、一个串联双模型，开源全双工的两种路线同场。</p>
+<h3 id="2-语义音频-token-的语调瓶颈小适配器把音调类准确率-3767">2. 语义音频 token 的语调瓶颈：小适配器把音调类准确率 37%→67%
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.42612"  target="_blank" rel="noopener"
+    >2612.42612</a></p>
+<p>同词不同调（焦点、陈述/疑问）在语义 token 里变得难以读取。MCST 在语义量化器处做受控干预：小适配器从&quot;音调相似与说话人相似冲突&quot;的同词三元组学习，codec 骨干、码本与 token 率不变。五次运行中五类音调准确率 Mimi 37.23%→66.85%、SpeechTokenizer 45.95%→66.04%；冻结适配器后未见说话人与条目上焦点准确率提升 6.77 与 13.82 个百分点。作者：Akash Paswan、Abhishek Singh、Srinivasan Umesh。upvotes 0。对 Fish-Speech 的 token 设计是直接提醒：语义 token 默认丢语调，要显式保。</p>
+<h3 id="3-audio-llm-的韵律解释不可信引用嗓音与真受韵律影响两头脱节">3. Audio-LLM 的韵律解释不可信：引用嗓音与真受韵律影响两头脱节
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.43503"  target="_blank" rel="noopener"
+    >2612.43503</a></p>
+<p>匹配审计：文本-only、原始音频、保韵律重合成、音高能量压平重合成四条件对照。无对照时五模型都像依赖音高能量，加对照后只有 Kimi-Audio 在 IEMOCAP 与 CREMA-D 上都有可靠效应；Qwen 系同文本准确率 0.78–0.92 却对压平几乎无反应。32–47% 语句上 Qwen 系引用嗓音交付而压平几乎不改变答案，Kimi-Audio 反之（真响应、只在 3% 解释中引用）。作者：Hyunjung Byun、Gun Il Kim、Beakcheol Jang。upvotes 0。结论可迁移：解释是待验证的主张，不是模型所用线索的记录。</p>
+<h3 id="4-kpop用对称二元-kl-替代固定比值掩码保住稀有-token-的-rl-梯度">4. KPop：用对称二元 KL 替代固定比值掩码，保住稀有 token 的 RL 梯度
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.42394"  target="_blank" rel="noopener"
+    >2612.42394</a></p>
+<p>解耦 RLVR 中推理与训练引擎同权重却给不同 token 概率，重要性采样被污染，MoE 尤甚。IcePop 的固定比值阈值过度掩码低概率 token；KPop 的对称二元 KL 判据在低概率处自然放宽、高概率处收紧，匹配异方差噪声结构，并消除单边约束的方向泄漏。稠密与 MoE 架构数学推理基准上保留显著更多稀有 token 梯度信号，训练稳定性与最终精度都更好。作者：Yan Sun、Jia Guo、Zhenyu Huang 等 8 人。upvotes 0。与 Fish 的文本 RL 训练栈直接相关，值得在 MoE 训练里对照 IcePop。</p>
+<h3 id="5-lend投机解码草稿器只借目标模型一组注意力头4k-训练处理-1m-上下文">5. LEND：投机解码草稿器只借目标模型一组注意力头，4K 训练处理 1M 上下文
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.45079"  target="_blank" rel="noopener"
+    >2612.45079</a></p>
+<p>发现目标模型一组注意力头在写答案时主要盯着含答案的句子；LEND 让草稿层看近处 token、通过这组头的冻结副本读目标 KV 缓存借远处上下文。只用 4K 输入训练的并行草稿器可处理 1M token（200 倍以上），KV 缓存固定大小。Qwen3.5-4B 上 32K–1M 的 20 个长输入集平均每步接受 4.91 token（DSpark 1.87、长上下文训练 3.73）；SGLang 中比目标模型单独解码快 3.1–3.4 倍。作者：Xiaolin Lin、Jingcun Wang、Kai-Chiang Wu、Bing Li、Grace Li Zhang。upvotes 6。长音频推理的投机解码可借此思路：草稿器不必自己读全程。</p>
+<h3 id="6-pma通用-llm-agent-用-24-个-mcp-工具做完整音乐制作链">6. PMA：通用 LLM agent 用 24 个 MCP 工具做完整音乐制作链
+</h3><p><a class="link" href="https://arxiv.org/abs/2612.41971"  target="_blank" rel="noopener"
+    >2612.41971</a></p>
+<p>无音乐微调、无渲染音频反馈，通用 LLM + 24 个 MCP 音乐制作工具 + 可编辑符号工程表示 + 确定性渲染器，从短文本 brief 产出混音立体声轨与完全可编辑工程。20 个 brief、五种风格对比三个 text-to-music 系统与一个 text-to-MIDI 基线：四项核心指标均分第二，Musicality 3.00 对 ACE-Step 1.5 XL 的 2.71、Production Quality 8.00 对 7.79 显著胜出；对最强基线 ACE Music V1 两项无显著差异、两项落后；启发式结构检查通过最多（14/23）。作者：Ziyang WU。upvotes 0。工具化 agent 做可检查的创作管线，与端到端生成是互补路线。</p>
+<hr>
+<p><em>本日 16 篇（10 精评 + 6 简报），为 12 月 25–28 日提交：语音与音频 8 篇，agent 与记忆 3 篇，训练与推理基础设施 4 篇，音乐 agent 1 篇；arXiv 六分类与 HuggingFace 每日榜合并候选 1,141 篇，其中 14 篇为七天窗口内重复。</em></p>
+<hr>
+
+    <blockquote>
+        <p>Cover image by <a class="link" href="https://konachan.com/post/show/64417"  target="_blank" rel="noopener"
+    >lynx</a></p>
+
+    </blockquote>
+
+</section>
+
+
+    <footer class="article-meta article-footer">
+    
+
+    
+    <section class="article-copyright inline-meta">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+    
+        <link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
+            ><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
+                defer
+                >
+            </script><script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const elementsToRender = [".main-article", ".widget--toc"];
+
+        elementsToRender.forEach(selector => {
+            const element = document.querySelector(selector);
+            if (element) {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false },
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "\\[", right: "\\]", display: true }
+                    ],
+                    ignoredClasses: ["gist"]
+                });
+            }
+        });
+    });
+</script>
+    
+</article>
+
+    
+
+    
+
+<aside>
+    <h2 class="section-title"></h2>
+    <div class="subsection-list">
+        <div class="article-list--tile">
+            
+                
+<article class="has-image">
+    <a href="/zh-cn/p/daily-paper-2026-12-29/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-29" height="150" loading="lazy" src="/zh-cn/p/daily-paper-2026-12-29/cover_hu_61dc79b9dfe307dc.png" srcset="/zh-cn/p/daily-paper-2026-12-29/cover_hu_61dc79b9dfe307dc.png 1x, /zh-cn/p/daily-paper-2026-12-29/cover_hu_e80feb3fbe9ef2c0.png 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #3a314980 0%, #ecc7b4C0 100%);">
+            <h2 class="article-title">AI Paper Daily | 2026-12-29</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/zh-cn/p/daily-paper-2026-12-28/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-28" height="150" loading="lazy" src="/zh-cn/p/daily-paper-2026-12-28/cover_hu_47feacc87ba89db4.jpg" srcset="/zh-cn/p/daily-paper-2026-12-28/cover_hu_47feacc87ba89db4.jpg 1x, /zh-cn/p/daily-paper-2026-12-28/cover_hu_5627b422469ef7da.jpg 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #63513c80 0%, #e6d6abC0 100%);">
+            <h2 class="article-title">AI Paper Daily | 2026-12-28</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/zh-cn/p/daily-paper-2026-12-27/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-27" height="150" loading="lazy" src="/zh-cn/p/daily-paper-2026-12-27/cover_hu_683d9e36672c0293.jpg" srcset="/zh-cn/p/daily-paper-2026-12-27/cover_hu_683d9e36672c0293.jpg 1x, /zh-cn/p/daily-paper-2026-12-27/cover_hu_7c44f1765cc64a3b.jpg 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #433b3680 0%, #f1ece6C0 100%);">
+            <h2 class="article-title">AI Paper Daily | 2026-12-27</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/zh-cn/p/daily-paper-2026-12-26/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-26" height="150" loading="lazy" src="/zh-cn/p/daily-paper-2026-12-26/cover_hu_806eb41c04c49f4f.jpg" srcset="/zh-cn/p/daily-paper-2026-12-26/cover_hu_806eb41c04c49f4f.jpg 1x, /zh-cn/p/daily-paper-2026-12-26/cover_hu_95314e6988a442f3.jpg 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #f9c06b80 0%, #ebe5d1C0 100%);">
+            <h2 class="article-title">AI Paper Daily | 2026-12-26</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/zh-cn/p/daily-paper-2026-12-25/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post AI Paper Daily | 2026-12-25" height="150" loading="lazy" src="/zh-cn/p/daily-paper-2026-12-25/cover_hu_7131767269a76c6a.jpg" srcset="/zh-cn/p/daily-paper-2026-12-25/cover_hu_7131767269a76c6a.jpg 1x, /zh-cn/p/daily-paper-2026-12-25/cover_hu_4815dac49bb1d3b1.jpg 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #b15ed280 0%, #e6c7e8C0 100%);">
+            <h2 class="article-title">AI Paper Daily | 2026-12-25</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2024 - 
+        
+        2026 鲸鲵 WhaleDolphin
+    </section>
+    
+    <section class="powerby">
+         <br />
+        
+    </section>
+</footer>
+
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+    
+
+            </main>
+        </div>
+        
+<script type="text/javascript" src="/ts/main.acaf849f2b273f6a8368a58b001f336738d0c948d92e79b116467d0c7515f932.js" defer></script>
+
+
+    </body>
+</html>
